@@ -1,6 +1,6 @@
 # YUNHAER 웹도구 — 루트 허브
 
-https://yunhaer.com/ 에서 서비스되는 무료 웹도구 13종의 안내 페이지입니다.
+[https://yunhaer.com/](https://yunhaer.com/) 에서 서비스되는 무료 웹도구 16종의 안내 페이지입니다.
 계산과 변환은 모두 브라우저에서 실행되며, 회원가입·로그인·서버 업로드가 없습니다.
 
 ## 금융·부동산
@@ -12,6 +12,7 @@ https://yunhaer.com/ 에서 서비스되는 무료 웹도구 13종의 안내 페
 | 코스닥 리스크 계산기 | https://yunhaer.com/kosdaq-risk-calc/ |
 | 월배당 ETF 세후·건보료 시뮬레이터 | https://yunhaer.com/dividend-etf-calc/ |
 | 전월세 전환율·깡통전세·보증보험 | https://yunhaer.com/jeonse-safety-calc/ |
+| 대출 갈아타기·중도상환수수료 | https://yunhaer.com/loan-switch-calc/ |
 
 ## 세금·급여·법무
 
@@ -19,6 +20,8 @@ https://yunhaer.com/ 에서 서비스되는 무료 웹도구 13종의 안내 페
 | --- | --- |
 | 건보료·종소세 손익분기 계산기 | https://yunhaer.com/health-tax-break-even/ |
 | 연봉 실수령·퇴직금·실업급여 | https://yunhaer.com/salary-severance-kit/ |
+| 연말정산 카드공제·황금비율 | https://yunhaer.com/year-end-tax-calc/ |
+| 증여세·차용증 면제 한도 | https://yunhaer.com/gift-tax-calc/ |
 | 미수금·인지대·내용증명 | https://yunhaer.com/legal-claims-kit/ |
 
 ## 이미지·PDF·유틸리티
@@ -35,8 +38,9 @@ https://yunhaer.com/ 에서 서비스되는 무료 웹도구 13종의 안내 페
 
 - `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
 - `privacy.html` — 개인정보처리방침 (운영자 문의 contact@yunhaer.com)
-- `og-image.png` — 공유 썸네일 (1200×630, `make_og.py`로 생성)
-- `robots.txt`, `sitemap.xml` (13종 전체 URL)
+- `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
+- `robots.txt`, `sitemap.xml` (16종 전체 URL)
+- `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
 
 ## 배포
