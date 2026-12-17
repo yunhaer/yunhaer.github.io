@@ -1,0 +1,41 @@
+# YUNHAER 웹도구 — 루트 허브
+
+https://yunhaer.github.io/ 에서 서비스되는 무료 웹도구 10종의 안내 페이지입니다.
+계산과 변환은 모두 브라우저에서 실행되며, 회원가입·로그인·서버 업로드가 없습니다.
+
+## 금융·주식
+
+| 도구 | 주소 |
+| --- | --- |
+| 주식 평단가·양도세 계산기 | https://yunhaer.github.io/stock-calc/ |
+| CB·유상증자 희석 시뮬레이터 | https://yunhaer.github.io/dilution-sim/ |
+| 코스닥 리스크 계산기 | https://yunhaer.github.io/kosdaq-risk-calc/ |
+
+## 세금·법무
+
+| 도구 | 주소 |
+| --- | --- |
+| 건보료·종소세 손익분기 계산기 | https://yunhaer.github.io/health-tax-break-even/ |
+| 미수금·인지대·내용증명 | https://yunhaer.github.io/legal-claims-kit/ |
+
+## 이미지·PDF·유틸리티
+
+| 도구 | 주소 |
+| --- | --- |
+| 이미지 용량 압축·리사이즈 | https://yunhaer.github.io/image-tools/ |
+| AI 화질 업스케일러 | https://yunhaer.github.io/ai-upscaler/ |
+| PDF 보안 도구 | https://yunhaer.github.io/pdf-tools/ |
+| 유튜브·블로그 썸네일 제작기 | https://yunhaer.github.io/thumb-maker/ |
+| 커스텀 QR 코드 스튜디오 | https://yunhaer.github.io/qr-studio/ |
+
+## 구성
+
+- `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
+- `privacy.html` — 개인정보처리방침 (운영자 문의 iamkimuk@gmail.com)
+- `og-image.png` — 공유 썸네일 (1200×630, `make_og.py`로 생성)
+- `robots.txt`, `sitemap.xml`
+- `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
+
+## 배포
+
+GitHub Pages, `main` 브랜치 루트에서 배포합니다.
