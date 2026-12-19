@@ -51,7 +51,7 @@
 - `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
 - `privacy.html` — 개인정보처리방침 (운영자 문의 contact@yunhaer.com)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
-- `robots.txt`, `sitemap.xml` (20종 전체 URL)
+- `robots.txt`, `sitemap.xml` (도구 23종 + 허브 + privacy.html 전체 25 URL)
 - `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
 
