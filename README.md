@@ -1,6 +1,6 @@
 # YUNHAER 웹도구 — 루트 허브
 
-[https://yunhaer.com/](https://yunhaer.com/) 에서 서비스되는 무료 웹도구 26종의 안내 페이지입니다.
+[https://yunhaer.com/](https://yunhaer.com/) 에서 서비스되는 무료 웹도구 모음의 안내 페이지입니다.
 계산과 변환은 모두 브라우저에서 실행되며, 회원가입·로그인·서버 업로드가 없습니다.
 
 ## 🔥 신박한 인기 도구
@@ -54,7 +54,7 @@
 - `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
 - `privacy.html` — 개인정보처리방침 (운영자 문의 contact@yunhaer.com)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
-- `robots.txt`, `sitemap.xml` (도구 26종 + 허브 + privacy.html 전체 28 URL)
+- `robots.txt`, `sitemap.xml` (도구 페이지 + 허브 + privacy.html 전체 URL)
 - `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
 
