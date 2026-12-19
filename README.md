@@ -51,12 +51,18 @@
 
 ## 구성
 
-- `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
-- `privacy.html` — 개인정보처리방침 (운영자 문의 contact@yunhaer.com)
+- `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인, 푸터에 정책 페이지 5종 1클릭 링크)
+- `about.html` — 소개 (비전문가 개인 운영 프로젝트, blog.yunhaer.com·유튜브 @yunhaer 안내)
+- `terms.html` — 이용약관
+- `privacy.html` — 개인정보처리방침 (브라우저 로컬 처리, Google AdSense 쿠키·맞춤형 광고 고지, 문의 contact@yunhaer.com)
+- `disclaimer.html` — 면책·법적 고지 (세무사법·변호사법·자본시장법 경계, 분야별 맞춤 면책, 광고·제휴 이해관계 공개)
+- `contact.html` — 문의 (contact@yunhaer.com — 수신 전용 포워딩, 회신은 운영자 Gmail로 발송될 수 있음)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
-- `robots.txt`, `sitemap.xml` (도구 페이지 + 허브 + privacy.html 전체 URL)
+- `robots.txt`, `sitemap.xml` (허브 + 도구 페이지 + 정책 페이지 5종 전체 URL)
 - `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
+
+> `ads.txt`는 아직 애드센스 게시자 ID가 없어 만들지 않았습니다. 애드센스 계정·게시자 ID 발급 후 `https://yunhaer.com/ads.txt`에 실제 ID로 배치합니다.
 
 ## 배포
 
