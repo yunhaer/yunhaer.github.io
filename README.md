@@ -1,6 +1,6 @@
 # YUNHAER 웹도구 — 루트 허브
 
-[https://yunhaer.com/](https://yunhaer.com/) 에서 서비스되는 무료 웹도구 23종의 안내 페이지입니다.
+[https://yunhaer.com/](https://yunhaer.com/) 에서 서비스되는 무료 웹도구 26종의 안내 페이지입니다.
 계산과 변환은 모두 브라우저에서 실행되며, 회원가입·로그인·서버 업로드가 없습니다.
 
 ## 🔥 신박한 인기 도구
@@ -10,6 +10,9 @@
 | 구독 좀비 & 커피값 미래 영수증 생성기 | https://yunhaer.com/sub-zombie-receipt/ |
 | 물린 주식 현실 자각 탈출 카드 | https://yunhaer.com/stock-reality-card/ |
 | 인생 선택 저울 — 전세 vs 월세 · 신차 vs 중고차 · 예금 vs 배당 ETF | https://yunhaer.com/life-choice-scale/ |
+| 계약서 독소조항 로컬 형광펜 스캐너 | https://yunhaer.com/contract-clause-scanner/ |
+| 경조사비 현실 판독기 & 봉투·카톡 문구 영수증 | https://yunhaer.com/event-money-receipt/ |
+| 감성 믹스 노이즈 뽀모도로 룸 | https://yunhaer.com/rain-pomodoro-room/ |
 
 ## 금융·부동산
 
@@ -51,7 +54,7 @@
 - `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인)
 - `privacy.html` — 개인정보처리방침 (운영자 문의 contact@yunhaer.com)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
-- `robots.txt`, `sitemap.xml` (도구 23종 + 허브 + privacy.html 전체 25 URL)
+- `robots.txt`, `sitemap.xml` (도구 26종 + 허브 + privacy.html 전체 28 URL)
 - `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
 
