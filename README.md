@@ -15,6 +15,7 @@
 | 감성 믹스 노이즈 뽀모도로 룸 | https://yunhaer.com/rain-pomodoro-room/ |
 | AI 음원 1분 로컬 마스터링 스튜디오 (7밴드 EQ·De-Harsh·리미터·WAV 저장·프롬프트) | https://yunhaer.com/ai-audio-mastering/ |
 | 캡처 개인정보 1초 모자이크 & GPS 삭제기 (사각형·브러시 모자이크·EXIF·GPS 자동 삭제·Ctrl+V) | https://yunhaer.com/privacy-mosaic-studio/ |
+| 유튜브·쇼츠 자막 싱크 보정 & 클리너 (0.1초 일괄·구간 보정·자동자막 정리·긴 줄 줄바꿈·SRT·VTT·TXT) | https://yunhaer.com/subtitle-sync-editor/ |
 
 ## 금융·부동산
 
