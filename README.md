@@ -67,7 +67,7 @@
 - `terms.html` — 이용약관
 - `privacy.html` — 개인정보처리방침 (브라우저 로컬 처리, Google AdSense 쿠키·맞춤형 광고 고지, 문의 contact@yunhaer.com)
 - `disclaimer.html` — 면책·법적 고지 (세무사법·변호사법·자본시장법 경계, 분야별 맞춤 면책, 광고·제휴 이해관계 공개)
-- `contact.html` — 문의 (contact@yunhaer.com — 수신 전용 포워딩, 회신은 운영자 Gmail로 발송될 수 있음)
+- `contact.html` — 문의 (contact@yunhaer.com — 수신 전용 포워딩, 회신은 운영자 메일(yunhaer@naver.com)로 발송될 수 있음)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
 - `robots.txt`, `sitemap.xml` (허브 + 도구 페이지 + 정책 페이지 5종 전체 URL)
 - `CNAME` — yunhaer.com
