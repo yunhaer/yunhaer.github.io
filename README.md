@@ -14,6 +14,7 @@
 | 경조사비 현실 판독기 & 봉투·카톡 문구 영수증 | https://yunhaer.com/event-money-receipt/ |
 | 감성 믹스 노이즈 뽀모도로 룸 | https://yunhaer.com/rain-pomodoro-room/ |
 | AI 음원 1분 로컬 마스터링 스튜디오 (7밴드 EQ·De-Harsh·리미터·WAV 저장·프롬프트) | https://yunhaer.com/ai-audio-mastering/ |
+| 캡처 개인정보 1초 모자이크 & GPS 삭제기 (사각형·브러시 모자이크·EXIF·GPS 자동 삭제·Ctrl+V) | https://yunhaer.com/privacy-mosaic-studio/ |
 
 ## 금융·부동산
 
