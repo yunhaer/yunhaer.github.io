@@ -18,6 +18,9 @@
 | 유튜브·쇼츠 자막 싱크 보정 & 클리너 (0.1초 일괄·구간 보정·자동자막 정리·긴 줄 줄바꿈·SRT·VTT·TXT) | https://yunhaer.com/subtitle-sync-editor/ |
 | 계약서·원고 수정 전·후 빨간펜 비교기 (단어·줄 단위 diff·빨간펜·형광펜 강조·HTML 리포트 저장) | https://yunhaer.com/text-diff-highlighter/ |
 | 모임·여행 최소송금 더치페이 정산기 & 카드 (최소 이체 횟수·입금 완료 체크·카톡 텍스트·정산 카드 PNG) | https://yunhaer.com/dutch-pay-card/ |
+| 오늘 커피 누구? 커피·벌칙 내기 파티룸 (반전 사다리타기·가중치 룰렛·시한폭탄·당첨 인증샷 카드 PNG) | https://yunhaer.com/party-bet-games/ |
+| 피지컬 나이·카톡 칼답력 측정기 (반응속도·색감 눈치·순간 기억력·종합 성적표 카드 PNG) | https://yunhaer.com/reflex-lab/ |
+| 직장인·일상 네온 아케이드 (승진 2048·지출 폭탄 피하기·퇴근길 막차 점프·도전장 기록 카드 PNG) | https://yunhaer.com/retro-arcade-pack/ |
 
 ## 금융·부동산
 
