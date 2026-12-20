@@ -7,6 +7,7 @@
 
 | 도구 | 주소 |
 | --- | --- |
+| 무업로드 오디오 반응형 가사 MV · 쇼츠 스튜디오 (16:9·9:16 WebM 렌더·비주얼라이저 5가지·카라오케 가사·썸네일 PNG·10초 데모 트랙) | https://yunhaer.com/audio-reactive-mv-studio/ |
 | 구독 좀비 & 커피값 미래 영수증 생성기 | https://yunhaer.com/sub-zombie-receipt/ |
 | 물린 주식 현실 자각 탈출 카드 | https://yunhaer.com/stock-reality-card/ |
 | 인생 선택 저울 — 전세 vs 월세 · 신차 vs 중고차 · 예금 vs 배당 ETF | https://yunhaer.com/life-choice-scale/ |
