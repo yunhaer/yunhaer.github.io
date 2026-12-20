@@ -13,6 +13,7 @@
 | 계약서 독소조항 로컬 형광펜 스캐너 | https://yunhaer.com/contract-clause-scanner/ |
 | 경조사비 현실 판독기 & 봉투·카톡 문구 영수증 | https://yunhaer.com/event-money-receipt/ |
 | 감성 믹스 노이즈 뽀모도로 룸 | https://yunhaer.com/rain-pomodoro-room/ |
+| AI 음원 1분 로컬 마스터링 스튜디오 (7밴드 EQ·De-Harsh·리미터·WAV 저장·프롬프트) | https://yunhaer.com/ai-audio-mastering/ |
 
 ## 금융·부동산
 
