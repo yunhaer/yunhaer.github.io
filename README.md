@@ -16,6 +16,8 @@
 | AI 음원 1분 로컬 마스터링 스튜디오 (7밴드 EQ·De-Harsh·리미터·WAV 저장·프롬프트) | https://yunhaer.com/ai-audio-mastering/ |
 | 캡처 개인정보 1초 모자이크 & GPS 삭제기 (사각형·브러시 모자이크·EXIF·GPS 자동 삭제·Ctrl+V) | https://yunhaer.com/privacy-mosaic-studio/ |
 | 유튜브·쇼츠 자막 싱크 보정 & 클리너 (0.1초 일괄·구간 보정·자동자막 정리·긴 줄 줄바꿈·SRT·VTT·TXT) | https://yunhaer.com/subtitle-sync-editor/ |
+| 계약서·원고 수정 전·후 빨간펜 비교기 (단어·줄 단위 diff·빨간펜·형광펜 강조·HTML 리포트 저장) | https://yunhaer.com/text-diff-highlighter/ |
+| 모임·여행 최소송금 더치페이 정산기 & 카드 (최소 이체 횟수·입금 완료 체크·카톡 텍스트·정산 카드 PNG) | https://yunhaer.com/dutch-pay-card/ |
 
 ## 금융·부동산
 
