@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미국주식 양도소득세 22% 계산·절세 가이드 — 250만 원 공제부터 2026년 RIA까지 | YUNHAER 블로그</title>
+<meta name="description" content="미국주식 양도소득세 22% 계산 원리부터 연 250만 원 기본공제, 같은 해 손익통산, 연도 분산 매도 비교표, 2026년 한시 국내시장복귀계좌(RIA)까지 숫자 예시로 정리한 심층 가이드입니다. 기준일 2026-12-22.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/overseas-stock-tax-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="미국주식 양도소득세 22% 계산·절세 가이드 — 250만 원 공제부터 2026년 RIA까지">
+<meta property="og:description" content="미국주식 양도소득세 22% 계산 원리부터 연 250만 원 기본공제, 손익통산·연도 분산 매도 비교표, 2026년 한시 국내시장복귀계좌(RIA)까지 숫자 예시로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/overseas-stock-tax-guide.html">
+<meta property="og:image" content="https://yunhaer.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:section" content="웹도구 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미국주식 양도소득세 22% 계산·절세 가이드">
+<meta name="twitter:description" content="250만 원 기본공제·손익통산·연도 분산·2026년 RIA까지, 미국주식 양도소득세를 숫자 예시와 비교표로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "미국주식 양도소득세 22% 계산·절세 가이드 — 250만 원 공제부터 2026년 RIA까지",
+  "description": "미국주식 양도소득세 22% 계산 원리부터 연 250만 원 기본공제, 같은 해 손익통산, 연도 분산 매도 비교표, 2026년 한시 국내시장복귀계좌(RIA)까지 숫자 예시로 정리한 심층 가이드입니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "articleSection": "웹도구 가이드",
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/overseas-stock-tax-guide.html",
+  "url": "https://yunhaer.com/blog/overseas-stock-tax-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "YUNHAER 웹도구", "item": "https://yunhaer.com/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://yunhaer.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "미국주식 양도소득세 22% 계산·절세 가이드", "item": "https://yunhaer.com/blog/overseas-stock-tax-guide.html" }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* breadcrumb + head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; }
+
+  /* toc */
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; }
+  .summary li strong{ color:var(--text); }
+
+  /* callout / formula */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+  .formula{ margin:14px 0; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border); }
+  .formula p{ margin:4px 0; font-size:.88rem; color:var(--soft); }
+  .formula p strong{ color:var(--text); }
+  .formula .eq{ font-weight:800; color:var(--text); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:620px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:right; white-space:nowrap; color:var(--soft); }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data th:first-child, table.data td:first-child{ text-align:left; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  table.data td.minus{ color:var(--accent); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* CTA */
+  .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.9rem; line-height:1.5; box-shadow:var(--shadow); }
+  .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
+  @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; }
+    table.data th, table.data td{ padding:8px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">웹도구 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat">웹도구 가이드</span>
+      <time datetime="2026-12-22">2026. 12. 22.</time>
+      <span>기준일 2026-12-22</span>
+      <span>약 10분</span>
+    </div>
+    <h1>미국주식 양도소득세 22% 계산·절세 가이드 — 연 250만 원 공제부터 2026년 RIA까지</h1>
+    <p class="lead">미국주식을 팔아 연간 250만 원을 넘는 차익을 내면 다음 해 5월에 양도소득세를 신고·납부해야 합니다. 해외주식(미국 등) 양도차익은 다른 소득과 합산하지 않고, 연간 실현손익에서 기본공제 250만 원을 뺀 과세표준에 20% + 지방소득세 2% = 22% 단일세율로 과세합니다. 이 글에서는 세금 계산 구조부터 연간 실현손익별 세금 비교표, 손익통산·연도 분산 매도의 전·후 비교, 2026년 한시 국내시장복귀계좌(RIA) 절세 요건, yunhaer.com 주식 계산기의 <strong>양도소득세</strong> 탭 사용 순서까지 2026년 12월 22일 기준으로 정리했습니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-1">미국주식 양도소득세 — 누가, 언제, 얼마를 내나</a></li>
+      <li><a href="#sec-2">세금 계산 4단계 — 기본공제 250만 원과 22%</a></li>
+      <li><a href="#sec-3">연간 실현손익별 세금 비교표</a></li>
+      <li><a href="#sec-4">절세 포인트 — 숫자로 보는 전·후 비교</a></li>
+      <li><a href="#sec-5">2026년 한시 절세 — 국내시장복귀계좌(RIA)</a></li>
+      <li><a href="#sec-6">주식 계산기 <code>양도소득세</code> 탭 사용법</a></li>
+      <li><a href="#sec-7">흔히 하는 실수와 계산기 주의사항</a></li>
+      <li><a href="#sec-8">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-9">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <section class="summary" aria-label="핵심 결론 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li>해외주식(미국 등) 양도차익은 종합소득과 합산하지 않고, <strong>연간 실현손익 − 기본공제 250만 원</strong>에 <strong>20% + 지방소득세 2% = 22% 단일세율</strong>로 과세합니다. 신고·납부는 다음 해 5월 1~31일(2026년 이익 → 2027년 5월)입니다.</li>
+        <li>세금은 “그해 해외주식 이익 − 같은 해 해외주식 손실”의 순액으로 계산하고, 손실은 <strong>다음 해로 이월되지 않습니다</strong>. 연말 전 손익통산과 연도 분산 매도가 절세의 기본입니다.</li>
+        <li>2026년 한시 <strong>국내시장복귀계좌(RIA)</strong>를 통해 2025-12-23 이전 보유 해외주식을 2026-12-31까지 매도(결제)하면 8~12월 매도분 <strong>50% 소득공제</strong>(5천만 원 한도, 1년 미인출)를 받을 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <h2 id="sec-1">1. 미국주식 양도소득세 — 누가, 언제, 얼마를 내나</h2>
+    <p>국내에 주소 또는 거소를 두고 미국 주식·해외 상장 ETF 같은 <strong>국외주식</strong>을 팔아 차익이 난 거주자는 양도소득세 납세의무가 있습니다. 국내 상장주식은 일반 개인(비대주주)이면 매매차익이 비과세이지만, 해외주식은 이익이 있으면 누구나 과세 대상이라는 점이 다릅니다.</p>
+    <ul>
+      <li><strong>과세 대상</strong> — 외국법인이 발행했거나 해외 증권시장에 상장된 주식·예탁증권(DR) 등의 양도차익. 해외에 상장된 해외주식형 ETF도 회사형이면 주식 양도소득으로 봅니다.</li>
+      <li><strong>세율</strong> — “그 밖의 주식등”은 양도소득과세표준의 <strong>20%</strong>에 지방소득세(소득세의 10%) <strong>2%</strong>를 더해 <strong>22% 단일세율</strong>입니다. 해외에 상장된 중소기업 내국법인 주식은 10%이지만, 외국법인이 발행한 주식은 중소기업 주식에 해당하지 않습니다.</li>
+      <li><strong>기본공제</strong> — 국내·해외 주식 양도소득을 합산해 <strong>연 250만 원을 1회만</strong> 공제합니다. 국내주식과 각각 250만 원씩 받는 것이 아닙니다.</li>
+      <li><strong>신고·납부</strong> — 해외주식은 예정신고 없이 <strong>다음 해 5월 1일~31일</strong>에 확정신고·납부합니다. 2026년에 판 이익은 <strong>2027년 5월 31일(월)</strong>까지이며, 홈택스 전자신고 또는 주소지 관할 세무서 제출로 처리합니다.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>국내주식과 헷갈리지 마세요.</strong> 국내 상장주식은 일반 개인이면 비과세여서 “증권사가 알아서 정산한다”는 인식이 퍼져 있지만, 해외주식은 <strong>납세자 본인이 확정신고</strong>해야 합니다. 증권사가 신고 대행 서비스를 제공하기는 하지만 별도 신청 대상인 경우가 많으므로, 거래 증권사의 해외주식 양도소득 내역과 대행 여부를 확인하는 것이 안전합니다.</p>
+    </div>
+
+    <h2 id="sec-2">2. 세금 계산 4단계 — 기본공제 250만 원과 22%</h2>
+    <p>계산 구조는 단순합니다. 매도금액에서 취득금액과 필요경비를 빼서 양도소득금액을 구하고, 같은 해 해외주식 손익을 통산한 뒤 기본공제 250만 원을 빼면 과세표준이 됩니다. 여기에 20% 양도소득세와 그 10%인 지방소득세를 더합니다.</p>
+    <div class="formula">
+      <p>① <strong>양도소득금액</strong> = (양도가액 − 취득가액 − 필요경비)의 그해 해외주식 손익통산 <span class="eq">→</span></p>
+      <p>② <strong>과세표준</strong> = 양도소득금액 − 기본공제 250만 원</p>
+      <p>③ <strong>양도소득세</strong> = 과세표준 × 20% <span class="eq">·</span> <strong>지방소득세</strong> = 양도소득세 × 10%</p>
+      <p>④ <strong>총 납부세액</strong> = 양도소득세 + 지방소득세 = <span class="eq">과세표준 × 22%</span></p>
+    </div>
+    <p>예를 들어 그해 미국주식에서 <strong>1,250만 원</strong>의 이익을 냈다면, 기본공제 250만 원을 뺀 과세표준 1,000만 원에 22%가 적용되어 <strong>총 220만 원</strong>(양도소득세 200만 원 + 지방소득세 20만 원)이 나오고, 세후 실수령액은 <strong>1,030만 원</strong>입니다. 이익 1,250만 원 대비 실효세율은 17.60%입니다.</p>
+    <p><strong>수수료·환율은 이렇게 들어갑니다.</strong> 증권사 수수료 등 양도에 직접 든 비용은 필요경비로 차감됩니다. 원화 환산은 아무 날이나 쓰는 것이 아니라, <strong>양도가액은 양도대금이 입금되는 날(매도 결제일)</strong>, <strong>취득가액과 필요경비는 결제대금이 출금되는 날(취득 결제일)</strong>의 기준환율·재정환율을 적용합니다. 달러로 입력하는 예: 이익 <strong>10,000달러</strong>, 환율 <strong>1,380원</strong>이면 원화 1,380만 원 → 과세표준 1,130만 원 → 세금 <strong>2,486,000원</strong>, 세후 <strong>11,314,000원</strong>입니다.</p>
+
+    <h2 id="sec-3">3. 연간 실현손익별 세금 비교표</h2>
+    <p>아래 표는 해외주식(미국 등), 원화 기준, 기본공제 250만 원, 지방소득세 포함 22%로 계산한 값입니다. 모든 숫자는 <a class="inline" href="https://yunhaer.com/stock-calc/#tax" rel="noopener">yunhaer.com 주식 계산기</a>의 <code>양도소득세</code> 탭에 같은 실현손익을 넣어 그대로 재현됩니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 해외주식 연간 실현손익별 예상 세금 (원화, 기본공제 250만 원, 22%)</caption>
+        <thead>
+          <tr>
+            <th scope="col">연간 실현손익</th>
+            <th scope="col">기본공제</th>
+            <th scope="col">과세표준</th>
+            <th scope="col">양도소득세 20%</th>
+            <th scope="col">지방소득세 2%</th>
+            <th scope="col">총 납부세액</th>
+            <th scope="col">세후 실수령액</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>250만 원</strong></td><td>250만 원</td><td>0원</td><td>0원</td><td>0원</td><td class="hl">0원</td><td>250만 원</td></tr>
+          <tr><td><strong>500만 원</strong></td><td>250만 원</td><td>250만 원</td><td>500,000원</td><td>50,000원</td><td class="hl">550,000원</td><td>445만 원</td></tr>
+          <tr><td><strong>1,000만 원</strong></td><td>250만 원</td><td>750만 원</td><td>1,500,000원</td><td>150,000원</td><td class="hl">1,650,000원</td><td>835만 원</td></tr>
+          <tr><td><strong>1,250만 원</strong></td><td>250만 원</td><td>1,000만 원</td><td>2,000,000원</td><td>200,000원</td><td class="hl">2,200,000원</td><td>1,030만 원</td></tr>
+          <tr><td><strong>2,000만 원</strong></td><td>250만 원</td><td>1,750만 원</td><td>3,500,000원</td><td>350,000원</td><td class="hl">3,850,000원</td><td>1,615만 원</td></tr>
+          <tr><td><strong>5,000만 원</strong></td><td>250만 원</td><td>4,750만 원</td><td>9,500,000원</td><td>950,000원</td><td class="hl">10,450,000원</td><td>3,955만 원</td></tr>
+          <tr><td><strong>1억 원</strong></td><td>250만 원</td><td>9,750만 원</td><td>19,500,000원</td><td>1,950,000원</td><td class="hl">21,450,000원</td><td>7,855만 원</td></tr>
+          <tr><td><strong>3억 원</strong></td><td>250만 원</td><td>2억 9,750만 원</td><td>59,500,000원</td><td>5,950,000원</td><td class="hl">65,450,000원</td><td>2억 3,455만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 해외주식(“그 밖의 주식등”)은 20% 단일세율(지방세 포함 22%)이라 과세표준이 3억 원을 넘어도 같은 22%가 적용됩니다. 다만 이 계산기의 과세표준 3억 원 초과 구간은 국내 대주주 누진세율을 함께 적용하도록 되어 있어 고액 구간은 7장의 주의사항을 확인하세요.</p>
+    <p>표에서 먼저 볼 것은 세 가지입니다. 첫째, 연간 실현손익이 <strong>250만 원 이하이면 낼 세금이 0원</strong>입니다. 둘째, 기본공제 250만 원의 절세 가치는 <strong>250만 원 × 22% = 55만 원</strong>이므로 해마다 빠짐없이 쓰는 편이 좋습니다. 셋째, 1,250만 원처럼 공제를 빼면 세율 22%보다 <strong>실효세율이 낮게(17.60%)</strong> 나오는데, 이는 기본공제가 전액 세금을 줄여 주기 때문입니다.</p>
+
+    <h2 id="sec-4">4. 절세 포인트 — 숫자로 보는 전·후 비교</h2>
+    <p>세법 안에서 세금을 줄이는 방법은 “이익을 줄이는 척”이 아니라 <strong>연간 실현손익을 어떻게 묶고 나누느냐</strong>에 있습니다. 아래 네 가지 시나리오는 같은 조건에서 세금이 얼마나 달라지는지 숫자로 비교한 것입니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 손익통산·연도 분산·기본공제·RIA 적용 전후 세금 비교 (해외주식, 원화, 22%)</caption>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">조건</th>
+            <th scope="col">절세 전</th>
+            <th scope="col">절세 후</th>
+            <th scope="col">차이</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>연말 손익통산</strong></td><td>이익 2,000만 + 미실현 손실 500만</td><td>3,850,000원</td><td>2,750,000원</td><td class="minus">−1,100,000원</td></tr>
+          <tr><td><strong>연도 분산 매도</strong></td><td>총 5,000만을 1년 vs 2년(각 2,500만)</td><td>10,450,000원</td><td>9,900,000원</td><td class="minus">−550,000원</td></tr>
+          <tr><td><strong>기본공제 3년 활용</strong></td><td>총 750만을 1년 vs 3년(각 250만)</td><td>1,100,000원</td><td>0원</td><td class="minus">−1,100,000원</td></tr>
+          <tr><td><strong>RIA 50% 공제</strong></td><td>양도소득 1,000만, 8~12월 결제, 한도 내</td><td>1,650,000원</td><td>550,000원</td><td class="minus">−1,100,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 모두 기본공제 250만 원 적용, RIA 외 계좌의 해외주식 순매수 없음, 증권사 수수료·환율 변동은 제외한 단순 가정입니다. 차이 열의 음수(−)는 절세 후 세금이 그만큼 줄었다는 뜻입니다.</p>
+
+    <h3>4-1. 연말 손익통산 — 이익 2,000만과 손실 500만을 같은 해에</h3>
+    <p>그해 해외주식 이익이 2,000만 원인데 평가손실 500만 원인 해외주식이 있다면, 연말 전에 손실 종목을 매도해 <strong>실현손익을 1,500만 원으로 줄이는 것</strong>만으로 세금이 385만 원에서 275만 원으로 <strong>110만 원</strong> 줄어듭니다. 해외주식 손실은 같은 해 해외주식 이익과만 통산되며, <strong>다음 해로 이월되지 않습니다</strong>. 해가 바뀌면 사라지므로 연말 전에 실현손익을 점검하는 편이 좋습니다.</p>
+
+    <h3>4-2. 연도 분산 매도 — 총 5,000만 원을 2년에 나누면</h3>
+    <p>5,000만 원 이익을 한 해에 모두 실현하면 세금은 1,045만 원입니다. 같은 5,000만 원을 <strong>2,500만 원씩 2년에 나눠</strong> 실현하면 각각 495만 원, 합계 990만 원이 되어 <strong>55만 원</strong> 절약됩니다. 해마다 기본공제 250만 원이 새로 주어지기 때문입니다. 다만 세금만 보고 매매 시점을 억지로 미루면 투자 수익이 달라질 수 있으니, 매도 계획이 어느 정도 정해진 경우에 활용하는 것이 좋습니다.</p>
+
+    <h3>4-3. 기본공제 250만 원은 해마다 새로</h3>
+    <p>750만 원 이익을 한 해에 실현하면 세금은 110만 원이지만, <strong>250만 원씩 3년</strong>에 나눠 실현하면 세금이 0원입니다. 기본공제는 국내·해외 주식 양도소득을 합산해 <strong>연 250만 원 1회</strong>만 적용되므로, 국내 대주주 양도차익 등 과세대상 국내주식이 있다면 그해 공제를 어느 쪽에 쓸지도 함께 봐야 합니다.</p>
+
+    <h3>4-4. 환율·수수료·증권사 자료를 먼저 맞춥니다</h3>
+    <p>해외주식 양도차익은 환율에 따라 원화 금액이 달라집니다. 양도가액은 매도 결제대금 입금일 환율, 취득가액은 취득 결제일 환율을 쓰므로, 직접 계산할 때는 증권사가 제공하는 <strong>해외주식 양도소득 내역·계산보조자료</strong>를 기준으로 삼고, 수수료는 필요경비에 반영합니다.</p>
+
+    <h2 id="sec-5">5. 2026년 한시 절세 — 국내시장복귀계좌(RIA)</h2>
+    <p>2026년에는 해외주식 양도소득세를 추가로 줄일 수 있는 <strong>한시 제도</strong>가 있습니다. 조세특례제한법 제91조의26에 따라 2025년 12월 23일 이전에 보유하던 국외상장주식을 <strong>국내시장복귀계좌(RIA)</strong>로 옮겨 2026년 12월 31일까지 매도하고, 그 대금을 원화로 환전해 <strong>납입일부터 1년간 인출하지 않고</strong> 국내 상장주식·국내주식형 펀드(ETF 포함)·예탁금으로 운용하면 양도소득금액의 일정 비율을 소득공제해 줍니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. RIA 해외주식 매도 결제일 기준 공제율 (조세특례제한법 §91의26)</caption>
+        <thead>
+          <tr>
+            <th scope="col">매도 결제일 기준</th>
+            <th scope="col">양도소득금액 공제율</th>
+            <th scope="col">2026-12-22 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2026. 1. 1. ~ 5. 31.</strong></td><td class="hl">100%</td><td>지난 구간</td></tr>
+          <tr><td><strong>2026. 6. 1. ~ 7. 31.</strong></td><td class="hl">80%</td><td>지난 구간</td></tr>
+          <tr><td><strong>2026. 8. 1. ~ 12. 31.</strong></td><td class="hl">50%</td><td><strong>남은 구간 · 약 9일</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 공제율은 매도가 아니라 <strong>매도 결제일</strong> 기준입니다. RIA 외 계좌에서 해외주식·해외주식형 상품을 순매수하면 그 금액에 비례해 공제가 축소됩니다.</p>
+    <p><strong>계산 예 — 양도소득금액 1,000만 원, 8~12월 결제(공제율 50%), RIA 외 해외주식 순매수 없음.</strong> RIA 공제금액은 1,000만 원 × 50% = 500만 원이고, 과세표준은 1,000만 원 − 기본공제 250만 원 − RIA 공제 500만 원 = 250만 원이 됩니다. 세금은 250만 원 × 22% = <strong>550,000원</strong>으로, RIA를 쓰지 않았을 때의 1,650,000원보다 <strong>110만 원</strong> 적습니다.</p>
+    <ul class="check">
+      <li><strong>대상 주식</strong> — 2025년 12월 23일 이전에 보유(결제 기준)하던 국외상장주식. RIA로 옮길 수 있는 수량은 기준일 보유 수량 한도이고, 소수점 잔고 등 일부는 입고가 제한될 수 있습니다.</li>
+      <li><strong>매도 방법</strong> — 계좌로 입고한 뒤 RIA 안에서 매도(매수는 불가). 2026년 12월 31일까지 매도 결제가 완료되어야 합니다.</li>
+      <li><strong>납입 한도</strong> — 5천만 원(모든 금융회사 RIA 납입한도 합산).</li>
+      <li><strong>1년 미인출</strong> — 납입일(매도대금 원화 환전 확정일)부터 1년 안에 인출하면 공제가 취소되고 이자상당 가산액을 납부해야 합니다.</li>
+      <li><strong>공제 축소 주의</strong> — 연금저축·ISA를 포함한 RIA 밖 모든 계좌에서 해외주식·국내 상장 해외투자 ETF·해외주식형 펀드를 순매수하면 공제액이 줄어듭니다.</li>
+      <li><strong>신청 방법</strong> — 2027년 5월 확정신고 때 RIA 매도·납입·인출 내역서와 RIA 외 계좌 거래내역을 첨부해 과세특례를 신청합니다.</li>
+    </ul>
+    <div class="callout warn">
+      <p><strong>시간이 촉박합니다(2026-12-22 기준).</strong> 미국 주식은 결제가 T+2일이어서, 증권사 공지(하나증권 12월 15일·SK증권 12월 11일) 기준으로 <strong>미국·캐나다·베트남은 12월 29일(화), 일본·홍콩은 12월 28일(월)</strong>까지 매도해야 연내 결제가 끝납니다. 시장·증권사 사정에 따라 일정이 달라질 수 있으니 반드시 거래 증권사 공지와 계좌 입고 가능 여부를 먼저 확인하세요.</p>
+    </div>
+    <p><strong>함께 볼 2026년 한시 제도</strong> — 조세특례제한법 제91조의27은 2026년 12월 31일까지 환율변동위험회피상품에 투자한 경우 그 투자액의 5%(최대 500만 원)를 2026년 국외상장주식 양도소득금액에서 공제하도록 합니다. 대상 상품과 요건이 따로 있으므로 증권사 안내를 확인해야 합니다.</p>
+    <div class="callout">
+      <p><strong>계산기 안내</strong> — yunhaer.com 주식 계산기의 <code>양도소득세</code> 탭은 RIA·환율변동위험회피상품 공제를 자동으로 반영하지 않습니다. RIA를 적용하려면 위 예시처럼 <strong>“연간 실현손익 − RIA 공제금액”</strong>을 계산기 <code>연간 실현손익 (원화)</code> 칸에 넣어 확인하세요. 예: 양도소득 1,000만 원, RIA 공제 500만 원이면 500만 원을 입력하면 됩니다(기본공제 250만 원은 계산기가 자동 적용).</p>
+    </div>
+
+    <h2 id="sec-6">6. 주식 계산기 <code>양도소득세</code> 탭 사용법</h2>
+    <p><a class="inline" href="https://yunhaer.com/stock-calc/" rel="noopener">yunhaer.com 주식 계산기</a>는 설치·회원가입·결제 없이 브라우저에서 바로 쓰는 무료 도구입니다. 입력값은 서버로 전송되지 않고 지금 열어 둔 탭 안에서만 계산됩니다. 화면에 보이는 버튼 이름 그대로 순서대로 따라 해 보세요.</p>
+    <ol class="steps">
+      <li><strong>탭 선택</strong> — <code>https://yunhaer.com/stock-calc/</code>에 접속해 상단 3개 탭 가운데 <code>양도소득세</code>(미국주식 22%)를 누릅니다. 주소 끝에 <code>#tax</code>를 붙여 바로 열 수도 있습니다.</li>
+      <li><strong>시장 선택</strong> — <code>시장</code>에서 <code>해외 (미국 등)</code>을 고릅니다. 국내 주식이면 <code>국내 주식</code>을 고르고, 국내 대주주·비상장주식 등 과세 대상이면 <code>국내 대주주(또는 양도세 과세 대상)입니다</code> 체크박스를 켭니다. 일반 개인의 국내 상장주식은 비과세이므로 체크하지 않으면 세액이 0원으로 표시됩니다.</li>
+      <li><strong>통화·실현손익 입력</strong> — <code>입력 통화</code>에서 <code>원화</code> 또는 <code>달러</code>를 고르고, <code>연간 실현손익 (원화)</code>에 그해 판 해외주식의 총 이익에서 손실을 뺀 금액을 넣습니다. <code>달러</code>를 고르면 입력 칸 이름이 <code>연간 실현손익 (달러, USD)</code>로 바뀌고 <code>원/달러 환율</code> 값으로 원화 환산합니다.</li>
+      <li><strong>기본공제 확인</strong> — <code>기본공제</code>는 기본값 2,500,000원(연 250만 원)을 그대로 둡니다. 법령이 바뀌면 이 값을 고쳐 쓸 수 있습니다.</li>
+      <li><strong>결과 읽기</strong> — 오른쪽 <code>예상 세금</code> 카드에서 <code>총 납부 세액</code>과 <code>실효세율</code>을 먼저 보고, 아래 줄의 <code>연간 실현손익</code> · <code>기본공제</code> · <code>과세표준</code> · <code>적용 세율</code> · <code>양도소득세</code> · <code>지방소득세 (10%)</code> · <code>세후 실수령액</code>을 확인합니다.</li>
+      <li><strong>복사·초기화</strong> — <code>결과 복사</code>로 계산 결과를 복사하거나 <code>초기화</code>로 처음 값으로 되돌립니다. 탭을 닫으면 입력값은 남지 않습니다.</li>
+      <li><strong>이어서 쓰기(선택)</strong> — 같은 도구의 <code>물타기 · 불타기</code> 탭에서 보유 종목과 추가 매수 회차별 평균단가·평가손익을 확인하고, <code>목표가 · 본전</code> 탭에서 <code>← 1번 계산기 결과 가져오기</code>를 누르면 <code>본전 매도가 (수수료 포함)</code>까지 이어서 계산됩니다.</li>
+    </ol>
+    <div class="cta-row">
+      <a class="cta-btn" href="https://yunhaer.com/stock-calc/#tax" rel="noopener">주식 계산기 양도소득세 탭 바로 열기 →</a>
+    </div>
+    <div class="callout">
+      <p><strong>검산 방법</strong> — <code>양도소득세</code> 탭에서 <code>해외 (미국 등)</code> · <code>원화</code> · <code>연간 실현손익</code> 12,500,000원을 입력했을 때 <code>총 납부 세액</code>이 <strong>2,200,000원</strong>, <code>실효세율</code>이 17.60%, <code>세후 실수령액</code>이 <strong>10,300,000원</strong>으로 나오면 표 1과 같은 조건으로 계산된 것입니다.</p>
+    </div>
+
+    <h2 id="sec-7">7. 흔히 하는 실수와 계산기 주의사항</h2>
+    <p>실제 신고에서 가장 자주 어긋나는 부분을 모았습니다. 세금을 줄이려는 시도보다, <strong>이미 낸 세금을 가산세로 늘리지 않는 것</strong>이 먼저입니다.</p>
+    <ul class="check">
+      <li><strong>“증권사가 알아서 원천징수한다”</strong> — 해외주식 양도소득세는 국내주식처럼 매도 때 원천징수되지 않고 다음 해 5월 확정신고 대상입니다. 증권사 대행 서비스는 별도 신청·확인 대상일 수 있습니다.</li>
+      <li><strong>“손실은 다음 해로 넘어간다”</strong> — 해외주식 손실의 이월공제는 없습니다. 같은 해 안에서 다른 해외주식 이익과 통산해야 합니다.</li>
+      <li><strong>“국내주식 손익과 다 합쳐진다”</strong> — 일반 개인의 비과세 국내주식 매매차익과는 통산할 수 없습니다. 대주주가 양도한 상장주식·비상장주식 등 과세대상 국내주식만 같은 해 통산 대상입니다.</li>
+      <li><strong>“배당소득도 양도세와 합산한다”</strong> — 배당소득은 양도소득과 별개입니다. 국내에서는 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수되고, 연간 금융소득이 2,000만 원을 넘으면 종합과세됩니다. 해외에서 낸 세금은 외국납부세액공제를 받을 수 있습니다.</li>
+      <li><strong>“국내·해외 각각 250만 원씩 공제된다”</strong> — 국내·해외 주식 양도소득 합산 250만 원 1회만 공제됩니다.</li>
+      <li><strong>“환율은 아무 날이나 넣어도 된다”</strong> — 양도가액은 매도 결제대금 입금일, 취득가액·필요경비는 취득 결제대금 출금일의 기준환율을 적용합니다.</li>
+      <li><strong>“250만 원 이하면 신고 안 해도 된다”</strong> — 낼 세금은 0원이지만 신고 의무는 그대로입니다. 양도소득금액 250만 원은 연간 소득금액 100만 원을 넘으므로, 부양가족 인적공제 등 다른 요건에 영향을 줄 수 있다는 점도 국세청 안내에 있으니 확인하세요.</li>
+    </ul>
+    <div class="callout warn">
+      <p><strong>계산기 3억 원 초과 구간 주의</strong> — 이 계산기의 <code>양도소득세</code> 탭은 과세표준 3억 원을 넘는 부분에 25% + 지방소득세 2.5% = <strong>27.5%</strong>를 적용하도록 되어 있습니다. 이 누진 구조는 국내 상장주식 대주주 등에 적용되는 세율입니다. 국세청 세율표상 해외주식(“그 밖의 주식등”, 소득세법 제104조 제1항 제12호)은 <strong>20% 단일세율(지방소득세 포함 22%)</strong>이므로, 과세표준이 3억 원을 넘는 고액 구간에서는 계산기 결과가 실제보다 크게 나올 수 있습니다. <strong>과세표준 3억 원 이하(대부분의 개인 투자자) 구간은 22%로 동일하게 맞습니다.</strong> 3억 원을 넘는 경우 국세청 홈택스·세무 전문가로 실제 세액을 확인하세요.</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>무신고·과소신고는 가산세가 붙습니다.</strong> 신고 기한을 놓치거나 실현손익을 빠뜨리면 추가 세금이 생길 수 있으니, 증권사의 해외주식 양도소득 내역을 대조해 빠짐없이 신고하세요. 이 글과 계산기는 참고용이며 실제 신고 전에는 국세청 홈택스와 공식 안내를 확인해야 합니다.</p>
+    </div>
+
+    <h2 id="sec-8">8. 자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>Q. 미국주식 양도소득세 22%는 어떻게 나온 숫자인가요?</summary>
+      <p>A. 해외주식(“그 밖의 주식등”) 양도차익에는 양도소득세 20%에 그 10%인 지방소득세 2%가 더해져 22%가 됩니다. 여기서 연 250만 원 기본공제를 뺀 과세표준에 적용하며, 국세청 세율표상 해외주식은 20% 단일세율입니다. 과세표준 3억 원까지 20%, 초과분 25%인 누진세율은 국내 상장주식 대주주 등에 적용되는 구조입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 이익이 250만 원 이하면 아무것도 안 해도 되나요?</summary>
+      <p>A. 낼 세금은 0원이지만 신고 의무는 그대로 있습니다. 원칙적으로 해외주식 양도소득이 있으면 확정신고 대상이며, 양도소득금액이 250만 원인 경우에도 연간 소득금액 100만 원을 넘어 부양가족 인적공제 대상에서 빠질 수 있다는 점을 국세청 안내서가 짚고 있습니다. 계산기로 0원이 나온 경우라도 신고·증빙을 확인해 두세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 손실이 난 해에도 신고해야 하나요?</summary>
+      <p>A. 손실만 있는 해에는 낼 세금이 0원이지만, 손실을 같은 해 다른 해외주식 이익과 통산하려면 확정신고가 필요합니다. 해외주식 손실은 국내주식·근로소득과 통산되지 않고(과세대상 국내주식은 예외) 다음 해로 이월되지 않으므로, 같은 해 안에서 통산해 두는 것이 중요합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 환율은 어느 시점 기준으로 넣어야 하나요?</summary>
+      <p>A. 양도가액은 양도대금이 입금되는 날(매도 결제일), 취득가액과 필요경비는 결제대금이 출금되는 날(취득 결제일)의 기준환율·재정환율을 적용합니다. 여러 번 나눠 샀다 팔았다면 건별 환율이 각각 적용되므로, 계산기의 <code>원/달러 환율</code>은 평균 참고값으로 쓰고 정확한 신고는 증권사의 해외주식 양도소득 내역을 기준으로 하세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 언제, 어떻게 신고·납부하나요?</summary>
+      <p>A. 해외주식은 예정신고 없이 다음 해 5월 1일~31일에 확정신고·납부합니다. 2026년에 판 이익은 2027년 5월 31일(월)까지입니다. 국세청 홈택스에서 전자신고하거나 주소지 관할 세무서에 신고서를 제출하며, 배우자·직계존비속에게 증여받은 주식을 1년 내 파는 경우 등 특수한 경우는 취득가액 계산이 달라질 수 있습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 계산기에서 과세표준 3억 원을 넘으면 세율이 27.5%로 나오는데요?</summary>
+      <p>A. 계산기의 <code>양도소득세</code> 탭은 과세표준 3억 원 초과분에 국내 대주주 누진세율(25% + 지방세 2.5% = 27.5%)을 적용하도록 되어 있습니다. 국세청 세율표상 해외주식은 20% 단일세율(지방세 포함 22%)이므로 3억 원 초과 고액 구간은 계산기 결과가 실제보다 크게 나올 수 있습니다. 3억 원 이하 구간은 22%로 동일하며, 3억 원 초과분은 홈택스·세무 전문가로 확인하세요.</p>
+    </details>
+
+    <h2 id="sec-9">9. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-22</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 22일 기준으로 작성했습니다. 운영자는 세무사·변호사·공인회계사·투자자문업자·의료인 등 법령상 전문 자격이 없는 비전문가 개인이며, yunhaer.com의 모든 도구와 글은 <strong>일반 정보·단순 계산 참고용</strong>입니다.</p>
+      <p>세율·요율·공제·법령·정책은 기준일 이후 변경될 수 있고, 개인의 조건에 따라 결과가 달라질 수 있습니다. 중요한 판단을 내리기 전에 국세청(홈택스), 금융감독원, 국가법령정보센터 등 공식 기관 또는 세무사·변호사 등 전문가의 확인을 받으시길 권합니다.</p>
+      <p>투자 판단과 손익의 책임은 투자자 본인에게 있으며, 이 글의 어떤 내용도 투자 권유·투자자문이 아닙니다. 2026년 한시 절세 제도(국내시장복귀계좌·환율변동위험회피상품)는 요건 충족 여부와 증빙에 따라 적용 여부가 달라지므로 거래 증권사와 국세청 안내를 반드시 확인하세요.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>도구 소개와 동작 방식은 yunhaer.com 허브와 주식 계산기 페이지, 운영 정책 페이지를 기준으로 정리했습니다. 세율·공제·신고 기한은 국세청 안내와 법령, 2026년 한시 제도는 조세특례제한법 조문과 관계기관·증권사 안내를 확인했습니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="https://yunhaer.com/stock-calc/" rel="noopener">주식 계산기</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+      </div>
+      <div class="sources">
+        <a href="https://www.hometax.go.kr/" rel="noopener" target="_blank">국세청 홈택스</a>
+        <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7711&amp;mi=2312" rel="noopener" target="_blank">국세청 양도소득세 세율 안내</a>
+        <a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=8800&amp;mi=12274" rel="noopener" target="_blank">국세청 양도소득세 세액계산요령</a>
+        <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=7199df9ed3ecaf4c706b8b55367b1e53" rel="noopener" target="_blank">국세청 「2026년 해외주식과 세금」(PDF)</a>
+        <a href="https://www.nts.go.kr/tax/sub/1.1.2.%EC%8B%A0%EA%B3%A0%EB%82%A9%EB%B6%80%EA%B8%B0%ED%95%9C.html" rel="noopener" target="_blank">국세청 신고·납부 기한 안내</a>
+        <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010400&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="noopener" target="_blank">국가법령정보센터 소득세법 제104조</a>
+        <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033071489" rel="noopener" target="_blank">국가법령정보센터 조세특례제한법 제91조의26(RIA)</a>
+        <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033071395" rel="noopener" target="_blank">국가법령정보센터 조세특례제한법 제91조의27</a>
+        <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156740408" rel="noopener" target="_blank">재정경제부 보도자료(RIA·환헷지 세제지원)</a>
+        <a href="https://www.sks.co.kr/main/customer/notice/CU_12000_S02.cmd?senumber=28362" rel="noopener" target="_blank">SK증권 RIA 세제혜택 적용기한 안내(2026-12-11)</a>
+        <a href="http://www.hanaw.com/corebbs5/notice/view/view.cmd?bbsSeq=3877" rel="noopener" target="_blank">하나증권 RIA 연말 양도소득 공제 유의 안내(2026-12-15)</a>
+      </div>
+    </section>
+
+    <p>같은 계산기에서 평단가·본전 매도가도 이어서 확인해 보세요. 다른 무료 도구는 <a class="inline" href="../">허브 첫 화면</a>에서 상황별로 골라 쓸 수 있고, 블로그의 다른 가이드는 <a class="inline" href="./">블로그 목록</a>에 정리되어 있습니다. 오류 제보나 개선 아이디어는 <a class="inline" href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 보내 주시면 확인 후 반영하겠습니다.</p>
+
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="../">도구 모음으로 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
