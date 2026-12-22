@@ -7,6 +7,7 @@
 
 | 도구 | 주소 |
 | --- | --- |
+| 증거 PDF 패키지 스튜디오 — 호증 번호·모자이크·무결성 해시 (갑 제1호증 번호·모자이크 마스킹·SHA-256 무결성 해시·A4 증거 PDF) | https://yunhaer.com/evidence-bundle-studio/ |
 | 무업로드 오디오 반응형 가사 MV · 쇼츠 스튜디오 (16:9·9:16 WebM 렌더·비주얼라이저 5가지·카라오케 가사·썸네일 PNG·10초 데모 트랙) | https://yunhaer.com/audio-reactive-mv-studio/ |
 | 진짜 삭제 PDF 먹칠·메타데이터 소거 & 포렌식 검증기 (재래스터화 이미지 전용 PDF·민감정보 자동 탐지·포렌식 검증 리포트·가짜 먹칠 적발) | https://yunhaer.com/true-pdf-redactor/ |
 | VISION CHECK — 유튜브 업로드 전 영상 건강검진 (검은 화면·정지·흐림·무음·클리핑 타임라인 마커·건강 점수·요약 카드 PNG·14초 내장 샘플) | https://yunhaer.com/vision-check/ |
