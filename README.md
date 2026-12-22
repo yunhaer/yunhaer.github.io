@@ -7,6 +7,7 @@
 
 | 도구 | 주소 |
 | --- | --- |
+| 우리말 톡톡 교정기 — 맞춤법·띄어쓰기·헷갈리는 말 사전 (맞춤법 264·기초 띄어쓰기 138 규칙·헷갈리는 말 45쌍 비교 사전·브라우저 로컬) | https://yunhaer.com/korean-fix-studio/ |
 | 증거 PDF 패키지 스튜디오 — 호증 번호·모자이크·무결성 해시 (갑 제1호증 번호·모자이크 마스킹·SHA-256 무결성 해시·A4 증거 PDF) | https://yunhaer.com/evidence-bundle-studio/ |
 | 무업로드 오디오 반응형 가사 MV · 쇼츠 스튜디오 (16:9·9:16 WebM 렌더·비주얼라이저 5가지·카라오케 가사·썸네일 PNG·10초 데모 트랙) | https://yunhaer.com/audio-reactive-mv-studio/ |
 | 진짜 삭제 PDF 먹칠·메타데이터 소거 & 포렌식 검증기 (재래스터화 이미지 전용 PDF·민감정보 자동 탐지·포렌식 검증 리포트·가짜 먹칠 적발) | https://yunhaer.com/true-pdf-redactor/ |
