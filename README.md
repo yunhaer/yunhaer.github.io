@@ -62,14 +62,17 @@
 
 ## 구성
 
-- `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인, 푸터에 정책 페이지 5종 1클릭 링크)
+- `index.html` — 허브 페이지 (외부 스크립트·폰트 요청 없음, CSS 인라인, 헤더에 `블로그` 링크, 푸터에 정책 페이지 5개 1클릭 링크)
+- `blog/index.html` — 자체 정적 블로그 목록 (분류 필터: 전체 / 웹도구 가이드 / 업데이트 노트, 카드 리스트, 면책·출처 안내)
+- `blog/getting-started.html` — 첫 오리지널 가이드 글 「yunhaer.com 무료 웹도구 200% 활용 가이드」 (기준일 2026-12-22, 면책·출처 포함)
+- `blog/post-template.html` — 새 글 표준 템플릿 (`noindex`, 사이트맵 제외)
 - `about.html` — 소개 (비전문가 개인 운영 프로젝트, blog.yunhaer.com·유튜브 @yunhaer 안내)
 - `terms.html` — 이용약관
 - `privacy.html` — 개인정보처리방침 (브라우저 로컬 처리, Google AdSense 쿠키·맞춤형 광고 고지, 문의 contact@yunhaer.com)
 - `disclaimer.html` — 면책·법적 고지 (세무사법·변호사법·자본시장법 경계, 분야별 맞춤 면책, 광고·제휴 이해관계 공개)
 - `contact.html` — 문의 (contact@yunhaer.com — 수신 전용 포워딩, 회신은 운영자 메일(yunhaer@naver.com)로 발송될 수 있음)
 - `og-image.png` — 공유 썸네일 (1200×630, `make_og.py` 로 생성)
-- `robots.txt`, `sitemap.xml` (허브 + 도구 페이지 + 정책 페이지 5종 전체 URL)
+- `robots.txt`, `sitemap.xml` (허브 + 도구 페이지 + 정책 페이지 5개 + 블로그 전체 URL)
 - `CNAME` — yunhaer.com
 - `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 배포
 
