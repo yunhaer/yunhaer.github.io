@@ -59,7 +59,7 @@
   }
   a{ color:inherit; text-decoration:none; }
   a:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:14px; }
-  .page{ max-width:1040px; margin:0 auto; min-height:100vh; min-height:100svh; padding:20px 16px 26px; display:flex; flex-direction:column; }
+  .page{ max-width:560px; margin:0 auto; min-height:100vh; min-height:100svh; padding:20px 16px 26px; display:flex; flex-direction:column; }
   .stage{ flex:1; display:grid; grid-template-columns:minmax(0,1fr); gap:22px; align-content:start; }
   .col{ min-width:0; }
   h1,h2,p{ overflow-wrap:anywhere; }
@@ -162,8 +162,8 @@
   footer.site a:hover{ color:var(--brand); }
   footer.site .sep{ opacity:.5; }
 
-  @media (min-width:900px){
-    .page{ padding:52px 24px 32px; }
+  @media (min-width:1024px) and (orientation:landscape){
+    .page{ max-width:1040px; padding:52px 24px 32px; }
     .stage{ grid-template-columns:minmax(0,432px) minmax(0,472px); justify-content:center; gap:28px; align-items:start; align-content:center; }
     footer.site{ max-width:932px; flex-direction:row; justify-content:space-between; align-items:center; text-align:left; padding-top:18px; }
   }
@@ -264,14 +264,13 @@
 (function(){
   "use strict";
   /* 전화번호는 문자 코드 조각으로 두고 실행 시에만 조합합니다. 정적 HTML 원문에 번호가 그대로 드러나지 않게 하려는 조치입니다. */
-  var INTL = String.fromCharCode.apply(null, [43,56,50,49,48,56,48,57,56,48,48,55,48]);
-  var bare = INTL.replace(/^\+/, "");
-  var local = ("0" + bare.slice(2)).replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3");
+  var TEL = String.fromCharCode.apply(null, [48,49,48,56,48,57,56,48,48,55,48]);
+  var local = TEL.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3");
 
   var call = document.getElementById("actCall");
   var sms  = document.getElementById("actSms");
-  if (call) call.setAttribute("href", "tel:" + INTL);
-  if (sms)  sms.setAttribute("href", "sms:" + INTL);
+  if (call) call.setAttribute("href", "tel:" + TEL);
+  if (sms)  sms.setAttribute("href", "sms:" + TEL);
 
   function buildVCard(){
     return [
