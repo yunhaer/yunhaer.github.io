@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법 | YUNHAER 블로그</title>
+<meta name="description" content="[AI 실전 3강] 약관·계약서·PDF 보고서를 안전하게 AI로 분석하는 4단계 루틴. 개인정보 가리기, 구조 지도 뽑기, 위험·예외 조항 재질문, 원문 대조 검수와 복붙용 프롬프트 네 가지를 2026년 12월 22일 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/ai-course-03-docs-summary.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법">
+<meta property="og:description" content="약관·계약서·PDF 보고서를 안전하게 AI로 분석하는 4단계 루틴. 개인정보 가리기, 구조 지도 뽑기, 위험·예외 조항 재질문, 원문 대조 검수와 복붙용 프롬프트 네 가지를 2026년 12월 22일 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/ai-course-03-docs-summary.html">
+<meta property="og:image" content="https://yunhaer.com/blog/images/ai-course-03-hero.png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="돋보기로 약관·PDF 문서를 살피는 여성과 서류를 든 로봇, '개인정보 안전 체크·위약금·해지 조건 찾기·두 문서 비교·누락 잡아내는 검수 질문' 체크리스트가 그려진 일러스트. '[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법' 문구">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:section" content="AI 실전 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법">
+<meta name="twitter:description" content="약관·계약서·PDF 보고서를 안전하게 AI로 분석하는 4단계 루틴. 개인정보 가리기부터 원문 대조 검수까지 복붙용 프롬프트 네 가지를 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/blog/images/ai-course-03-hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법",
+  "description": "약관·계약서·PDF 보고서를 안전하게 AI로 분석하는 4단계 루틴. 개인정보 가리기, 구조 지도 뽑기, 위험·예외 조항 재질문, 원문 대조 검수와 복붙용 프롬프트 네 가지를 2026년 12월 22일 기준으로 정리한 안내입니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "articleSection": "AI 실전 가이드",
+  "image": "https://yunhaer.com/blog/images/ai-course-03-hero.png",
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/ai-course-03-docs-summary.html",
+  "url": "https://yunhaer.com/blog/ai-course-03-docs-summary.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "YUNHAER 웹도구", "item": "https://yunhaer.com/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://yunhaer.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "AI 실전 3강 — 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법", "item": "https://yunhaer.com/blog/ai-course-03-docs-summary.html" }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero + diagram images */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+  figure.diagram{ margin:18px 0 8px; text-align:center; }
+  figure.diagram img{ display:block; width:100%; max-width:540px; height:auto; margin:0 auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:#0b1730; }
+  figure.diagram figcaption{ margin-top:8px; font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; word-break:keep-all; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; word-break:keep-all; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; word-break:keep-all; }
+  .summary li strong{ color:var(--text); }
+
+  /* course card */
+  .course-card{ margin:18px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .course-card .tag{ display:inline-block; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:7px; padding:2px 9px; }
+  .course-card > p{ margin:8px 0 10px; font-size:.85rem; color:var(--muted); word-break:keep-all; }
+  .course-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .course-list li{ display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:8px; margin:0; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:.82rem; line-height:1.5; color:var(--soft); word-break:keep-all; }
+  .course-list li .no{ display:grid; place-items:center; width:24px; height:24px; border-radius:7px; background:var(--bg-soft); color:var(--muted); font-weight:850; font-size:.74rem; }
+  .course-list li .state{ font-size:.7rem; font-weight:800; color:var(--muted); white-space:nowrap; padding:2px 7px; border-radius:6px; border:1px solid var(--border); }
+  .course-list li.current{ border-color:var(--brand); background:var(--brand-soft); color:var(--text); font-weight:750; }
+  .course-list li.current .no{ background:var(--brand); color:#fff; }
+  .course-list li.current .state{ color:var(--brand); border-color:var(--brand); background:var(--card); }
+  .course-list li.upcoming{ opacity:.82; }
+  .course-list li.done .no{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); }
+  .course-list li.done .state{ color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .course-list li .ttl a{ font-weight:700; color:var(--text); }
+  .course-list li .ttl a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* copy cards + example card */
+  .copy-card, .example-card{ margin:12px 0; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow:hidden; }
+  .copy-head, .example-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--bg-soft); border-bottom:1px solid var(--border); }
+  .copy-head strong, .example-head strong{ font-size:.9rem; color:var(--text); line-height:1.5; word-break:keep-all; }
+  .copy-btn{ flex:none; border:1px solid var(--border); background:var(--card); color:var(--brand); font:inherit; font-size:.78rem; font-weight:800; border-radius:9px; padding:6px 11px; cursor:pointer; line-height:1.4; }
+  .copy-btn:hover, .copy-btn:focus-visible{ border-color:var(--brand); outline:none; }
+  .copy-btn.done{ color:var(--accent); border-color:var(--accent); }
+  .copy-text{ margin:0; padding:13px 15px; font-family:inherit; font-size:.88rem; line-height:1.75; color:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; color:var(--soft); word-break:keep-all; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+  .steps li > strong{ display:block; margin-bottom:2px; color:var(--text); }
+  .steps li .ex{ display:block; margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.65; }
+  .steps li .ex strong{ display:inline; color:var(--soft); }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; word-break:keep-all; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .course-list li{ grid-template-columns:22px 1fr auto; gap:7px; padding:8px; font-size:.78rem; }
+    .course-list li .state{ padding:2px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">AI 실전 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">AI 실전 가이드</span>
+      <time datetime="2026-12-22">2026. 12. 22.</time>
+      <span>기준일 2026-12-22</span>
+      <span>약 11분</span>
+    </div>
+    <h1>[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</h1>
+    <p class="lead">약관 30쪽, 계약서 20쪽, 보고서 PDF 50쪽을 AI 창에 넣고 <strong>“요약해 줘”</strong> 한 줄만 적으면 답은 꽤 그럴듯하게 나옵니다. 문제는 그 그럴듯함입니다. 위약금·해지·면책처럼 분량은 한두 줄인데 돈과 책임이 걸린 조항이 조용히 빠집니다. 이 글은 「직장인·1인 사업자 AI 실전 10강」의 3강으로, <strong>① 개인정보 가리기 → ② 구조 지도 뽑기 → ③ 위험·예외 조항만 재질문 → ④ 원문 대조 검수</strong> 4단계 문서 해부 루틴과 복붙용 프롬프트 네 가지를 2026년 12월 22일 기준으로 정리했습니다. 질문을 짜는 공식은 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>, AI가 지어내는 답을 거르는 법은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에서 이어서 다룹니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-why">그냥 “요약해 줘”가 위험한 이유</a></li>
+      <li><a href="#sec-safety">안전한 문서 업로드 전 3가지 체크</a></li>
+      <li><a href="#sec-routine">4단계 문서 해부 루틴</a></li>
+      <li><a href="#sec-prompts">복사해서 바로 쓰는 문서 분석 프롬프트 4개</a></li>
+      <li><a href="#sec-longdoc">긴 문서 쪼개서 먹이는 법</a></li>
+      <li><a href="#sec-mistakes">흔한 초보 실수 3가지</a></li>
+      <li><a href="#sec-checklist">문서 분석 체크리스트</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <figure class="hero">
+      <img src="/blog/images/ai-course-03-hero.png" alt="돋보기로 약관·PDF 문서를 살피는 여성과 서류를 든 로봇, '개인정보 안전 체크·위약금·해지 조건 찾기·두 문서 비교·누락 잡아내는 검수 질문' 체크리스트와 자물쇠·경고 표시가 그려진 일러스트. '[AI 실전 3강] 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법' 문구" width="1672" height="941" decoding="async">
+      <figcaption>요약은 ‘빼는 일’이 아니라 ‘무엇을 남길지 고르는 일’입니다. 가리기 → 구조 지도 → 위험 조항 재질문 → 원문 대조, 순서만 바꿔도 빠지는 조항이 줄어듭니다.</figcaption>
+    </figure>
+
+    <section class="summary" aria-label="3줄 핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li>긴 문서를 그냥 <strong>“요약해 줘”</strong>라고 넣으면 AI는 눈에 띄는 앞부분과 익숙한 문단만 골라 정리하고, <strong>위약금·해지·면책처럼 분량이 적고 어려운 조항</strong>은 조용히 빠집니다. 요약은 ‘고르는 일’이라서, 무엇을 남길지를 내가 지정해야 합니다.</li>
+        <li>순서는 4단계입니다. <strong>① 개인정보 가리기 → ② 구조 지도(목차·조항 번호) 뽑기 → ③ 위험·예외 조항만 재질문 → ④ 원문 대조 검수.</strong> ②에서 만든 지도가 있으면 ‘빠진 조항’을 눈으로 확인할 수 있습니다.</li>
+        <li>약관·계약서의 효력과 위약금 같은 <strong>법률·계약 판단은 전문가 확인</strong>이 먼저입니다. AI는 찾고 정리하는 데까지 쓰고, 숫자·기한·조항 번호는 원문에서 직접 대조하세요. AI가 지어내는 답을 거르는 법은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에 정리해 두었습니다.</li>
+      </ol>
+    </section>
+
+    <section class="course-card" aria-label="AI 실전 10강 전체 목차">
+      <span class="tag">AI 실전 10강 · 전체 목차</span>
+      <p>직장인·1인 사업자를 위한 <strong>AI 실전 10강</strong> 시리즈입니다. 1강부터 순서대로 보면 좋고, 지금 읽는 글은 <strong>3강</strong>입니다. 4강 이후는 순차 공개 예정입니다.</p>
+      <ol class="course-list">
+        <li class="done"><span class="no" aria-hidden="true">1</span><span class="ttl"><a href="ai-course-01-setup.html">처음 쓸 때 5분 만에 세팅하는 법 — 개인정보·기억·역할 기본 설정</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">2</span><span class="ttl"><a href="ai-course-02-prompt-basics.html">결과 품질이 확 달라지는 질문 공식 4단계 (목적·맥락·조건·형식)</a></span><span class="state">완료</span></li>
+        <li class="current"><span class="no" aria-hidden="true">3</span><span class="ttl">긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</span><span class="state" aria-current="page">지금 보는 글</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">4</span><span class="ttl">어색하지 않은 업무 메일·답장·사과문 1분 완성</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">5</span><span class="ttl">조사 보고서·비교표 만들기와 출처 팩트체크 루틴</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">6</span><span class="ttl">엑셀·표 데이터 정리와 숫자 오류 걸러내기</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">7</span><span class="ttl">블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">8</span><span class="ttl">회의 준비·녹취 요약·결정 사항과 할 일 자동 추출</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">9</span><span class="ttl">반복 업무 줄이기 — 나만의 프롬프트 템플릿·체크리스트 조립</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">10</span><span class="ttl">처음부터 끝까지 연결하는 나만의 AI 실전 워크플로우 완성</span><span class="state">예정</span></li>
+      </ol>
+    </section>
+
+    <h2 id="sec-why">1. 그냥 “요약해 줘”가 위험한 이유</h2>
+    <p>약관 30쪽, 계약서 20쪽, 보고서 PDF 50쪽. 이런 문서를 AI 창에 통째로 넣고 “요약해 줘”라고 한 줄 적으면, 답은 꽤 그럴듯하게 나옵니다. 문제는 그 그럴듯함입니다. AI의 요약은 문서 전체를 균등하게 줄인 결과가 아니라, <strong>가장 눈에 띄는 부분 — 첫 페이지, 소제목, 익숙한 문단 — 을 골라 정리한 결과</strong>에 가깝습니다.</p>
+    <p>그래서 늘 비슷한 조항이 빠집니다. 위약금, 중도 해지, 자동 갱신, 면책, 책임 한도처럼 <strong>분량은 한두 줄인데 돈과 책임이 걸린 조항</strong>입니다. 글도 어렵고, 문서 뒤쪽이나 부록·각주에 숨어 있기 때문에 ‘핵심’을 지정하지 않은 요약에서는 가장 먼저 사라집니다.</p>
+    <p>더 신경 쓰이는 건, <strong>AI는 자기가 못 본 조항을 “없다”고 말해 주지 않는다</strong>는 점입니다. 빠진 조항이 있어도 목차처럼 매끄러운 요약이 나옵니다. 그래서 “요약이 잘됐나?”가 아니라 “빠진 게 있나?”를 확인하는 절차가 따로 필요합니다.</p>
+
+    <h3>“요약해 줘” 한 줄에서 자주 생기는 일</h3>
+    <ul>
+      <li><strong>앞은 자세히, 뒤는 뭉개짐</strong> — 문서가 길면 중간·끝부분의 조항을 몇 줄로 묶거나 아예 다루지 않습니다. 입력 한도(한 번에 넣을 수 있는 글자 수)를 넘기면 뒷부분이 잘려 나가기도 합니다.</li>
+      <li><strong>위험 조항이 ‘핵심’에서 밀림</strong> — 위약금·해지·자동 갱신·면책·관할 법원은 문장이 짧고 어렵습니다. “주요 내용”을 묻기만 하면 쉬운 조항들 사이에 묻힙니다.</li>
+      <li><strong>문서에 없는 내용이 보충됨</strong> — 문서에 없는 기준을 “일반적으로는”, “통상” 같은 표현과 함께 덧붙입니다. 이른바 환각(Hallucination, 사실이 아닌 내용을 그럴듯하게 지어내는 것)입니다.</li>
+      <li><strong>원본 개인정보가 통째로 올라감</strong> — 계약서 표지·서명란·첨부에 이름, 연락처, 계좌번호, 주민등록번호가 남아 있는 채로 AI에 들어갑니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>요약이 나빠서가 아닙니다.</strong> 무엇을 남길지 지정하지 않았기 때문입니다. 아래 4단계 루틴은 ‘요약’을 맨 앞이 아니라 맨 뒤로 옮겨, 지도와 위험 조항을 먼저 만드는 순서입니다.</p>
+    </div>
+
+    <h2 id="sec-safety">2. 안전한 문서 업로드 전 3가지 체크</h2>
+    <p>내용을 묻기 전에, 이 문서를 AI에 넣어도 되는지부터 확인합니다. 순서는 간단합니다 — <strong>민감정보 확인 → 가린 사본 만들기 → 원본 따로 보관하기.</strong></p>
+    <ol class="steps">
+      <li><strong>① 이 문서에 무엇이 들어 있는지 확인 — 공개 범위 정하기</strong>문서 첫 장만 넘기지 말고 표지·머리말·꼬리말·서명란·첨부까지 훑어보세요. 주민등록번호, 계좌번호, 전화번호, 이메일, 상호와 담당자 실명, 서명·직인, 계약 금액이 보이면 그대로 넣지 않습니다. 회사 내부 자료는 외부에 올려도 되는지 사내 규정도 함께 확인해야 합니다.<span class="ex"><strong>TIP:</strong> 공개된 약관·보도자료·정부 안내문처럼 누구나 볼 수 있는 문서는 그대로 넣어도 괜찮습니다. 판단이 서지 않으면 ‘가린 사본’으로 가는 편이 안전합니다.</span></li>
+      <li><strong>② 가린 사본을 먼저 만든다 — 원본이 아니라 사본에서 지우기</strong>이름은 ‘김○○’, 회사는 ‘A사’, 번호는 끝 네 자리만 남기는 식으로 바꿉니다. PDF는 화면에서 검은 네모로 덮거나 형광펜을 칠하는 것만으로는 지워지지 않습니다. 그 밑에 있는 글자를 복사하면 그대로 읽히고, 파일 속 작성자·회사명·파일 경로 같은 메타데이터(Metadata, 파일에 숨은 생성 정보)와 주석·첨부도 그대로 남습니다. <a class="inline" href="../true-pdf-redactor/">진짜 삭제 PDF 도구(true-pdf-redactor)</a>처럼 글자와 메타데이터를 실제로 지우고 이미지로 다시 구워 주는 도구로 지운 뒤, 저장한 파일을 다시 열어 글자가 선택되지 않는지 확인하고 올리세요. 이 도구는 브라우저 안에서만 처리하고 파일을 서버로 보내지 않습니다.<span class="ex"><strong>주의:</strong> 가린 사본을 만들었다고 끝이 아닙니다. 저장한 뒤 새로 열어 검색(찾기)으로 이름·번호가 잡히지 않는지 확인하세요.</span></li>
+      <li><strong>③ 원본은 원본대로 따로 보관한다 — 대조·증거용 사본 남기기</strong>계약·분쟁·환불처럼 나중에 원문을 대조해야 하는 문서는 원본을 손대지 말고 그대로 보관합니다. AI에 넣은 가린 사본과 원본이 섞이지 않게 파일 이름을 ‘날짜_문서명_버전’으로 통일하고, 제출용이라면 호증 번호(증거 번호)와 발생 일시, 원본의 해시(SHA-256, 파일 지문)까지 묶어 한 권의 PDF로 남겨 두면 나중에 “이 사본이 그 원본에서 나왔다”를 확인하기 쉽습니다. <a class="inline" href="../evidence-bundle-studio/">증거 PDF 패키지 스튜디오(evidence-bundle-studio)</a>가 이 조립을 브라우저 안에서 처리합니다.<span class="ex"><strong>TIP:</strong> 원본 파일 이름에 ‘최종’, ‘진짜최종’을 붙이지 말고 날짜와 버전 번호로만 구분하세요. 나중에 어느 사본을 AI에 넣었는지 찾기 쉬워집니다.</span></li>
+    </ol>
+
+    <div class="callout warn">
+      <p><strong>‘가린 줄 알았는데 그대로다’ — 가장 흔한 함정.</strong> 검은 네모·형광펜·스크린샷 캡처만으로는 PDF 속 글자가 지워지지 않습니다. 메타데이터에는 작성자 이름, 회사명, 내 컴퓨터의 파일 경로가 남을 수 있고, 주석과 첨부에는 검토 메모와 별도 파일이 붙어 있을 수 있습니다. AI에 넣기 전에 원본 PDF의 문서 속성 창과 복사·붙여넣기부터 확인하세요.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. AI에 넣기 전 문서 분류 — 그대로 / 가린 사본 / 올리지 않음 (일반 기준) — 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">문서 종류</th>
+            <th scope="col">그대로 올려도 되나</th>
+            <th scope="col">올리기 전에 할 일</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>공개 약관·보도자료<br>정부 안내문</strong></td>
+            <td class="hl">그대로 가능</td>
+            <td>파일 형식과 분량(입력 한도)만 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>내 계약서·견적서<br>사업 문서</strong></td>
+            <td>가린 사본</td>
+            <td>실명·상호·계좌·서명·연락처를 지우고, 원본은 따로 보관합니다. PDF 메타데이터와 주석·첨부도 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>고객 명단·인사·급여<br>건강·의료 문서</strong></td>
+            <td>원칙적으로 올리지 않음</td>
+            <td>꼭 필요하면 최소한만 발췌하고, 사내 규정과 본인 동의 여부를 먼저 확인합니다. 이름·번호는 끝까지 가립니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 문서 종류와 소속 기관의 내부 규정에 따라 다릅니다. 이 표는 일반적인 기준이며 법률 자문이 아닙니다. 회사·기관 문서는 소속 기관의 AI 사용 규정을 먼저 확인하세요.</p>
+
+    <h2 id="sec-routine">3. 4단계 문서 해부 루틴</h2>
+    <p>이제 문서를 AI에 넣는 순서를 바꿉니다. 핵심은 <strong>‘요약’을 맨 마지막으로 미루고, 지도와 위험 조항을 먼저 보는 것</strong>입니다. 아래 도식을 먼저 한눈에 보고, 단계별로 따라오세요.</p>
+
+    <figure class="diagram">
+      <img src="/blog/images/ai-course-03-diagram.png" alt="긴 문서·약관·PDF 4단계 문서 분석 흐름도: 1 개인정보 가리기, 2 구조 지도 뽑기, 3 위험·예외 조항 재질문, 4 원문 대조 검수" width="1000" height="1500" loading="lazy" decoding="async">
+      <figcaption>긴 문서 4단계 문서 해부 루틴 — 가리기 → 지도 → 위험 조항 재질문 → 원문 대조. 저장해 두고 문서를 볼 때마다 순서대로 따라 하세요.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>① 개인정보 가리기 — 넣기 전에 사본에서 지운다</strong>2번 섹션에서 확인한 대로, 실명·상호·번호·서명을 지운 사본을 만듭니다. 원본은 그대로 보관합니다. 문서 전체가 필요하지 않다면 내가 검토할 장(章)만 발췌해도 됩니다.<span class="ex"><strong>예:</strong> “계약서 제3조~제5조만 발췌”, “첨부 사본에서 계좌번호·담당자 연락처 제거”</span></li>
+      <li><strong>② 구조 지도 뽑기 — 요약보다 목차·조항 번호 표부터</strong>AI에게 요약을 시키기 전에, 문서의 뼈대만 표로 뽑게 합니다. 장·절·조 번호, 제목, 페이지 범위, 각 부분이 다루는 내용 한 줄. 이 표가 있으면 마지막에 ‘빠진 조항’을 찾을 수 있고, 긴 문서를 나눠 넣을 때도 길잡이로 씁니다.<span class="ex"><strong>예:</strong> “요약하지 말고 목차·조항 번호·페이지 표만 뽑아 줘. 각 행에 그 조항의 주제를 한 줄로 적어 줘.”</span></li>
+      <li><strong>③ 위험·예외 조항만 재질문 — 돈·기간·책임·예외만 표로</strong>이제 돈과 책임이 걸린 조항을 좁혀서 묻습니다. 위약금, 해지, 자동 갱신, 면책, 책임 한도, 분쟁 관할, ‘단·다만·예외’ 표현. 답에는 반드시 <strong>조항 번호와 원문 인용</strong>을 붙이게 하고, 문서에 없는 내용은 “문서에 없음”이라고 표시하게 합니다.<span class="ex"><strong>예:</strong> “아래 문서에서 위약금·해지·자동 갱신·면책·관할 조항만 표로 뽑고, 원문을 그대로 인용해 줘.” (프롬프트 ②)</span></li>
+      <li><strong>④ 원문 대조 검수 — 인용문으로 원문을 찾아 확인한다</strong>AI가 뽑은 조항 번호와 인용문을 원문에서 검색(찾기)으로 찾아 대조합니다. 인용문이 원문에 없거나, 조항 번호가 어긋나거나, 숫자·기한이 다르면 그 답은 버리고 다시 묻습니다. 요약문만 읽지 말고, ‘단·다만·예외’ 같은 꼬리 키워드가 나오는 문장은 문장 전체를 원문에서 읽어 보세요.<span class="ex"><strong>통과 기준:</strong> 모든 인용문이 원문에서 그대로 검색되고, 조항 번호·금액·기한이 원문과 일치하면 통과입니다.</span></li>
+    </ol>
+
+    <p>요약이 필요하다면 이제 해도 됩니다. 이때는 ②의 지도에 있는 항목이 답에서 빠지지 않았는지 하나씩 대조하세요. 순서를 바꿨을 뿐인데 ‘예쁘지만 비어 있는 요약’이 아니라 ‘빠진 항목이 보이는 요약’이 됩니다. 1단계의 기본 세팅과 질문 공식은 <a class="inline" href="ai-course-01-setup.html">1강</a>과 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>에서 이미 다뤘습니다.</p>
+
+    <h2 id="sec-prompts">4. 복사해서 바로 쓰는 문서 분석 프롬프트 4개</h2>
+    <p>그대로 복사해 붙여 넣고 <code>[ ]</code>나 문서 부분만 채우면 되는 프롬프트 네 가지입니다. <strong>①은 문서를 처음 받았을 때, ②는 돈과 책임 조항만 볼 때, ③은 두 문서(지난해와 올해 계약서, 내 계약서와 표준 약관 등)를 비교할 때, ④는 마지막 검수</strong>에 씁니다. 오른쪽 위 <strong>복사</strong> 버튼을 누르면 바로 클립보드에 담깁니다.</p>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>① 핵심 5줄 + 숨은 조건 — 문서 첫 분석용</strong>
+        <button type="button" class="copy-btn" data-copy="copy-doc-1" aria-label="프롬프트 1 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-doc-1">아래 문서를 요약하기 전에, 이 문서의 목적과 내게 적용되는 대상인지 한 줄로 먼저 확인해 줘.
+
+[요청]
+1) 핵심 내용을 5줄 이내로 정리하고, 각 줄 끝에 근거 조항 번호(또는 페이지)를 붙여 줘.
+2) 내가 놓치기 쉬운 '숨은 조건'을 3가지 뽑아 줘. (전제 조건, 예외·단서, 추가 비용, 내가 해야 할 의무, 기한)
+3) 각 항목은 [원문 인용]과 [쉬운 말 설명]을 구분해서 적어 줘.
+4) 문서에 적혀 있지 않은 내용은 추측하지 말고 "문서에 없음"이라고 표시해 줘.
+5) 확실하지 않거나 해석이 갈리는 부분은 마지막에 "확인 필요"로 모아 줘.
+
+[문서]
+여기에 가린 문서 내용을 붙여 넣으세요.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>② 위약금·해지·면책 조항 뽑기 — 돈과 책임 조항만 표로</strong>
+        <button type="button" class="copy-btn" data-copy="copy-doc-2" aria-label="프롬프트 2 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-doc-2">아래 문서에서 돈과 책임에 관한 조항만 찾아 표로 정리해 줘.
+
+[찾을 항목]
+- 위약금 · 손해배상 · 지연 이자
+- 해지 · 중도 해지 · 철회 · 자동 갱신
+- 면책 · 책임 한도 · 보증 제한
+- 분쟁 해결(관할 법원 · 준거법)
+
+[형식]
+| 구분 | 조항 번호 | 원문 그대로 | 내가 부담하는 것 | 확인할 점 |
+|---|---|---|---|---|
+
+[조건]
+- 원문은 바꾸지 말고 그대로 인용해 줘. 일부만 인용하면 어디를 줄였는지 표시해 줘.
+- 해당 조항이 없으면 "없음"이라고 쓰고, 비슷한 표현이 다른 조항에 있는지 알려 줘.
+- 해석이 갈리는 조항은 단정하지 말고 "해석은 전문가 확인 필요"라고 덧붙여 줘.
+- 문서에 없는 법령·판례를 지어내지 마.
+
+[문서]
+여기에 가린 문서 내용을 붙여 넣으세요.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>③ 두 문서 A·B 차이점 비교 — 달라진 것부터</strong>
+        <button type="button" class="copy-btn" data-copy="copy-doc-3" aria-label="프롬프트 3 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-doc-3">문서 A와 문서 B를 같은 기준으로 비교해 줘. 어느 쪽이 좋다고 단정하지 말고 달라진 점만 나열해 줘.
+
+[비교 기준]
+- 대상 · 기간 · 금액 · 지급과 갱신 조건
+- 해지 · 위약금 · 환불 조건
+- 의무와 책임 범위 · 면책
+- 새로 생긴 조항과 빠진 조항
+
+[형식]
+| 기준 | 문서 A | 문서 B | 달라진 점 |
+|---|---|---|---|
+
+[조건]
+- 두 문서에 모두 없는 항목은 "양쪽 다 없음"으로 표시해 줘.
+- 각 칸에는 조항 번호와 원문 인용을 붙여 줘.
+- A에서 B로 바뀌면서 내게 불리해질 수 있는 부분과, 내가 더 확인해야 할 질문 5개를 따로 정리해 줘.
+
+[문서 A]
+여기에 문서 A의 가린 내용을 붙여 넣으세요.
+
+[문서 B]
+여기에 문서 B의 가린 내용을 붙여 넣으세요.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>④ 꼬리 키워드 5초 통독 검수 — 빠진 조항 잡기</strong>
+        <button type="button" class="copy-btn" data-copy="copy-doc-4" aria-label="프롬프트 4 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-doc-4">아래 문서를 요약하지 말고, '꼬리 키워드'가 나오는 문장만 찾아 원문 그대로 뽑아 줘.
+
+[찾을 키워드]
+단, 다만, 예외, 제외, 포함하지 않는다, 책임을 지지 않는다, 회사가 정한, 필요하다고 판단하는 경우, 변경될 수 있다, 별도로 정한, 사전 통지, 기한, 만료 전
+
+[형식]
+| 키워드 | 위치(조항 · 페이지) | 해당 문장 전체(원문 그대로) | 한 줄 뜻 |
+|---|---|---|---|
+
+[조건]
+- 문장을 요약하거나 다듬지 말고 원문 그대로 옮겨 줘.
+- 같은 키워드가 여러 번 나오면 각각 따로 적고, 맨 위에 총 몇 군데인지 적어 줘.
+- 찾지 못한 키워드는 "없음"이라고 적어 줘.
+- 마지막에 "아직 확인하지 않은 조항 번호"를 목차 기준으로 남겨 줘.
+
+[문서]
+여기에 가린 문서 내용을 붙여 넣으세요.</pre>
+    </div>
+
+    <p>②번과 ④번은 함께 쓰면 좋습니다. ②로 돈과 책임 조항을 먼저 뽑고, ④로 ‘단·다만·예외’ 문장을 전부 훑어 ②에서 빠진 조항이 없는지 확인하세요. 아래 표는 ④가 찾아 주는 키워드가 문서에서 실제로 어떤 일을 하는지 정리한 것입니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 계약서·약관에서 자주 보는 ‘꼬리 키워드’와 확인할 것 (일반 예시 · 법률 자문 아님) — 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">꼬리 키워드</th>
+            <th scope="col">문장에서 하는 일</th>
+            <th scope="col">내가 확인할 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>단 · 다만 · 예외</strong></td>
+            <td>바로 앞의 규정을 뒤집거나 빼 줍니다.</td>
+            <td>무엇이 예외인지, 내 경우가 그 예외에 해당하는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>회사가 정한<br>필요하다고 판단하는 경우</strong></td>
+            <td>기준을 문서 밖(회사 재량)에 둡니다.</td>
+            <td>기준이 어디에 적혀 있는지, 바뀔 때 통지가 오는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>변경될 수 있다<br>별도로 정한</strong></td>
+            <td>나중에 조건이 바뀔 여지를 남깁니다.</td>
+            <td>변경 시 사전 통지 기간과, 내가 해지할 수 있는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>책임을 지지 않는다<br>면책</strong></td>
+            <td>회사의 책임 범위를 줄입니다.</td>
+            <td>어떤 사고까지 책임지지 않는지, 내가 든 손해는 누가 보상하는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>자동 갱신<br>만료 전</strong></td>
+            <td>아무것도 하지 않아도 계약이 이어지게 합니다.</td>
+            <td>갱신 전 통지 기한과 해지 방법(언제까지, 어떻게)을 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>위약금 · 손해배상</strong></td>
+            <td>내가 돈을 물어야 하는 경우를 정합니다.</td>
+            <td>금액 계산 기준, 감면·면제 조건, 상한이 있는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>관할 법원 · 준거법</strong></td>
+            <td>분쟁이 났을 때 어느 법과 어느 법원을 따르는지 정합니다.</td>
+            <td>내 지역과 너무 먼 곳은 아닌지, 소송 비용이 커지지 않는지 확인합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>포함하지 않는다<br>제외</strong></td>
+            <td>요금·혜택·서비스에서 빼는 항목을 정합니다.</td>
+            <td>내가 기대한 서비스나 혜택이 빠지지 않았는지 확인합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 표의 키워드는 예시일 뿐입니다. 업종과 문서 종류에 따라 “별도 약정에 따른다”, “이용자가 동의한 것으로 본다” 같은 표현이 자주 나옵니다. 한 번 써 보고 내 문서에 자주 나오는 표현을 ④번 목록에 추가하세요.</p>
+
+    <h2 id="sec-longdoc">5. 긴 문서 쪼개서 먹이는 법 — 앞·중간·끝 누락 방지</h2>
+    <p>AI 서비스마다 한 번에 넣을 수 있는 분량(입력 한도)이 다르고, 요금제·파일 형식·모델 버전에 따라 수시로 바뀝니다. 한도를 넘기면 용량 초과 오류가 나기도 하지만, 더 조용한 문제는 <strong>한도 안에 들어가도 중간이나 뒤쪽이 뭉개지는 것</strong>입니다. 긴 문서일수록 통째로 넣지 말고 논리 단위로 쪼개서 넣는 편이 누락을 줄입니다. <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>의 질문 공식(목적·맥락·조건·형식)을 조각마다 똑같이 붙이면 결과가 훨씬 일정해집니다.</p>
+
+    <h3>쪼갤 때 지키는 세 가지</h3>
+    <ol class="steps">
+      <li><strong>문서의 경계에서 자른다</strong>페이지를 아무렇게나 반으로 가르지 말고 장·절·조 번호나 페이지 범위(예: 1~10쪽, 11~20쪽)로 자릅니다. 표·각주가 잘리지 않게 앞뒤 한 단락씩 겹쳐서 자르세요.<span class="ex"><strong>예:</strong> “계약서 제1조~제6조(3~7쪽)” / “보고서 1~15쪽, 16~30쪽, 31~끝”</span></li>
+      <li><strong>매 조각에 같은 지도를 붙인다</strong>3번 섹션 ②에서 뽑은 구조 지도(목차·조항 번호)를 조각마다 함께 넣고, “지금 전체의 어디쯤인지”를 알려 줍니다. 지도가 없으면 AI는 조각 하나를 문서 전체로 착각합니다.<span class="ex"><strong>예:</strong> “전체 목차는 아래와 같아. 지금은 그중 제7조~제12조 부분이야.”</span></li>
+      <li><strong>같은 질문지를 세 번 던진다</strong>앞·중간·끝에 똑같은 형식(핵심 3줄 + 위험 조항 + 빠진 것)으로 묻고, 마지막에 “조각별 결과를 합쳐 전체 표로 정리해 줘. 다룬 조항 범위와 아직 다루지 않은 조항을 적어 줘”라고 요청합니다.<span class="ex"><strong>예:</strong> 앞(1~1/3) → 중간(1/3~2/3) → 끝(2/3~끝) → 합치기</span></li>
+    </ol>
+
+    <h3>앞·중간·끝 누락을 막는 3단 확인</h3>
+    <p>조각마다 답이 끝나면, 아래 세 가지를 한 번에 적게 하세요. 이렇게 하면 빠진 조항이 목록으로 드러납니다.</p>
+    <ul>
+      <li><strong>다룬 범위</strong> — “이 답에서 다룬 조항: 제1조~제5조”</li>
+      <li><strong>남은 범위</strong> — “아직 내용을 다루지 않은 조항: 제6조~제12조”</li>
+      <li><strong>이어질 충돌</strong> — “앞·뒤 조각과 부딪힐 수 있는 문장 1개”</li>
+    </ul>
+    <p>마지막 조각까지 끝나면 <strong>“목차에 있지만 아직 내용이 나오지 않은 조항 번호를 모두 적어 줘”</strong>라고 한 번 더 묻습니다. 목록이 비어 있지 않다면, 그 조항만 따로 넣어 다시 물으면 됩니다. 스캔한 종이 문서(사진 PDF)는 글자 인식(OCR, Optical Character Recognition) 품질이 낮으면 숫자·금액이 잘못 읽힙니다. 금액·기한·조항 번호는 반드시 원본과 대조하고, 쪽 번호가 있는 문서라면 “이 문서 몇 쪽까지 읽었나”를 답에 적게 하면 누락된 쪽을 찾기 쉽습니다.</p>
+
+    <div class="callout">
+      <p><strong>끝부분부터 넣어도 됩니다.</strong> 계약서는 보통 서명란·부속 합의·특약이 뒤에 붙고, 특약이 앞의 본문을 덮어쓰는 경우도 있습니다. 내게 위험이 큰 부분(위약금·특약·분쟁 조건)부터 확인하고 싶다면 뒤쪽부터 넣어도 괜찮습니다.</p>
+    </div>
+
+    <h2 id="sec-mistakes">6. 흔한 초보 실수 3가지</h2>
+    <p>4단계 루틴을 알아도 아래 세 가지에 걸리면 결과를 믿을 수 없게 됩니다. 가장 자주 보는 순서대로 정리했습니다.</p>
+    <ol class="steps">
+      <li><strong>원본 PDF를 그대로 올리기 — 가린 줄 알았는데 글자가 남았다</strong>검은 네모·형광펜·스크린샷 캡처만으로는 PDF 속 글자가 지워지지 않습니다. 파일 속성(작성자·회사명·파일 경로)과 주석·첨부도 함께 올라갑니다. 가린 사본은 글자와 메타데이터를 실제로 지운 뒤 저장하고, 다시 열어 검색(찾기)으로 이름·번호가 잡히지 않는지 확인하세요.<span class="ex"><strong>TIP:</strong> 스캔 이미지로 덮어쓰는 방식도 글자 복사는 막지만, 올리기 전에 [문서 속성]과 [첨부] 탭은 한 번 더 확인하세요.</span></li>
+      <li><strong>“요약해 줘” 한 번으로 끝내고, 빠진 조항을 ‘없음’으로 받아들이기</strong>AI는 못 본 조항을 “없다”고 말해 주지 않습니다. 요약문만 읽으면 빠진 게 보이지 않습니다. 조항 번호와 원문 인용을 요구하고, 3번 섹션 ②에서 뽑은 구조 지도에 있는 항목이 답에서 빠지지 않았는지 하나씩 대조하세요. 특히 문서 중간, 부록, 각주, 별첨 약관은 빠지기 쉽습니다.</li>
+      <li><strong>AI의 해석을 법률·계약 판단으로 그대로 믿기</strong>AI는 “이 조항은 무효”, “이대로 서명해도 된다”, “위약금은 얼마”처럼 단정할 수 있지만, 그건 검토 의견이지 법률 판단이 아닙니다. 법령과 판례는 바뀌고, 계약의 효력은 문서 전체와 상황에 따라 달라집니다. AI는 위험한 조항을 찾고 정리하는 데까지 쓰고, 실제 서명·해지·분쟁은 원문과 변호사·노무사·세무사 같은 전문가 확인을 거치세요. 숫자·기한·조항 번호가 틀리거나 없는 내용이 섞이는 신호는 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에 정리해 두었습니다.</li>
+    </ol>
+
+    <h2 id="sec-checklist">7. 문서 분석 체크리스트</h2>
+    <p>위 내용을 한 장으로 줄였습니다. 문서를 AI에 넣기 전과 답을 받은 뒤에 하나씩 확인해 보세요.</p>
+    <ul class="check">
+      <li>문서 안의 민감정보(실명·연락처·계좌·주민등록번호·서명)를 표지·꼬리말·첨부까지 확인했다</li>
+      <li>원본은 그대로 보관하고, 가린 사본을 따로 만들어 올렸다</li>
+      <li>PDF라면 메타데이터·주석·첨부까지 지워진 ‘진짜 삭제본’인지 다시 열어 확인했다</li>
+      <li>이 문서로 원하는 것(요약·비교·위험 조항)을 한 줄로 적은 뒤 질문했다</li>
+      <li>‘요약해 줘’보다 먼저 구조 지도(목차·조항 번호 표)를 뽑았다</li>
+      <li>돈과 책임 조항(위약금·해지·자동 갱신·면책·관할)을 조항 번호와 원문 인용으로 받았다</li>
+      <li>긴 문서는 앞·중간·끝으로 나눠 넣고, 다룬 조항 범위와 안 다룬 조항 번호를 확인했다</li>
+      <li>모든 인용문·금액·기한을 원문에서 찾아 대조했고, 해석이 갈리는 부분은 전문가 확인 대상으로 따로 표시했다</li>
+    </ul>
+
+    <h2 id="sec-faq">8. 자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>Q. 약관을 통째로 올려 “요약해 줘” 하면 안 되나요?</summary>
+      <p>A. 공개된 표준 약관처럼 개인정보가 없는 문서라면 통째로 올려도 괜찮습니다. 다만 그 한 번의 요청으로는 위험 조항이 빠지기 쉬워요. 4단계 루틴(가리기 → 구조 지도 → 위험 조항 재질문 → 원문 대조)을 순서대로 거치거나, 최소한 구조 지도와 위험 조항 카드(프롬프트 ①·②)를 먼저 쓰세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI가 PDF를 다 읽었는지 어떻게 확인하나요?</summary>
+      <p>A. “목차에 있지만 내용이 나오지 않은 조항”과 “이 답에서 다룬 조항 범위”를 표시하게 하고 원문 목차와 비교하세요. 입력 한도를 넘겼거나 일부만 읽은 경우에는 앞·중간·끝으로 나눠 넣고, 5번 섹션의 쪼개기 방법을 쓰면 확인할 수 있습니다. 답이 문서 길이에 비해 지나치게 짧으면 잘렸을 가능성을 먼저 의심하세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 요약 내용이 원문과 다른 것 같거나, 문서에 없는 내용이 섞였어요.</summary>
+      <p>A. 조항 번호와 원문 인용을 요구해 원문에서 직접 찾아보세요(검색·찾기). 인용문이 없거나, 원문에 없는 문장이거나, 조항 번호가 어긋나면 그 부분은 버리고 다시 질문합니다. AI가 지어내는 답의 신호와 재확인 질문은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>를 참고하세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI가 “이 조항은 위법·무효”라고 말하거나 “서명해도 된다”고 하면요?</summary>
+      <p>A. 법률·계약의 효력 판단은 AI가 단정할 일이 아닙니다. AI는 “어떤 조항이 위험해 보이는지, 무엇을 확인해야 하는지”까지 쓰고, 실제 판단은 원문과 변호사·노무사·세무사 등 전문가 확인을 거치세요. 해지·위약금이 걸렸다면 갱신일과 통지 기한을 원문에서 먼저 확인하고 날짜를 적어 두세요.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">9. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-22</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 22일 기준으로 작성한 AI 문서 분석 활용 안내입니다. 운영자는 AI·법률·계약·세무 분야의 전문 자격이 없는 <strong>비전문가 개인</strong>이며, 이 글은 일반 정보 참고용으로 정리한 것입니다. 이 글의 어떤 내용도 특정 AI 서비스나 도구에 대한 비방이나 법률·계약 자문이 아닙니다.</p>
+      <p><strong>법률·계약 판단은 전문가 확인 권장</strong> — 약관·계약서의 효력, 위약금·해지·면책 조항의 해석, 분쟁 대응은 법령·판례·계약 전체 내용과 개별 상황에 따라 달라집니다. 중요한 계약·분쟁·환불·노무 사안은 반드시 원문과 변호사·노무사·세무사 등 전문가의 확인을 받으세요. 이 글의 내용은 법률 자문이 아닙니다.</p>
+      <p><strong>AI 서비스 UI/정책 변동 가능</strong> — 챗GPT·제미나이·클로드 등 각 AI 서비스의 입력 한도, 파일 업로드 방식, 요금제, 데이터 처리 정책과 각 도구의 기능은 기준일 이후에도 수시로 변경될 수 있습니다. 화면과 안내가 다를 수 있으니 각 서비스·도구의 공식 안내를 직접 확인하시길 권합니다.</p>
+      <p>AI가 생성한 내용은 틀릴 수 있습니다. 숫자, 날짜, 금액, 조항 번호는 반드시 원문과 대조하세요. 개인정보와 민감 정보의 입력 여부, 그리고 그 결과에 대한 최종 책임은 이용자 본인에게 있습니다.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>이 글은 2026년 12월 22일 기준으로 각 AI 서비스가 공개한 일반적인 문서 처리·요금 안내와 운영자의 실사용 경험을 바탕으로 새로 쓴 오리지널 입문 글입니다. 타 강의나 인포그래픽을 복제하지 않았으며, 화면 예시는 특정 버전의 캡처가 아닌 설명용 정리입니다.</p>
+      <p>함께 보면 좋은 글 — <a href="ai-course-01-setup.html">1강: 처음 쓸 때 5분 만에 세팅하는 법</a> · <a href="ai-course-02-prompt-basics.html">2강: 결과 품질이 확 달라지는 질문 공식 4단계</a> · <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a></p>
+      <p>문서를 가리거나 증거 자료를 정리할 때는 <a href="../true-pdf-redactor/">진짜 삭제 PDF 도구(true-pdf-redactor)</a> · <a href="../evidence-bundle-studio/">증거 PDF 패키지 스튜디오(evidence-bundle-studio)</a>를 함께 쓸 수 있습니다. 두 도구 모두 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://chatgpt.com/" rel="noopener" target="_blank">ChatGPT 공식</a>
+        <a href="https://help.openai.com/" rel="noopener" target="_blank">OpenAI 고객센터</a>
+        <a href="https://gemini.google.com/" rel="noopener" target="_blank">Gemini 공식</a>
+        <a href="https://support.google.com/gemini/" rel="noopener" target="_blank">Google Gemini 고객센터</a>
+        <a href="https://claude.ai/" rel="noopener" target="_blank">Claude 공식</a>
+        <a href="https://www.anthropic.com/legal/privacy" rel="noopener" target="_blank">Anthropic 개인정보 처리방침</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="ai-course-02-prompt-basics.html">← AI 실전 2강 보기</a>
+    <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별·길들이기 가이드 →</a>
+    <a href="../">도구 모음으로 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.copy-btn[data-copy]');
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.replace(/^\n+|\n+$/g, '');
+      function mark(ok){
+        btn.textContent = ok ? '복사됨!' : '복사 실패';
+        if (ok) { btn.classList.add('done'); } else { btn.classList.remove('done'); }
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function(){
+          btn.textContent = '복사';
+          btn.classList.remove('done');
+        }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ mark(true); }, function(){ mark(fallbackCopy(text)); });
+      } else {
+        mark(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
