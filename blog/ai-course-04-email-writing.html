@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성 | YUNHAER 블로그</title>
+<meta name="description" content="어색한 번역투 없이 상황·상대별 톤을 맞추는 업무 메일 4단계 루틴. 관계별 말투 비교표, 복붙용 프롬프트 네 가지, 완곡한 거절·일정 조율·사과문 공식, 발송 전 체크리스트를 2026년 12월 23일 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/ai-course-04-email-writing.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성">
+<meta property="og:description" content="어색한 번역투 없이 상황·상대별 톤을 맞추는 업무 메일 4단계 루틴. 관계별 말투 비교표, 복붙용 프롬프트 네 가지, 완곡한 거절·일정 조율·사과문 공식, 발송 전 체크리스트를 2026년 12월 23일 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/ai-course-04-email-writing.html">
+<meta property="og:image" content="https://yunhaer.com/blog/images/ai-course-04-hero.png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="노트북과 편지 봉투를 든 로봇 옆에서 손을 내미는 여성, '관계별 말투 설정·완곡한 거절과 일정 조율·실수 인정 사과문·실전 메일 프롬프트' 체크리스트와 '톤 조절·거절·사과·후속 메일' 문구가 그려진 일러스트. '[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성' 문구">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:section" content="AI 실전 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성">
+<meta name="twitter:description" content="관계별 말투 비교표, 복붙용 프롬프트 네 가지, 거절·일정 조율·사과문 공식과 발송 전 체크리스트를 2026년 12월 23일 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/blog/images/ai-course-04-hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성",
+  "description": "어색한 번역투 없이 상황·상대별 톤을 맞추는 업무 메일 4단계 루틴. 관계별 말투 비교표, 복붙용 프롬프트 네 가지, 완곡한 거절·일정 조율·사과문 공식, 발송 전 체크리스트를 2026년 12월 23일 기준으로 정리한 안내입니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "articleSection": "AI 실전 가이드",
+  "image": "https://yunhaer.com/blog/images/ai-course-04-hero.png",
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/ai-course-04-email-writing.html",
+  "url": "https://yunhaer.com/blog/ai-course-04-email-writing.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "YUNHAER 웹도구", "item": "https://yunhaer.com/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://yunhaer.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "AI 실전 4강 — 어색하지 않은 업무 메일·답장·사과문 1분 완성", "item": "https://yunhaer.com/blog/ai-course-04-email-writing.html" }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero + diagram images */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+  figure.diagram{ margin:18px 0 8px; text-align:center; }
+  figure.diagram img{ display:block; width:100%; max-width:540px; height:auto; margin:0 auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:#0b1730; }
+  figure.diagram figcaption{ margin-top:8px; font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; word-break:keep-all; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; word-break:keep-all; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; word-break:keep-all; }
+  .summary li strong{ color:var(--text); }
+
+  /* course card */
+  .course-card{ margin:18px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .course-card .tag{ display:inline-block; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:7px; padding:2px 9px; }
+  .course-card > p{ margin:8px 0 10px; font-size:.85rem; color:var(--muted); word-break:keep-all; }
+  .course-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .course-list li{ display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:8px; margin:0; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:.82rem; line-height:1.5; color:var(--soft); word-break:keep-all; }
+  .course-list li .no{ display:grid; place-items:center; width:24px; height:24px; border-radius:7px; background:var(--bg-soft); color:var(--muted); font-weight:850; font-size:.74rem; }
+  .course-list li .state{ font-size:.7rem; font-weight:800; color:var(--muted); white-space:nowrap; padding:2px 7px; border-radius:6px; border:1px solid var(--border); }
+  .course-list li.current{ border-color:var(--brand); background:var(--brand-soft); color:var(--text); font-weight:750; }
+  .course-list li.current .no{ background:var(--brand); color:#fff; }
+  .course-list li.current .state{ color:var(--brand); border-color:var(--brand); background:var(--card); }
+  .course-list li.upcoming{ opacity:.82; }
+  .course-list li.done .no{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); }
+  .course-list li.done .state{ color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .course-list li .ttl a{ font-weight:700; color:var(--text); }
+  .course-list li .ttl a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* copy cards + example card */
+  .copy-card, .example-card{ margin:12px 0; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow:hidden; }
+  .copy-head, .example-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--bg-soft); border-bottom:1px solid var(--border); }
+  .copy-head strong, .example-head strong{ font-size:.9rem; color:var(--text); line-height:1.5; word-break:keep-all; }
+  .copy-btn{ flex:none; border:1px solid var(--border); background:var(--card); color:var(--brand); font:inherit; font-size:.78rem; font-weight:800; border-radius:9px; padding:6px 11px; cursor:pointer; line-height:1.4; }
+  .copy-btn:hover, .copy-btn:focus-visible{ border-color:var(--brand); outline:none; }
+  .copy-btn.done{ color:var(--accent); border-color:var(--accent); }
+  .copy-text{ margin:0; padding:13px 15px; font-family:inherit; font-size:.88rem; line-height:1.75; color:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+
+  /* before / after example */
+  .ba{ display:grid; gap:8px; margin:12px 0; }
+  .ba .row{ padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--card); font-size:.89rem; line-height:1.75; color:var(--soft); word-break:keep-all; }
+  .ba .row b{ display:inline-block; margin-right:8px; font-size:.74rem; font-weight:850; border-radius:6px; padding:1px 7px; vertical-align:1px; }
+  .ba .row.bad{ border-left:3px solid var(--warn); }
+  .ba .row.bad b{ color:var(--warn); background:color-mix(in srgb, var(--warn) 12%, transparent); }
+  .ba .row.good{ border-left:3px solid var(--accent); }
+  .ba .row.good b{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; color:var(--soft); word-break:keep-all; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+  .steps li > strong{ display:block; margin-bottom:2px; color:var(--text); }
+  .steps li .ex{ display:block; margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.65; }
+  .steps li .ex strong{ display:inline; color:var(--soft); }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; word-break:keep-all; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .course-list li{ grid-template-columns:22px 1fr auto; gap:7px; padding:8px; font-size:.78rem; }
+    .course-list li .state{ padding:2px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">AI 실전 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">AI 실전 가이드</span>
+      <time datetime="2026-12-23">2026. 12. 23.</time>
+      <span>기준일 2026-12-23</span>
+      <span>약 12분</span>
+    </div>
+    <h1>[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성</h1>
+    <p class="lead">AI에게 <strong>“업무 메일 써 줘”</strong> 한 줄만 던지면, 맞춤법은 맞는데 어딘가 남의 말 같은 메일이 나옵니다. <strong>“~에 대해 논의하고자 합니다”</strong> 같은 번역투, 어디까지 사과해야 할지 모르는 과한 사과문, 정작 받는 사람이 알아야 할 기한과 다음 행동이 빠진 문장. 이 글은 「직장인·1인 사업자 AI 실전 10강」의 4강으로, <strong>① 관계별 톤 설정 → ② 메일 구조 4칸 → ③ 거절·사과·일정 조율 → ④ 발송 전 3초 검수</strong> 4단계와 복붙용 프롬프트 네 가지를 2026년 12월 23일 기준으로 정리했습니다. 질문을 짜는 공식은 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>, 긴 문서를 읽히는 법은 <a class="inline" href="ai-course-03-docs-summary.html">3강</a>, AI가 지어내는 답을 거르는 법은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에서 이어서 다룹니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-why">AI가 쓴 메일이 어색하게 느껴지는 이유</a></li>
+      <li><a href="#sec-tone">메일 전 30초 — 상대·목적·관계 정하기</a></li>
+      <li><a href="#sec-routine">4단계 업무 메일 작성 루틴</a></li>
+      <li><a href="#sec-prompts">복사해서 바로 쓰는 메일 프롬프트 4개</a></li>
+      <li><a href="#sec-situations">상황별 공식 — 답장·거절·사과·후속 메일</a></li>
+      <li><a href="#sec-mistakes">흔한 초보 실수 3가지</a></li>
+      <li><a href="#sec-checklist">발송 전 체크리스트</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <figure class="hero">
+      <img src="/blog/images/ai-course-04-hero.png" alt="노트북과 편지 봉투를 든 로봇 옆에서 손을 내미는 여성, '관계별 말투 설정·완곡한 거절과 일정 조율·실수 인정 사과문·실전 메일 프롬프트' 체크리스트와 '톤 조절·거절·사과·후속 메일' 문구가 그려진 일러스트. '[AI 실전 4강] 어색하지 않은 업무 메일·답장·사과문 1분 완성' 문구" width="1672" height="941" decoding="async">
+      <figcaption>좋은 업무 메일은 문장이 예쁜 메일이 아니라, 받는 사람이 다섯 초 안에 ‘내가 뭘 해야 하는지’를 아는 메일입니다.</figcaption>
+    </figure>
+
+    <section class="summary" aria-label="3줄 핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li>AI가 쓴 메일이 어색한 건 문법 때문이 아니라 <strong>맥락(누구에게·왜·언제까지)과 관계(상사·동료·거래처·고객)</strong>를 주지 않았기 때문입니다. 같은 내용도 상대에 따라 호칭·길이·존댓말 강도가 달라야 합니다.</li>
+        <li>순서는 4단계입니다. <strong>① 관계별 톤 설정 → ② 메일 구조 4칸(제목 → 요청 → 근거 → 다음 행동) → ③ 거절·사과·일정 조율 공식 → ④ 발송 전 3초 검수.</strong> 프롬프트에 이 네 칸을 넣기만 해도 번역투와 과한 사과가 크게 줄어듭니다.</li>
+        <li>AI 초안은 <strong>‘복사해서 보내는 완성품’이 아니라 ‘내가 고를 재료’</strong>입니다. 숫자·날짜·금액·책임 범위는 원문과 다시 대조하고, 개인정보·고객 명단·계약 조건은 가려서 넣으세요. AI가 지어내는 답을 거르는 법은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에 정리해 두었습니다.</li>
+      </ol>
+    </section>
+
+    <section class="course-card" aria-label="AI 실전 10강 전체 목차">
+      <span class="tag">AI 실전 10강 · 전체 목차</span>
+      <p>직장인·1인 사업자를 위한 <strong>AI 실전 10강</strong> 시리즈입니다. 1강부터 순서대로 보면 좋고, 지금 읽는 글은 <strong>4강</strong>입니다. 5강 이후는 순차 공개 예정입니다.</p>
+      <ol class="course-list">
+        <li class="done"><span class="no" aria-hidden="true">1</span><span class="ttl"><a href="ai-course-01-setup.html">처음 쓸 때 5분 만에 세팅하는 법 — 개인정보·기억·역할 기본 설정</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">2</span><span class="ttl"><a href="ai-course-02-prompt-basics.html">결과 품질이 확 달라지는 질문 공식 4단계 (목적·맥락·조건·형식)</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">3</span><span class="ttl"><a href="ai-course-03-docs-summary.html">긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</a></span><span class="state">완료</span></li>
+        <li class="current"><span class="no" aria-hidden="true">4</span><span class="ttl">어색하지 않은 업무 메일·답장·사과문 1분 완성</span><span class="state" aria-current="page">지금 보는 글</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">5</span><span class="ttl">조사 보고서·비교표 만들기와 출처 팩트체크 루틴</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">6</span><span class="ttl">엑셀·표 데이터 정리와 숫자 오류 걸러내기</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">7</span><span class="ttl">블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">8</span><span class="ttl">회의 준비·녹취 요약·결정 사항과 할 일 자동 추출</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">9</span><span class="ttl">반복 업무 줄이기 — 나만의 프롬프트 템플릿·체크리스트 조립</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">10</span><span class="ttl">처음부터 끝까지 연결하는 나만의 AI 실전 워크플로우 완성</span><span class="state">예정</span></li>
+      </ol>
+    </section>
+
+    <h2 id="sec-why">1. AI가 쓴 메일이 어색하게 느껴지는 이유</h2>
+    <p>AI가 쓴 업무 메일은 맞춤법도 맞고 예의도 갖췄습니다. 그런데 읽으면 왜 어딘가 <strong>‘남이 쓴 것 같다’</strong>는 느낌이 들까요. 이유는 실력이 아니라 정보 부족입니다. AI는 내 회사, 내 상사와의 관계, 어제 있었던 대화, 거래처와의 분위기를 모릅니다. 그래서 모르는 빈칸을 <strong>가장 흔하고 가장 격식 있는 기본값</strong>으로 채웁니다.</p>
+    <p>그 기본값이 우리가 자주 보는 어색한 문장을 만듭니다. 영어권 비즈니스 문장을 그대로 옮긴 듯한 <strong>번역투</strong>, 어디까지가 내 책임인지 분명하지 않은 <strong>과한 사과</strong>, 상대가 읽고 나서도 무슨 행동을 해야 할지 모르는 <strong>두루뭉술한 마무리</strong>입니다.</p>
+
+    <h3>AI 메일이 어색해지는 네 가지 원인</h3>
+    <ul>
+      <li><strong>관계를 모른다</strong> — 상사에게 보내는 보고와 거래처 담당자에게 보내는 안내는 같은 내용이라도 첫인사·호칭·끝맺음이 다릅니다. “안녕하세요”만 던지면 AI는 외국인에게 보내는 공식 문서 같은 문체로 갑니다.</li>
+      <li><strong>목적을 한 줄로 못 받는다</strong> — “메일 써 줘”에는 요청인지 보고인지, 결론이 수락인지 거절인지, 기한이 언제인지가 없습니다. 그래서 AI는 결론을 맨 뒤에 두거나 아예 뺍니다.</li>
+      <li><strong>번역투·상투어를 기본값으로 배웠다</strong> — “~에 대해 논의하고자 합니다”, “귀하의 의견을 기다리겠습니다”, “도움이 필요하시면 알려 주십시오” 같은 표현은 틀린 말은 아니지만, 한국 직장 메일에서는 과하게 번역된 느낌을 줍니다.</li>
+      <li><strong>책임의 경계를 모른다</strong> — 실수를 사과할 때 AI는 “모든 책임을 지겠습니다”처럼 지나치게 큰 말을 보태거나, 반대로 “착오가 있었습니다”처럼 주체를 숨깁니다. 어느 쪽이든 실제 내가 감당할 수 있는 범위와 다를 수 있습니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>기준을 바꾸면 쉽습니다.</strong> “문장이 예쁜가?”가 아니라 <strong>“받는 사람이 다섯 초 안에 (1) 무슨 일인지 (2) 내가 뭘 해야 하는지 (3) 언제까지인지 아는가?”</strong>로 봅니다. 이 세 가지가 보이면 짧아도 좋은 메일이고, 안 보이면 길어도 다시 써야 합니다.</p>
+    </div>
+
+    <h2 id="sec-tone">2. 메일 전 30초 — 상대·목적·관계 정하기</h2>
+    <p>AI에 프롬프트를 넣기 전에 30초만 씁니다. 종이에 적든 메모장에 적든 상관없습니다. <strong>누구에게(관계) → 왜(요청·보고·거절·사과·후속) → 언제까지(기한) → 어떤 형식(줄글 또는 불릿)</strong>. 이 네 가지가 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>에서 다룬 질문 공식(목적·맥락·조건·형식)을 메일용으로 바꾼 것입니다.</p>
+
+    <h3>누구에게 보내는지부터 정한다</h3>
+    <p>같은 “확인 부탁드립니다”도 상사에게는 보고의 끝맺음이고, 동료에게는 가벼운 요청이며, 거래처에는 계약에 가까운 요청입니다. 아래 표는 일반적인 기준이니 회사 분위기에 맞게 한 줄씩 고쳐 쓰세요.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 상황·상대별 업무 메일 톤 비교 — 일반 기준 · 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">받는 사람</th>
+            <th scope="col">호칭 · 첫인사</th>
+            <th scope="col">문장 길이 · 어투</th>
+            <th scope="col">추천 끝맺음</th>
+            <th scope="col">피할 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>상사 · 임원</strong></td>
+            <td>“안녕하세요, ○○팀 ○○○입니다.”</td>
+            <td class="hl">결론 먼저 + 근거 1~2줄. 6~10줄</td>
+            <td>“확인 부탁드립니다. 감사합니다.”</td>
+            <td>장황한 배경 설명, 구어체, 과한 이모지</td>
+          </tr>
+          <tr>
+            <td><strong>동료 · 타 부서</strong></td>
+            <td>“○○님, 안녕하세요.”</td>
+            <td>짧고 편하게. 요청에는 기한을 붙임</td>
+            <td>“오늘 오후까지 회신 부탁해요. 고맙습니다.”</td>
+            <td>지나친 격식, 반말, 이모지 남발</td>
+          </tr>
+          <tr>
+            <td><strong>거래처 · 외부 파트너</strong></td>
+            <td>“안녕하세요, YUNHAER ○○○입니다.”</td>
+            <td>정중하되 요청과 기한은 분명하게</td>
+            <td>“검토 후 ○○일까지 회신 부탁드립니다.”</td>
+            <td>사적인 말, 책임 회피 표현, 두루뭉술한 마감</td>
+          </tr>
+          <tr>
+            <td><strong>고객 · 민원인</strong></td>
+            <td>“고객님, 안녕하세요.”</td>
+            <td>쉬운 말로, 전문용어는 풀어서. 5~8줄</td>
+            <td>“○○까지 처리하겠습니다. 불편을 드려 죄송합니다.”</td>
+            <td>내부 용어, 약속 못 지킬 날짜, 남 탓</td>
+          </tr>
+          <tr>
+            <td><strong>지원자 · 신규 담당자</strong></td>
+            <td>“○○님, 안녕하세요.”</td>
+            <td>따뜻하되 사실만. 다음 단계 안내 중심</td>
+            <td>“궁금한 점 있으면 편하게 회신해 주세요.”</td>
+            <td>평가를 내리는 말, 희망 고문, 오타</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 회사 문화·업종·거래 기간에 따라 다릅니다. 이 표는 일반적인 기준이며, 회사 내 보고·결재·대외 발송 규정이 있으면 그것이 우선입니다.</p>
+
+    <h3>메일의 목적은 다섯 가지 중 하나로 정리된다</h3>
+    <ul>
+      <li><strong>요청</strong> — 무엇을, 어떤 형식으로, 언제까지 해 주길 바라는지</li>
+      <li><strong>보고</strong> — 결론(완료·진행·지연) → 근거 → 남은 일·리스크</li>
+      <li><strong>거절</strong> — 고마움 → 안 된다는 사실 → 짧은 이유 → 대안 1개</li>
+      <li><strong>사과</strong> — 사실 인정 → 영향 → 대책·시점 → 재발 방지</li>
+      <li><strong>후속(리마인드)</strong> — 앞선 요청 1줄 요약 → 기한 임박 → 필요한 것 1개</li>
+    </ul>
+    <p>이 다섯 중 어디에도 딱 안 들어간다면, 메일에 두 가지 목적을 섞은 경우가 많습니다. 예를 들어 “거절하면서 새 상품을 소개”하는 메일이라면, 핵심은 거절이고 소개는 짧은 부록으로 빼는 편이 읽힙니다.</p>
+
+    <h2 id="sec-routine">3. 4단계 업무 메일 작성 루틴</h2>
+    <p>이제 AI에 맡기는 순서를 정합니다. 핵심은 <strong>“메일 써 줘”로 시작하지 않고, 톤과 구조를 먼저 지정하는 것</strong>입니다. 아래 도식을 한눈에 본 뒤 단계별로 따라오세요.</p>
+
+    <figure class="diagram">
+      <img src="/blog/images/ai-course-04-diagram.png" alt="업무 메일 4단계 작성 흐름도: 1 관계별 톤 설정, 2 메일 구조 4칸, 3 거절·사과·일정 조율, 4 발송 전 3초 검수" width="1000" height="1500" loading="lazy" decoding="async">
+      <figcaption>업무 메일 4단계 흐름 — 관계별 톤 → 구조 4칸 → 거절·사과·일정 조율 → 발송 전 3초 검수. 저장해 두고 메일을 쓸 때마다 순서대로 따라 하세요.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>① 관계별 톤 설정 — 받는 사람 한 명, 호칭·존댓말 강도·첫인사</strong>프롬프트 첫 줄에 “받는 사람: 거래처 담당자”, “관계: 첫 연락”, “톤: 정중하지만 간결”처럼 적습니다. 받는 사람이 여러 명이면 <strong>가장 윗사람 또는 가장 중요한 한 명</strong>을 기준으로 톤을 정하고, 나머지는 참조로 둡니다. “여러 명에게 보내는 공지”는 별도 문체가 필요하니 따로 씁니다.<span class="ex"><strong>예:</strong> “받는 사람: 거래처 A사 담당 김○○ 과장 · 관계: 두 번째 거래 · 톤: 정중하고 간결하게 · 길이: 8줄 이내”</span></li>
+      <li><strong>② 메일 구조 4칸 — 제목 → 요청 → 근거 → 다음 행동</strong>메일을 네 칸으로 나눕니다. <strong>제목</strong>은 대괄호로 성격을 붙이고 핵심과 기한을 넣습니다(예: <code>[요청] 12/26(금)까지 견적서 회신 요청 — ○○프로젝트</code>). <strong>첫 문단</strong>에 결론·요청을 한 문장으로 씁니다. <strong>가운데</strong>에 근거·맥락을 2~3줄, <strong>마지막</strong>에 기한과 다음 행동을 적습니다.<span class="ex"><strong>예:</strong> “본문은 ① 인사 → ② 요청 1문장 → ③ 근거 2~3줄 → ④ 기한·다음 행동 → ⑤ 끝인사 순서로 써 줘.”</span></li>
+      <li><strong>③ 거절·사과·일정 조율 — 상황 공식에 맞춰 다시 쓴다</strong>초안이 나오면, 상황에 따라 공식을 갈아 끼웁니다. 거절은 <strong>명확한 사실 + 짧은 이유 + 대안 1개</strong>, 사과는 <strong>사실 인정 → 영향 → 대책 → 재발 방지</strong>, 일정 조율은 <strong>후보 날짜 두 개(요일 병기) + 소요 시간 + 확정 방법</strong>입니다. 이때 “부드럽게”와 “애매하게”를 구분하세요. 부드럽게는 가능하지만, 안 된다는 사실은 분명해야 합니다.<span class="ex"><strong>예:</strong> “이번 주 금요일은 일정상 어렵습니다. 다음 주 화요일 오전 10시나 수요일 오후 2시 중 편하신 때로 회신 부탁드립니다.”</span></li>
+      <li><strong>④ 발송 전 3초 검수 — 사람이 직접 확인한다</strong>AI에게 마지막 검수를 맡기고, 사람인 내가 세 가지를 봅니다. <strong>받는 사람·참조·첨부</strong>가 맞는지, <strong>날짜·요일·금액·숫자</strong>가 맞는지, <strong>번역투·과한 사과·기밀 정보</strong>가 남아 있지 않은지. 이 단계는 AI에게 맡기지 말고 메일 앱에서 직접 눈으로 확인하세요.<span class="ex"><strong>통과 기준:</strong> 소리 내어 한 번 읽었을 때 걸리는 문장이 없고, 받는 사람이 “그래서 뭘 하면 되지?”를 묻지 않아도 되면 통과입니다.</span></li>
+    </ol>
+
+    <p>1단계의 초기 세팅과 질문 공식은 <a class="inline" href="ai-course-01-setup.html">1강</a>과 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>, 긴 문서나 계약 조건을 확인할 때는 <a class="inline" href="ai-course-03-docs-summary.html">3강</a>을 함께 보면 좋습니다.</p>
+
+    <h2 id="sec-prompts">4. 복사해서 바로 쓰는 메일 프롬프트 4개</h2>
+    <p>그대로 복사해 붙여 넣고 <code>[ ]</code> 안만 채우면 되는 프롬프트 네 가지입니다. <strong>①은 새 메일 첫 초안, ②는 받은 메일의 답장·거절·일정 조율, ③은 실수 뒤 사과문, ④는 발송 전 번역투·실수 검수</strong>에 씁니다. 오른쪽 위 <strong>복사</strong> 버튼을 누르면 바로 클립보드에 담깁니다.</p>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>① 업무 메일 첫 초안 — 관계·상황 맞춤</strong>
+        <button type="button" class="copy-btn" data-copy="copy-mail-1" aria-label="프롬프트 1 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-mail-1">너는 회사에서 10년 넘게 메일을 주고받아 온 실무자야. 아래 상황으로 업무 메일 초안을 써 줘.
+
+[상황]
+- 받는 사람: [예: 거래처 A사 담당 김○○ 과장]
+- 나와의 관계: [예: 외부 거래처, 첫 연락 / 상사 / 동료 / 고객]
+- 목적: [예: 견적서 회신이 필요함 / 진행 상황 보고 / 일정 변경 요청]
+- 꼭 들어가야 할 사실: [날짜·금액·품목·조건 등 핵심만]
+- 원하는 톤: [예: 정중하지만 간결 / 부드럽게 / 단호하게]
+- 길이: [예: 8줄 이내]
+
+[형식]
+1) 제목: 40자 이내, 대괄호에 성격([요청]·[보고]·[안내]·[회신]) + 핵심 + 기한
+2) 본문: 첫인사 → 결론·요청 1문장 → 근거·맥락 2~3줄 → 기한·다음 행동 → 끝인사
+3) 날짜에는 요일을 함께 적고, 받는 사람이 다섯 초 안에 할 일을 알 수 있게 써 줘.
+
+[조건]
+- 번역투("~에 대해 논의하고자 합니다", "귀하의", "~에 대해 부탁드립니다")와 상투적 미사여구를 쓰지 마.
+- 내가 주지 않은 숫자·날짜·약속·계약 조건을 지어내지 마. 모르는 부분은 [확인 필요: …]로 남겨 줘.
+- 이모지·과한 감탄사·느낌표는 쓰지 마.
+- 초안 아래에 "바꿔 쓸 수 있는 표현 2가지"를 덧붙여 줘.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>② 답장·거절·일정 조율 — 받은 메일에 회신</strong>
+        <button type="button" class="copy-btn" data-copy="copy-mail-2" aria-label="프롬프트 2 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-mail-2">아래 받은 메일에 대한 답장 초안을 써 줘. 거절이나 일정 조율이 필요하면 그 공식을 따르라.
+
+[받은 내용]
+여기에 받은 메일 원문을 붙여 넣으세요. (이름·연락처·계좌 같은 정보는 가려서)
+
+[상황]
+- 받는 사람과의 관계: [예: 거래처 담당자 / 상사 / 동료 / 고객]
+- 내 결론: [예: 이번 주 안에는 불가 / 일정 변경 가능 / 조건부 수락]
+- 이유(공개해도 되는 만큼만): [예: 선행 업무 일정이 겹침]
+- 대안: [예: 다음 주 화·목 중 가능 / B안 제안]
+- 지키고 싶은 선: [예: 가격·납기는 내가 정한 선 밖으로 못 감]
+
+[형식]
+- 제목: 원래 제목 앞에 "Re:"를 붙이거나 "[회신] + 결론"으로
+- 본문: ① 받은 내용 감사 1줄 ② 결론 먼저 ③ 이유 1줄 ④ 대안 1~2개(날짜는 요일 병기) ⑤ 다음 단계
+- 거절이면: 분명한 사실 → 짧은 이유 → 대안 또는 재안내 → 관계 유지 문장 순서로
+- 길이: [예: 6줄 이내]
+
+[조건]
+- "어려울 것 같습니다"처럼 애매하게 끝내지 말고, 할 수 있는 것과 없는 것을 분명히 적어 줘.
+- 내가 준 대안을 넘어서는 약속(할인·기한 연장·보상)을 새로 제안하지 마.
+- 받은 메일에 없던 사실을 지어내지 마. 확인이 필요하면 [확인 필요]로 표시해.
+- 끝에 답장이 매운 느낌이 들지 않는지 스스로 점검해서, 부드럽게 다듬은 대체 문장 1개를 함께 줘.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>③ 사과문 — 사실 인정·대책 중심 (과한 사과 금지)</strong>
+        <button type="button" class="copy-btn" data-copy="copy-mail-3" aria-label="프롬프트 3 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-mail-3">내가 아래 실수를 했어. 사과 메일 초안을 써 줘. 과한 자기 비하나 책임 범위를 넘는 약속 없이, 사실과 대책 중심으로 써 줘.
+
+[실수와 상황]
+- 어떤 일이 있었나: [예: 거래처에 구버전 견적서를 보냄]
+- 영향을 받은 사람과 범위: [예: B사 담당자, 금액 착오 가능성]
+- 지금까지 한 조치: [예: 10분 뒤 정정본 발송, 전화로 양해 구함]
+- 앞으로의 대책: [예: 발송 전 버전 확인 절차 추가]
+- 사과 대상과 관계: [예: 거래처 담당자 / 상사 / 고객]
+- 보상·법적 책임·계약 조항은 내가 정할 수 없음
+
+[형식]
+- 제목: "[사과/정정] + 무엇을 + 짧게" (예: "[정정] 12/23 견적서 금액 오류 사과 및 재발송")
+- 본문: ① 사과 1문장(과장 없이) ② 사실 인정 1~2줄 ③ 영향·현재 상황 ④ 대책과 시점·담당 ⑤ 재확인·감사
+- 길이: [예: 7줄 이내]
+
+[조건]
+- "모든 책임을 지겠습니다", "법적 책임을 감수하겠습니다", "절대 이런 일이 없을 것입니다" 같은 단정·과장은 쓰지 마.
+- 변명·남 탓·"착오가 있었습니다"처럼 주어를 숨기는 표현을 쓰지 마.
+- 내가 준 사실만 쓰고, 원인·숫자·시점은 지어내지 마. 모르면 [확인 필요]로 남겨 줘.
+- 보상·환불·위약금은 "담당자 확인 후 안내드리겠습니다"로 남기고, 내가 따로 확인해야 할 문장을 아래에 모아 줘.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>④ 번역투 다듬기 + 발송 전 3초 검수</strong>
+        <button type="button" class="copy-btn" data-copy="copy-mail-4" aria-label="프롬프트 4 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-mail-4">아래 메일 초안을 발송 전 검수해 줘. 내용을 새로 지어내지 말고, 어색한 표현과 실수만 찾아 고쳐 줘.
+
+[검수 항목]
+1) 받는 사람 미스: 호칭·이름·직함·회사명이 제목과 본문에서 일치하는가
+2) 번역투·어색한 표현: "~에 대해 논의하고자 합니다", "귀하의", "~해 주시기 바랍니다" 남발, 과한 격식, 어순
+3) 과한 표현: 과한 사과·자기 비하·단정("절대", "100%", "모든 책임")
+4) 숫자·날짜: 날짜에 요일이 맞는가, 금액·수량·기한이 앞뒤로 같은가
+5) 빠진 것: 요청 사항, 기한, 다음 행동, 첨부 언급
+6) 민감정보: 전화번호·이메일·계좌·주민등록번호·고객 명단처럼 그대로 보내면 안 되는 부분
+
+[출력]
+- 표: | 위치(제목/문단) | 원래 문장 | 고친 문장 | 이유 |
+- 맨 아래에 "발송 전 내가 직접 확인해야 할 것 3가지"를 체크리스트로 정리
+- 원문이 이미 자연스러우면 "수정 불필요"라고 적어 줘.
+
+[초안]
+여기에 메일 초안을 붙여 넣으세요.</pre>
+    </div>
+
+    <p>②번과 ④번은 함께 쓰면 좋습니다. ②로 답장이나 거절 초안을 만들고, ④로 번역투와 과한 표현, 빠진 기한이 없는지 검수하세요. 표 2는 ②·③이 기준으로 삼는 상황별 공식을 한 장에 정리한 것입니다.</p>
+
+    <h2 id="sec-situations">5. 상황별 공식 — 답장·거절·사과·후속 메일</h2>
+    <p>업무 메일에서 자주 막히는 순간은 문장력이 아니라 <strong>순서</strong> 때문입니다. 아래 공식의 순서만 지켜도 메일이 훨씬 빨리 끝나고, 상대도 덜 물어봅니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 상황별 메일 공식과 문장 뼈대 (일반 예시) — 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">상황</th>
+            <th scope="col">순서 공식</th>
+            <th scope="col">문장 뼈대</th>
+            <th scope="col">피할 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>답장<br>(회신)</strong></td>
+            <td>받은 내용 요약 → 결론 → 다음 행동·기한</td>
+            <td>“보내 주신 ○○ 확인했습니다. 제안하신 12/26(금) 일정으로 진행하겠습니다. 당일 오전에 자료를 다시 보내드리겠습니다.”</td>
+            <td>“확인했습니다”만 쓰고 결론을 빼기</td>
+          </tr>
+          <tr>
+            <td><strong>거절</strong></td>
+            <td>고마움 → 안 되는 사실 → 짧은 이유 → 대안 1개</td>
+            <td>“제안 감사합니다. 다만 이번 주 금요일은 일정상 어렵습니다. 다음 주 화요일 오전 10시나 수요일 오후 2시는 가능합니다.”</td>
+            <td>“어려울 것 같습니다” 같은 애매한 끝, 변명 늘어놓기</td>
+          </tr>
+          <tr>
+            <td><strong>일정 조율</strong></td>
+            <td>후보 날짜 두 개(요일) → 소요 시간 → 확정 방법</td>
+            <td>“회의는 30분 정도면 충분합니다. 1/6(화) 오전 10시 또는 1/8(목) 오후 3시 중 편하신 때를 회신해 주시면 초대를 보내드리겠습니다.”</td>
+            <td>“언제든 좋습니다”, 요일 없는 날짜</td>
+          </tr>
+          <tr>
+            <td><strong>사과</strong></td>
+            <td>사실 인정 → 영향 → 대책·시점 → 재발 방지</td>
+            <td>“12/23(수) 오전에 구버전 견적서를 보내드렸습니다. 잘못된 금액으로 검토하시게 해 죄송합니다. 정정본을 다시 보내드렸고, 오늘 오후 3시까지 확인 전화드리겠습니다.”</td>
+            <td>“모든 책임을 지겠습니다”, 변명, 주어 숨기기</td>
+          </tr>
+          <tr>
+            <td><strong>후속<br>(리마인드)</strong></td>
+            <td>앞선 요청 1줄 요약 → 기한 임박 → 필요한 것 1개</td>
+            <td>“지난 12/19(금)에 요청드린 견적서 회신과 관련해 다시 연락드립니다. 12/26(금)까지 필요합니다. 수정 금액만 회신해 주셔도 됩니다.”</td>
+            <td>“아직 확인 못 하셨나요?” 같은 재촉, 본문 전체 반복</td>
+          </tr>
+          <tr>
+            <td><strong>보고</strong></td>
+            <td>결론 먼저 → 근거 2~3 → 리스크 → 요청·결정 사항</td>
+            <td>“○○ 건은 12/24(목) 납품으로 확정됐습니다. 핵심 조건은 ○○이며, 남은 확인 사항은 ○○입니다. 대응 방향을 회신해 주시면 바로 진행하겠습니다.”</td>
+            <td>경위 설명부터 시작해 결론이 맨 뒤로 가는 것</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 문장 뼈대는 예시입니다. 회사·거래처마다 관행이 다르니, 실제로 주고받은 메일에서 나에게서 나온 표현을 골라 바꿔 넣으세요.</p>
+
+    <h3>거절이 더 어려울 때 — 세 문장만 챙긴다</h3>
+    <ol class="steps">
+      <li><strong>첫 문장은 고마움, 두 번째 문장은 사실</strong>“제안 감사합니다.” 다음에는 “어렵습니다” 또는 “불가합니다”가 와야 합니다. 주저하다 “어려울 수도 있습니다”처럼 끝내면 상대는 거절이 아니라 잡담으로 읽고 다시 물어봅니다.<span class="ex"><strong>예:</strong> “제안 감사합니다. 다만 이번 예산과 일정 안에서는 함께 진행하기 어렵습니다.”</span></li>
+      <li><strong>이유는 한 줄, 대안은 하나</strong>이유는 길수록 변명처럼 들립니다. “개인 사정으로”보다 “그 주에 선행 업무가 겹칩니다”처럼 사실 한 줄이 낫습니다. 대안은 두 개까지, 가능한 날짜면 요일을 꼭 붙입니다. 없는 대안을 억지로 만들지는 마세요.<span class="ex"><strong>예:</strong> “다음 주 화요일 오전이나 수요일 오후에 짧게 통화는 가능합니다.”</span></li>
+      <li><strong>마지막은 관계 문장으로 닫는다</strong>“다음에 기회가 있으면 좋겠습니다”처럼 상투적으로 끝내기보다, “다음 분기에 다시 연락드리겠습니다”처럼 구체적인 다음 접점을 남기면 관계가 끊기지 않습니다.<span class="ex"><strong>예:</strong> “내년 1월에 다시 제안드릴 수 있는지 알려 주시면 기억해 두겠습니다. 감사합니다.”</span></li>
+    </ol>
+
+    <h3>사과문은 ‘크게’가 아니라 ‘정확하게’</h3>
+    <p>사과문에서 AI가 가장 자주 틀리는 부분은 <strong>과장</strong>입니다. “대단히 죄송합니다”, “모든 책임을 지겠습니다”, “두 번 다시 이런 일이 없겠습니다” 같은 문장은 정중해 보이지만, 실제로 내가 보상·법적 책임까지 떠안겠다는 뜻으로 읽힐 수 있습니다. 사과문은 <strong>무슨 일이 있었는지(사실), 누구에게 어떤 영향이 갔는지(영향), 지금 무엇을 하고 언제까지 할지(대책), 무엇을 바꿀지(재발 방지)</strong> 순서로 쓰고, 보상·환불·위약금은 <strong>담당자 확인 후 안내</strong>로 남기세요.</p>
+
+    <div class="callout warn">
+      <p><strong>책임 범위는 내가 정하는 게 아닐 수 있습니다.</strong> 금액 보상, 계약 위반, 환불, 법적 책임이 걸린 사안은 AI 초안 그대로 보내지 말고, 소속 회사·거래처의 담당자나 필요하면 변호사·노무사 같은 전문가의 확인을 먼저 거치세요. 이 글은 사과문 작성 방법 안내이며 법률 자문이 아닙니다.</p>
+    </div>
+
+    <h2 id="sec-mistakes">6. 흔한 초보 실수 3가지</h2>
+    <p>4단계 루틴을 알아도 아래 세 가지에 걸리면 메일을 보내고 나서 후회하게 됩니다. 자주 보는 순서대로 정리했습니다.</p>
+    <ol class="steps">
+      <li><strong>번역투를 그대로 보낸다 — ‘어색한 정중함’</strong>AI가 기본값으로 내놓는 “~에 대해 논의하고자 합니다”, “귀하의 의견을 기다리겠습니다”, “~에 대해 부탁드립니다”는 틀린 문법이 아니지만, 한국 직장 메일에서는 번역한 문서처럼 들립니다. 초안을 받으면 <strong>“우리 회사 업무 메일 말투로, 번역투와 과한 격식은 빼고 자연스럽게”</strong>라고 한 번 더 다듬게 하고, 소리 내어 읽어 입에 안 붙는 문장을 고치세요. 맞춤법·띄어쓰기까지 한 번에 보려면 <a class="inline" href="../korean-fix-studio/">우리말 톡톡 교정기(korean-fix-studio)</a>를 쓸 수 있습니다.</li>
+      <li><strong>과한 사과·책임 범위를 넘긴 문장을 그대로 보낸다</strong>“모든 책임을 지겠습니다”, “법적 책임을 감수하겠습니다”, “절대 이런 일이 없을 것입니다” 같은 단정은 상대가 받아들일 때 내가 실제로 감당할 수 없는 약속이 됩니다. 사과는 <strong>사실·영향·대책·재발 방지</strong>까지만 쓰고, 보상·법적 책임은 담당자 확인 후 안내로 남기세요. AI가 만든 금액·날짜·원인은 원문과 대조해 바꿔야 합니다. 지어낸 답의 신호를 잡는 법은 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>를 참고하세요.</li>
+      <li><strong>기밀·개인정보를 가리지 않고 그대로 붙여 넣는다</strong>고객 명단, 연락처, 계좌번호, 주민등록번호, 계약 금액·조건, 내부 회의록, 인사·급여 자료는 AI에 그대로 넣지 마세요. 회사 내부 자료는 외부 공유가 가능한지 사내 규정도 확인해야 합니다. 이름은 ‘김○○’, 회사는 ‘A사’, 금액은 비율로 바꾸고, 꼭 필요한 부분만 발췌하세요. 화면 캡처라면 <a class="inline" href="../privacy-mosaic-studio/">캡처 모자이크·GPS 삭제기(privacy-mosaic-studio)</a>로 가린 뒤 쓸 수 있습니다.</li>
+    </ol>
+
+    <h3>전후 비교 — 같은 내용, 다른 문장</h3>
+    <div class="ba">
+      <div class="row bad"><b>번역투</b> 귀하의 요청에 대한 검토를 진행한 결과, 일정 조정이 어려울 것으로 판단됩니다. 양해 부탁드립니다.</div>
+      <div class="row good"><b>다듬음</b> 요청하신 일정은 검토해 보니 이번 주 안에는 조정이 어렵습니다. 다음 주 화요일 오전 10시나 수요일 오후 2시에는 가능합니다.</div>
+      <div class="row bad"><b>과한 사과</b> 제 불찰로 인해 대단히 큰 피해를 입히게 되어 모든 책임을 지겠습니다. 다시는 이런 일이 없도록 하겠습니다.</div>
+      <div class="row good"><b>다듬음</b> 12/23(수) 오전에 구버전 견적서를 보내드렸습니다. 잘못된 금액으로 검토하시게 해 죄송합니다. 정정본을 다시 보냈고, 오늘 오후 3시까지 확인 전화드리겠습니다. 발송 전 버전 확인 절차도 추가하겠습니다.</div>
+      <div class="row bad"><b>두루뭉술</b> 확인해 보시고 괜찮으시면 연락 주시면 감사하겠습니다. 언제든 편하실 때 말씀해 주세요.</div>
+      <div class="row good"><b>다듬음</b> 12/26(금) 오후 5시까지 이 견적서에 대한 회신을 부탁드립니다. 수정할 부분이 있으면 해당 항목과 금액만 회신해 주셔도 됩니다.</div>
+    </div>
+    <p>문장 두 개를 나란히 비교해 달라고 AI에게 부탁하고, 어느 쪽이 더 짧고 분명한지 함께 보는 것도 좋은 연습입니다. 글로 옮긴 두 초안의 차이를 시각적으로 보고 싶으면 <a class="inline" href="../text-diff-highlighter/">텍스트 비교 하이라이터(text-diff-highlighter)</a>를 쓸 수 있습니다.</p>
+
+    <h2 id="sec-checklist">7. 발송 전 체크리스트</h2>
+    <p>위 내용을 한 장으로 줄였습니다. 보내기 버튼을 누르기 전에 하나씩 확인해 보세요.</p>
+    <ul class="check">
+      <li>받는 사람(To)·참조(Cc)·숨은참조(Bcc) 주소를 주소록에서 한 번 더 확인했다</li>
+      <li>제목만 읽어도 요청·보고 내용과 기한이 보인다 (예: <code>[요청] 12/26(금) 견적서 회신 요청</code>)</li>
+      <li>첫 2~3줄 안에 결론·요청이 있다</li>
+      <li>날짜·요일·금액·수량·기한을 달력과 원문에서 대조했다</li>
+      <li>거절이라면 사실은 분명하게 쓰고, 대안 날짜 한두 개에 요일을 붙였다</li>
+      <li>사과문은 과한 자기 비하·법적 책임 문구 없이 사실 → 영향 → 대책 순서다</li>
+      <li>번역투(“~에 대해 논의”, “귀하의”)·과한 존댓말·이모지를 한 번 읽으며 지웠다</li>
+      <li>첨부파일 이름·버전·확장자·용량을 확인했고, 필요한 파일만 붙였다</li>
+      <li>고객 명단·연락처·계약 금액·내부 기밀·개인정보를 가렸고, AI에 넣은 내용이 외부 공개 가능한지 확인했다</li>
+      <li>보내기 전에 소리 내어 한 번 읽었고, 회사 결재·대외 발송 규정이 있으면 따랐다</li>
+    </ul>
+
+    <h2 id="sec-faq">8. 자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>Q. 챗GPT·제미나이·클로드 중 어느 걸 써야 하나요?</summary>
+      <p>A. 이 글의 프롬프트는 세 서비스에서 공통으로 쓸 수 있게 짰습니다. 문장이 조금 딱딱하다 느껴지면 “우리 회사 업무 메일 말투로, 번역투를 빼고”라고 한 줄 더 붙이세요. 서비스별 UI·요금제·데이터 처리 정책은 수시로 바뀌니 각 서비스 공식 안내를 확인하는 게 좋습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 상사에게 보내는 메일은 얼마나 짧게 써야 하나요?</summary>
+      <p>A. 내용에 따라 다르지만, 보고 메일은 6~10줄 안에 결론→근거→요청을 다 담는 편이 읽힙니다. 질문 하나에 답하는 회신이라면 3~5줄이면 충분합니다. 길어질 것 같으면 앞의 결론 3줄을 그대로 두고, 자세한 배경은 “아래에 정리했습니다”로 한 번 끊어 보세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 거절 메일인데 “안 됩니다”라고 분명하게 써도 되나요?</summary>
+      <p>A. “안 됩니다”를 그대로 쓰라는 게 아니라, 거절이라는 사실을 흐리지 말라는 뜻입니다. “제안 감사합니다. 다만 이번 주 금요일은 일정상 어렵습니다.”처럼 고마움과 사실을 나란히 쓰고, 이유는 한 줄, 대안은 하나만 붙이면 부드럽지만 분명한 거절이 됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI가 쓴 사과문을 그대로 보내도 되나요?</summary>
+      <p>A. 그대로 보내지 마세요. AI는 내가 준 사실 외에 원인·금액·기한을 보태거나 “모든 책임을 지겠습니다” 같은 과한 문장을 넣기 쉽습니다. 사실·영향·대책·재발 방지 순서로 다듬고, 보상·법적 책임·계약 조항은 담당자나 전문가 확인 후 안내한다는 문장으로 남기세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 회사 내부 정보나 고객 정보가 걱정됩니다.</summary>
+      <p>A. 이름·연락처·계좌·주민등록번호·계약 금액·고객 명단은 가리거나 빼고 넣으세요. 공개된 회사 소개, 일반적인 상황 설명은 그대로 써도 되지만, 내부 회의록·인사 자료·미공개 계약 조건은 사내 규정을 먼저 확인해야 합니다. 판단이 어려우면 “이 정보를 외부 AI에 넣어도 되나?”를 상사나 담당 부서에 물어보는 것이 가장 안전합니다.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">9. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-23</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 23일 기준으로 작성한 AI 업무 메일 활용 안내입니다. 운영자는 AI·법률·노무·세무 분야의 전문 자격이 없는 <strong>비전문가 개인</strong>이며, 이 글은 일반 정보 참고용으로 정리한 것입니다. 이 글의 어떤 내용도 특정 AI 서비스나 도구에 대한 비방이나 법률·노무·계약 자문이 아닙니다.</p>
+      <p><strong>계약·법적 책임·노무 판단은 전문가 확인 권장</strong> — 사과문·해명·거절 메일이 계약 위반, 손해배상, 징계, 노무 분쟁과 연결될 수 있는 사안이라면 반드시 소속 회사·거래처의 담당자와 변호사·노무사 등 전문가의 확인을 먼저 받으세요. 이 글의 문장 예시는 법적 효력이나 책임 범위를 정하는 문서가 아닙니다.</p>
+      <p><strong>AI 서비스 UI/정책 변동 가능</strong> — 챗GPT·제미나이·클로드 등 각 AI 서비스의 기능, 요금제, 데이터 처리 정책과 입력 방식은 기준일 이후에도 수시로 변경될 수 있습니다. 화면과 안내가 다를 수 있으니 각 서비스의 공식 안내를 직접 확인하시길 권합니다.</p>
+      <p>AI가 생성한 내용은 틀릴 수 있습니다. 날짜, 요일, 금액, 이름, 직함, 첨부 여부는 반드시 원문과 대조하세요. 개인정보·기밀 정보의 입력 여부, 그리고 발송한 메일에 대한 최종 책임은 이용자 본인에게 있습니다.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>이 글은 2026년 12월 23일 기준으로 각 AI 서비스가 공개한 일반적인 문서·요금 안내와 운영자의 실사용 경험을 바탕으로 새로 쓴 오리지널 입문 글입니다. 타 강의나 인포그래픽을 복제하지 않았으며, 화면 예시는 특정 버전의 캡처가 아닌 설명용 정리입니다.</p>
+      <p>함께 보면 좋은 글 — <a href="ai-course-01-setup.html">1강: 처음 쓸 때 5분 만에 세팅하는 법</a> · <a href="ai-course-02-prompt-basics.html">2강: 결과 품질이 확 달라지는 질문 공식 4단계</a> · <a href="ai-course-03-docs-summary.html">3강: 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</a> · <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a></p>
+      <p>메일을 쓰기 전후로 함께 쓸 수 있는 무료 도구 — <a href="../korean-fix-studio/">우리말 톡톡 교정기(korean-fix-studio)</a> · <a href="../text-diff-highlighter/">텍스트 비교 하이라이터(text-diff-highlighter)</a> · <a href="../privacy-mosaic-studio/">캡처 모자이크·GPS 삭제기(privacy-mosaic-studio)</a>. 모든 도구는 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://chatgpt.com/" rel="noopener" target="_blank">ChatGPT 공식</a>
+        <a href="https://help.openai.com/" rel="noopener" target="_blank">OpenAI 고객센터</a>
+        <a href="https://gemini.google.com/" rel="noopener" target="_blank">Gemini 공식</a>
+        <a href="https://support.google.com/gemini/" rel="noopener" target="_blank">Google Gemini 고객센터</a>
+        <a href="https://claude.ai/" rel="noopener" target="_blank">Claude 공식</a>
+        <a href="https://www.anthropic.com/legal/privacy" rel="noopener" target="_blank">Anthropic 개인정보 처리방침</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="ai-course-03-docs-summary.html">← AI 실전 3강 보기</a>
+    <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별·길들이기 가이드 →</a>
+    <a href="../">도구 모음으로 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.copy-btn[data-copy]');
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.replace(/^\n+|\n+$/g, '');
+      function mark(ok){
+        btn.textContent = ok ? '복사됨!' : '복사 실패';
+        if (ok) { btn.classList.add('done'); } else { btn.classList.remove('done'); }
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function(){
+          btn.textContent = '복사';
+          btn.classList.remove('done');
+        }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ mark(true); }, function(){ mark(fallbackCopy(text)); });
+      } else {
+        mark(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
