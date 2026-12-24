@@ -35,6 +35,13 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "끝내 전하지 못한 마음이 남는 밤 | 바람이 머문 언덕 가사·곡 이야기 | 윤해르",
+      "url": "https://yunhaer.com/blog/hill-where-the-wind-lingers-lyrics.html",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "PDF 개인정보 먹칠, 진짜 삭제되는 걸까? — 가짜 먹칠 vs 진짜 삭제 완전 가이드",
       "url": "https://yunhaer.com/blog/true-pdf-redactor-guide.html",
       "datePublished": "2026-12-24",
@@ -120,19 +127,31 @@
   ]
 }
 </script>
+<script>try{var t=localStorage.getItem('yunhaer_hub_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
   *,*::before,*::after{ box-sizing:border-box; }
   :root{
     --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
     --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e;
+    --music:#6d28d9; --music-soft:#f1eaff;
     --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+    color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
-    :root{
+    :root:not([data-theme="light"]){
       --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
       --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4;
+      --music:#c4b5fd; --music-soft:#1e1733;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+      color-scheme:dark;
     }
+  }
+  :root[data-theme="dark"]{
+    --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+    --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4;
+    --music:#c4b5fd; --music-soft:#1e1733;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    color-scheme:dark;
   }
   html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
   body{
@@ -191,6 +210,7 @@
   .post .cat{ font-size:.72rem; font-weight:800; border-radius:7px; padding:3px 8px; }
   .cat-guide{ color:var(--brand); background:var(--brand-soft); }
   .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  .cat-music{ color:var(--music); background:var(--music-soft); }
   .post h2{ margin:0; font-size:clamp(1.1rem, 1rem + .6vw, 1.35rem); line-height:1.45; letter-spacing:-.025em; font-weight:800; }
   .post p{ margin:0; font-size:.9rem; color:var(--soft); line-height:1.7; }
   .post .tags{ display:flex; flex-wrap:wrap; gap:6px; }
@@ -248,7 +268,7 @@
     <ul class="badges">
       <li class="ok">✅ 로그인·보안문자 없음</li>
       <li class="ok">✅ 기준일과 출처 표기</li>
-      <li>📝 웹도구 가이드 · 업데이트 노트</li>
+      <li>📝 웹도구 가이드 · 업데이트 노트 · 음악 이야기</li>
     </ul>
   </section>
 
@@ -256,10 +276,25 @@
     <button type="button" class="chip on" data-filter="all" aria-pressed="true">전체</button>
     <button type="button" class="chip" data-filter="guide" aria-pressed="false">웹도구 가이드</button>
     <button type="button" class="chip" data-filter="note" aria-pressed="false">업데이트 노트</button>
-    <span class="count" id="postCount" aria-live="polite">전체 글 12편</span>
+    <button type="button" class="chip" data-filter="music" aria-pressed="false">음악 이야기</button>
+    <span class="count" id="postCount" aria-live="polite">전체 글 13편</span>
   </div>
 
   <section class="post-list" id="postList" aria-label="글 목록">
+
+    <article class="post" data-category="music">
+      <a class="post-link" href="./hill-where-the-wind-lingers-lyrics.html">
+        <div class="meta">
+          <span class="cat cat-music">음악 이야기</span>
+          <time datetime="2026-12-24">2026. 12. 24.</time>
+          <span class="read">약 7분</span>
+        </div>
+        <h2>끝내 전하지 못한 마음이 남는 밤 | 바람이 머문 언덕 가사·곡 이야기 | 윤해르</h2>
+        <p>어스름이 내려앉은 빈 들판에서 별이 뜨는 밤 언덕까지, 한 저녁의 마음을 담은 윤해르 『바람이 머문 언덕 (Hill Where the Wind Lingers)』의 전체 가사와 곡 이야기입니다. 가사로 읽는 세 가지 시선과 감상 포인트, 타임라인을 2026년 12월 24일 기준으로 정리했습니다.</p>
+        <div class="tags"><i>#바람이 머문 언덕</i><i>#윤해르</i><i>#감성 발라드</i><i>#가사</i><i>#곡 이야기</i></div>
+        <span class="go">글 읽기 →</span>
+      </a>
+    </article>
 
     <article class="post" data-category="guide">
       <a class="post-link" href="./true-pdf-redactor-guide.html">
@@ -477,7 +512,7 @@
   var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
   var empty = document.getElementById('emptyState');
   var count = document.getElementById('postCount');
-  var labels = { all: '전체', guide: '웹도구 가이드', note: '업데이트 노트' };
+  var labels = { all: '전체', guide: '웹도구 가이드', note: '업데이트 노트', music: '음악 이야기' };
   function apply(filter) {
     var shown = 0;
     posts.forEach(function (p) {
