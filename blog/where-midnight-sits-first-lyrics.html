@@ -15,9 +15,9 @@
 <meta property="og:title" content="나보다 먼저 와 앉은 밤 | 자정이 먼저 앉은 자리 가사·곡 이야기 | 윤해르">
 <meta property="og:description" content="불빛이 잦아든 빈 창가에 서늘한 자정이 먼저 내려앉는 밤, 윤해르 『자정이 먼저 앉은 자리 (Where Midnight Sits First)』의 전체 가사와 곡 이야기입니다.">
 <meta property="og:url" content="https://yunhaer.com/blog/where-midnight-sits-first-lyrics.html">
-<meta property="og:image" content="https://yunhaer.com/og-image.png">
+<meta property="og:image" content="https://yunhaer.com/blog/assets/tracks/track01.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="675">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-24">
 <meta property="article:modified_time" content="2026-12-24">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나보다 먼저 와 앉은 밤 | 자정이 먼저 앉은 자리 가사·곡 이야기 | 윤해르">
 <meta name="twitter:description" content="잠 못 드는 밤, 나보다 먼저 와 앉은 밤 — 윤해르 『자정이 먼저 앉은 자리』의 전체 가사와 곡 이야기.">
-<meta name="twitter:image" content="https://yunhaer.com/og-image.png">
+<meta name="twitter:image" content="https://yunhaer.com/blog/assets/tracks/track01.jpg">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -165,9 +165,16 @@
 
   /* timeline */
   .timeline{ list-style:none; padding:0; margin:14px 0 6px; display:grid; gap:6px; }
-  .timeline li{ display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:baseline; margin:0; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); font-size:.88rem; line-height:1.65; color:var(--soft); }
+  .timeline li{ margin:0; }
+  .timeline a{ display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:baseline; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); font-size:.88rem; line-height:1.65; color:var(--soft); transition:border-color .15s, background .15s, transform .15s; -webkit-tap-highlight-color:transparent; }
+  .timeline a:hover, .timeline a:focus-visible{ border-color:color-mix(in srgb, var(--music) 45%, var(--border)); background:color-mix(in srgb, var(--music) 5%, var(--card)); transform:translateY(-1px); }
+  .timeline a:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .timeline a:active{ transform:translateY(0); }
   .timeline .t{ font-size:.8rem; font-weight:850; color:var(--music); font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+  .timeline .d{ word-break:keep-all; overflow-wrap:anywhere; }
   .timeline .d strong{ color:var(--text); }
+  .timeline .go{ align-self:center; font-size:.6rem; color:var(--muted); opacity:.65; transition:color .15s, opacity .15s, transform .15s; }
+  .timeline a:hover .go, .timeline a:focus-visible .go{ color:var(--music); opacity:1; transform:translateX(2px); }
 
   /* highlight lines */
   .lyric-quote{ margin:16px 0; padding:16px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--music); }
@@ -209,6 +216,30 @@
   .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
   .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
+  /* play card */
+  .song-play{ position:relative; display:block; margin:0 0 16px; border-radius:16px; overflow:hidden; border:1px solid color-mix(in srgb, var(--music) 26%, var(--border)); background:var(--bg-soft); aspect-ratio:16 / 9; box-shadow:var(--shadow); transition:transform .15s, border-color .15s; -webkit-tap-highlight-color:transparent; }
+  .song-play img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .song-play::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.42)); pointer-events:none; }
+  .song-play .play-btn{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:999px; background:rgba(15,23,42,.72); color:#fff; font-size:.95rem; font-weight:850; letter-spacing:.01em; border:1px solid rgba(255,255,255,.38); backdrop-filter:blur(6px); transition:background .15s, color .15s, border-color .15s, transform .15s; }
+  .song-play:hover{ border-color:color-mix(in srgb, var(--music) 55%, var(--border)); transform:translateY(-1px); }
+  .song-play:hover .play-btn, .song-play:focus-visible .play-btn{ background:var(--music); border-color:transparent; transform:translate(-50%,-50%) scale(1.04); }
+  .song-play:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .song-play:active{ transform:translateY(0); }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .song-play:hover .play-btn, :root:not([data-theme="light"]) .song-play:focus-visible .play-btn{ color:#120c22; }
+  }
+  :root[data-theme="dark"] .song-play:hover .play-btn, :root[data-theme="dark"] .song-play:focus-visible .play-btn{ color:#120c22; }
+
+  /* song nav */
+  .song-nav{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:30px 0 0; }
+  .song-nav a{ display:flex; flex-direction:column; gap:2px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); transition:border-color .15s, transform .15s; -webkit-tap-highlight-color:transparent; }
+  .song-nav a:hover, .song-nav a:focus-visible{ border-color:color-mix(in srgb, var(--music) 45%, var(--border)); transform:translateY(-1px); }
+  .song-nav a:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .song-nav a:active{ transform:translateY(0); }
+  .song-nav a.next{ text-align:right; }
+  .song-nav .dir{ font-size:.78rem; font-weight:800; letter-spacing:.01em; color:var(--music); }
+  .song-nav .ttl{ font-size:.92rem; font-weight:800; color:var(--text); letter-spacing:-.01em; word-break:keep-all; }
+
   /* footer */
   footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
   footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
@@ -221,10 +252,14 @@
     header.site nav a.opt{ display:none; }
     .toc ol{ columns:1; }
     .prose h2{ margin-top:36px; }
+    .timeline a{ grid-template-columns:52px 1fr auto; gap:10px; padding:10px 12px; }
     .song-card{ padding:18px 16px 16px; }
     .lyrics{ padding:22px 16px 20px; }
     .lyrics .stanza{ font-size:.98rem; line-height:2; }
     .song-links a{ flex:1 1 100%; justify-content:center; }
+    .song-nav{ gap:8px; }
+    .song-nav a{ padding:12px; }
+    .song-nav .ttl{ font-size:.86rem; }
   }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
 </style>
@@ -255,7 +290,7 @@
       <span class="cat cat-music">음악 이야기</span>
       <time datetime="2026-12-24">2026. 12. 24.</time>
       <span>기준일 2026-12-24</span>
-      <span>약 7분</span>
+      <span>약 6분</span>
     </div>
     <h1>나보다 먼저 와 앉은 밤 | 자정이 먼저 앉은 자리 가사·곡 이야기 | 윤해르</h1>
     <p class="lead">불빛이 하나둘 잦아든 창가에, 잠을 청하는 사람보다 밤이 먼저 자리를 잡는다. 윤해르 『자정이 먼저 앉은 자리 (Where Midnight Sits First)』의 <strong>전체 가사와 곡 이야기</strong>를 2026년 12월 24일 기준으로 정리했습니다. 잠이 오지 않는 밤, 누군가의 숨결만 공기 속에 번지는 시간을 담은 노래입니다.</p>
@@ -268,6 +303,10 @@
     </div>
     <p class="song-title">자정이 먼저 앉은 자리<span class="en">Where Midnight Sits First</span></p>
     <p class="song-line">잠이 오지 않는 자정, 나보다 먼저 와 앉은 밤의 노래.</p>
+    <a class="song-play" href="https://youtu.be/r_ugjJxvbRg" target="_blank" rel="noopener" aria-label="자정이 먼저 앉은 자리 — YouTube에서 재생">
+      <img src="./assets/tracks/track01.jpg" width="1200" height="675" alt="자정이 먼저 앉은 자리 공식 썸네일 — 달빛 아래 잠긴 밤의 강과 도시 불빛" loading="eager" fetchpriority="high" decoding="async">
+      <span class="play-btn" aria-hidden="true">▶ 재생</span>
+    </a>
     <dl class="song-meta">
       <div><dt>수록 앨범</dt><dd>2집 『무심(無心) — 마음이 머무는 자리』</dd></div>
       <div><dt>재생시간</dt><dd>5:18</dd></div>
@@ -283,77 +322,9 @@
     </div>
   </section>
 
-  <nav class="toc" aria-label="목차">
-    <strong>이 글에서 다루는 내용</strong>
-    <ol>
-      <li><a href="#sec-story">이 노래는 어떤 노래인가</a></li>
-      <li><a href="#sec-flow">한 밤의 흐름 — 도입에서 아웃트로까지</a></li>
-      <li><a href="#sec-three">가사로 읽는 세 가지 시선</a></li>
-      <li><a href="#sec-points">감상 포인트 세 곳</a></li>
-      <li><a href="#sec-lyrics">전체 가사</a></li>
-      <li><a href="#sec-closing">글을 닫으며 — 함께 보면 좋은 곳</a></li>
-    </ol>
-  </nav>
-
   <article class="prose">
 
-    <h2 id="sec-story">1. 이 노래는 어떤 노래인가</h2>
-    <p>『자정이 먼저 앉은 자리 (Where Midnight Sits First)』는 2집 『무심(無心) — 마음이 머무는 자리』의 첫 번째 트랙으로, 2026년 12월 22일 공개됐다. 앨범의 문을 여는 곡다운 노래다. 첫 줄부터 사람이 아니라 밤이 먼저 등장한다.</p>
-    <p>“불빛이 잦아든 빈 창가 곁에 / 서늘한 자정이 먼저 내려와.” 잠을 청하려 앉은 자리에는 이미 자정이 앉아 있다. 고요한 어둠이 공기를 채우고, 낮은 숨소리만 벽을 타고 흐른다. 이 노래는 무슨 일이 벌어지는 노래가 아니다. 이미 지나간 일이 남긴 공기를 오래 들여다보는 노래다.</p>
-    <p>제목의 ‘자정이 먼저 앉은 자리’는 빈 창가를 가리키는 동시에, 마음 한쪽에 먼저 자리 잡아 버린 그리움을 닮았다. 사람은 아직 건너오지 않았는데 그 사람의 숨결이 먼저 번져 오는 시간. 그래서 이 곡의 밤은 어둡기만 하지 않다. 검푸른 물결처럼 가라앉아 있으면서도, 어딘가에서 누군가를 조용히 불러 보고 있는 밤이다.</p>
-    <p>5분 18초 동안 곡은 잦아든 불빛에서 잠들지 못하는 눈을 지나, 새벽이 오기 전 가장 깊은 순간까지 흐른다. 그리고 마지막에는 화려한 결말 대신 “고요한 밤의 강물만 흘러가”라는 한 줄을 남긴다. 2집 전체가 향하는 ‘무심’의 자리가 이 첫 곡의 마지막 줄에서 이미 시작되고 있는 셈이다.</p>
-
-    <h2 id="sec-flow">2. 한 밤의 흐름 — 도입에서 아웃트로까지</h2>
-    <p>노래가 어떤 결을 지나가는지 시간 순서로 짚어 보면, 곡의 정서가 훨씬 또렷하게 보인다.</p>
-    <ol class="timeline">
-      <li><span class="t">00:00</span><span class="d"><strong>오프닝</strong> · 잦아든 불빛과 빈 창가의 공기</span></li>
-      <li><span class="t">00:25</span><span class="d"><strong>1절</strong> · 불빛이 잦아든 빈 창가 곁에</span></li>
-      <li><span class="t">00:52</span><span class="d"><strong>프리코러스</strong> · 눈을 감아 봐도 잠들지 못해</span></li>
-      <li><span class="t">01:19</span><span class="d"><strong>코러스</strong> · 자정이 먼저 앉은 자리 위로</span></li>
-      <li><span class="t">02:13</span><span class="d"><strong>2절</strong> · 창밖으로 흐르는 야경 너머</span></li>
-      <li><span class="t">02:40</span><span class="d"><strong>프리코러스</strong> · 눈을 감아 봐도 잠들지 못해</span></li>
-      <li><span class="t">03:08</span><span class="d"><strong>코러스</strong> · 자정이 먼저 앉은 자리 위로</span></li>
-      <li><span class="t">03:36</span><span class="d"><strong>브리지</strong> · 새벽이 오기 전 가장 깊은 밤</span></li>
-      <li><span class="t">04:04</span><span class="d"><strong>파이널 코러스</strong> · 자정이 먼저 앉은 자리 위로</span></li>
-      <li><span class="t">04:43</span><span class="d"><strong>아웃트로</strong> · 고요한 밤의 강물만 흘러가</span></li>
-    </ol>
-    <p>0:25, 25초 남짓의 도입이 잦아든 실내의 공기를 먼저 깔아 놓고 나서 1절이 시작된다. “불빛이 잦아든 빈 창가 곁에 / 서늘한 자정이 먼저 내려와”라는 첫 두 줄에서 곡의 자리가 정해진다. 0:52의 프리코러스에서는 “눈을 감아 봐도 잠들지 못해 / 희미한 불빛만 손등에 닿아”라며, 시선이 창밖에서 손등 위로, 다시 침묵 속으로 내려온다.</p>
-    <p>1:19의 코러스가 열리면 “자정이 먼저 앉은 자리 위로 / 검푸른 밤의 물결만 고여 와”라는 문장이 곡의 중심이 된다. 같은 말이 두 번 반복되며 앞줄 뒤에 “아득한 너의 숨결만 번져 와”가 따라붙는다. 물결은 고여 오고, 숨결은 번져 온다. 둘 다 소리가 아니라 기척이다.</p>
-    <p>2:13의 2절에서 시선은 창밖으로 나간다. “창밖으로 흐르는 야경 너머 / 젖은 바람 소리만 곁을 스쳐.” 그리고 “지나간 대화들이 물결처럼 / 어두운 밤공기에 흩어져 가”라는 대목에서, 이 노래가 말하는 밤은 풍경이 아니라 기억이라는 사실이 분명해진다. 2:40의 프리코러스와 3:08의 코러스가 앞의 두 절을 한 번 더 감싸 안는다.</p>
-    <p>3:36의 브리지는 이 노래에서 가장 깊은 곳이다. “새벽이 오기 전 가장 깊은 밤 / 머물던 온도는 식어 가는데 / 사라지지 못할 한 장면만이 / 밤의 강물 위로 피어나 올라.” 온도는 식어 가는데 장면은 사라지지 못한다. 시간이 데려가지 못하는 것 하나가 밤의 강물 위로 떠오르는 순간이다.</p>
-    <p>4:04의 파이널 코러스에서는 앞서 들었던 네 줄 뒤에 “깊은 밤 끝에서 너를 불러 봐”가 한 줄 더 붙는다. 소리 내어 불러 보지만 대답이 돌아오지는 않는다. 4:43의 아웃트로에서 곡은 “자정이 먼저 앉은 자리 위로 / 고요한 밤의 강물만 흘러가”라는 두 줄로 조용히 저물어 간다.</p>
-
-    <h2 id="sec-three">3. 가사로 읽는 세 가지 시선</h2>
-    <p>이 노래의 가사에는 ‘누가’ ‘누구에게’가 나오지 않는다. ‘너’는 몇 번 나오지만 그가 누구인지, 어디에 있는지는 적혀 있지 않다. 그 비어 있는 자리에 무엇을 넣느냐에 따라 같은 노래가 전혀 다르게 들린다.</p>
-
-    <h3>① 잠이 오지 않는 밤의 나 — 불면의 밤</h3>
-    <p>가장 먼저 떠오르는 것은 잠 못 드는 사람의 밤이다. “눈을 감아 봐도 잠들지 못해 / 희미한 불빛만 손등에 닿아”라는 두 줄은 불면의 밤을 아는 사람이라면 누구나 알아볼 장면이다. 눈을 감을수록 더 선명해지는 불빛, 그리고 “낮은 숨소리만 벽을 타고 가”라는 대목에서는 방 안의 정적이 손에 잡힐 듯하다.</p>
-    <p>이 시선으로 들으면 ‘자정이 먼저 앉은 자리’는 잠이 들지 못해 끝까지 자리를 지키고 있는 나 자신의 자리다. “밀려오는 밤의 결을 따라가 / 깊어지는 침묵에 몸을 기대어”라는 프리코러스는 잠을 이기려 애쓰지 않고 밤의 결에 몸을 맡기는 모습으로 읽힌다.</p>
-
-    <h3>② 떠나간 사람을 그리워하는 밤 — 너의 숨결만 번져 와</h3>
-    <p>“아득한 너의 숨결만 번져 와”라는 한 줄에 무게를 두면, 곡은 누군가를 향한 오래된 그리움이 된다. “지나간 대화들이 물결처럼 / 어두운 밤공기에 흩어져 가”라니, 함께 나눈 말들이 아직 귓가에 남아 있는데 이미 물결처럼 흩어지고 있다.</p>
-    <p>“깊은 밤 끝에서 너를 불러 봐”라는 파이널 코러스의 한 줄은 목소리를 내어도 닿지 않는 거리를 조용히 고백한다. 이 시선으로 들으면 아웃트로의 “고요한 밤의 강물만 흘러가”는 잊으라는 말이 아니라, 그리움을 안은 채 밤이 흘러가도록 두는 모습이 된다.</p>
-
-    <h3>③ 하루를 다 지나보낸 사람에게 — 식어 가는 온도, 남는 장면</h3>
-    <p>“머물던 온도는 식어 가는데 / 사라지지 못할 한 장면만이”라는 브리지의 두 줄은, 어떤 사람이 아니라 지나간 하루를 돌아보게 한다. 함께 있었던 시간의 온기는 식었는데, 그날의 장면 하나만은 여전히 밤의 강물 위에 떠오른다.</p>
-    <p>그 장면을 지우지 못한 채 아웃트로까지 듣고 있으면, 흘러간다는 것은 잊는 것이 아니라 안고 흘러가는 일이라는 생각이 든다. “낮은 숨소리만 벽을 타고 가”라는 첫 절의 한 줄도 이 시선에서는 하루를 견뎌 낸 사람의 숨으로 들린다.</p>
-
-    <div class="lyric-quote">
-      <p>자정이 먼저 앉은 자리 위로<br>검푸른 밤의 물결만 고여 와<br>자정이 먼저 앉은 자리 위로<br>아득한 너의 숨결만 번져 와</p>
-      <p style="margin-top:6px;">— 코러스, 01:19</p>
-    </div>
-
-    <p>세 가지 시선은 어느 쪽도 정답이 아니다. 노래는 ‘너’가 누구인지 말해 주지 않고, 마지막에도 대답 대신 강물만 흘려보낸다. 그저 잠이 오지 않는 밤에 곁에 앉아 있는 밤을 함께 바라보는 것, 그것만으로 이 노래는 할 일을 다하는 것 같다.</p>
-
-    <h2 id="sec-points">4. 감상 포인트 세 곳</h2>
-    <p>처음 듣는다면 이 세 곳만 짚어 두어도 곡의 흐름이 잡힌다.</p>
-    <ol class="steps">
-      <li><strong>0:25 · 1절</strong> — “불빛이 잦아든 빈 창가 곁에 / 서늘한 자정이 먼저 내려와.” 잦아든 불빛 곁에 서늘한 자정이 먼저 내려앉는 대목이다. 낮은 숨소리로 곡의 문을 여는, 조용하고 서늘한 첫 걸음.</li>
-      <li><strong>1:19 · 코러스</strong> — “자정이 먼저 앉은 자리 위로 / 검푸른 밤의 물결만 고여 와.” 사람이 아니라 밤이 먼저 앉는 자리 위로 검푸른 물결이 고여 오는 순간이다. 곡의 중심이 열리며 감정이 한 단계 깊어진다.</li>
-      <li><strong>4:04 · 파이널 코러스</strong> — “아득한 너의 숨결만 번져 와 / 깊은 밤 끝에서 너를 불러 봐.” 앞의 코러스에 한 줄이 더해지며, 밤 끝에서 누군가를 불러 보는 마음이 가장 깊게 번지는 대목이다.</li>
-    </ol>
-
-    <h2 id="sec-lyrics">5. 전체 가사</h2>
+    <h2 id="sec-lyrics">1. 전체 가사</h2>
     <p>『자정이 먼저 앉은 자리』의 전체 가사는 아래와 같다. 구간 표시나 연출 메모는 걷어내고, 노래로 불려지는 가사만 담았다.</p>
 
     <div class="lyrics" role="group" aria-label="자정이 먼저 앉은 자리 전체 가사">
@@ -413,6 +384,52 @@
     </div>
     <p class="lyrics-note">위 가사는 2026년 12월 22일 공개된 『자정이 먼저 앉은 자리』 본편의 한국어 자막 35줄과 글자 하나까지 대조해 옮긴 전체 가사입니다.</p>
 
+    <h2 id="sec-story">2. 곡 이야기</h2>
+    <p>『자정이 먼저 앉은 자리 (Where Midnight Sits First)』는 2집 『무심(無心) — 마음이 머무는 자리』의 첫 번째 트랙으로, 2026년 12월 22일 공개됐다. 앨범의 문을 여는 곡답게 첫 줄부터 사람이 아니라 밤이 먼저 등장한다. “불빛이 잦아든 빈 창가 곁에 / 서늘한 자정이 먼저 내려와.” 잠을 청하려 앉은 자리에는 이미 자정이 앉아 있고, 낮은 숨소리만 벽을 타고 흐른다.</p>
+    <p>이 노래는 무슨 일이 벌어지는 노래가 아니다. 이미 지나간 일이 남긴 공기를 오래 들여다보는 노래다. 제목의 ‘자정이 먼저 앉은 자리’는 빈 창가를 가리키는 동시에, 마음 한쪽에 먼저 자리 잡아 버린 그리움을 닮았다. 사람은 아직 건너오지 않았는데 그 사람의 숨결이 먼저 번져 오는 시간. 그래서 이 곡의 밤은 어둡기만 하지 않다. 검푸른 물결처럼 가라앉아 있으면서도, 어딘가에서 누군가를 조용히 불러 보고 있는 밤이다.</p>
+    <p>5분 18초 동안 곡은 잦아든 불빛에서 잠들지 못하는 눈을 지나, 새벽이 오기 전 가장 깊은 순간까지 흐른다. 그리고 마지막에는 화려한 결말 대신 “고요한 밤의 강물만 흘러가”라는 한 줄을 남긴다. 2집 전체가 향하는 ‘무심’의 자리가 이 첫 곡의 마지막 줄에서 이미 시작되고 있는 셈이다.</p>
+
+    <h2 id="sec-flow">3. 핵심 흐름 — 도입에서 아웃트로까지</h2>
+    <p>노래가 어떤 결을 지나가는지, 기억해 둘 지점만 여섯 곳으로 골랐다. 시간을 누르면 YouTube에서 그 지점부터 바로 들을 수 있다.</p>
+    <ol class="timeline">
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=0" target="_blank" rel="noopener" aria-label="00:00 도입 — YouTube에서 이 지점부터 듣기"><span class="t">00:00</span><span class="d"><strong>도입</strong> · 잦아든 불빛과 빈 창가의 공기</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=25" target="_blank" rel="noopener" aria-label="00:25 1절 — YouTube에서 이 지점부터 듣기"><span class="t">00:25</span><span class="d"><strong>1절</strong> · 불빛이 잦아든 빈 창가 곁에</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=79" target="_blank" rel="noopener" aria-label="01:19 코러스 — YouTube에서 이 지점부터 듣기"><span class="t">01:19</span><span class="d"><strong>코러스</strong> · 자정이 먼저 앉은 자리 위로</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=133" target="_blank" rel="noopener" aria-label="02:13 2절 — YouTube에서 이 지점부터 듣기"><span class="t">02:13</span><span class="d"><strong>2절</strong> · 창밖으로 흐르는 야경 너머</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=216" target="_blank" rel="noopener" aria-label="03:36 브리지 → 파이널 코러스 — YouTube에서 이 지점부터 듣기"><span class="t">03:36</span><span class="d"><strong>브리지 → 파이널 코러스</strong> · 새벽이 오기 전 가장 깊은 밤, 04:04 ‘깊은 밤 끝에서 너를 불러 봐’</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/r_ugjJxvbRg?t=283" target="_blank" rel="noopener" aria-label="04:43 아웃트로 — YouTube에서 이 지점부터 듣기"><span class="t">04:43</span><span class="d"><strong>아웃트로</strong> · 고요한 밤의 강물만 흘러가</span><span class="go" aria-hidden="true">▶</span></a></li>
+    </ol>
+
+    <h2 id="sec-three">4. 열린 해석 — 가사로 읽는 세 가지 시선</h2>
+    <p>이 노래의 가사에는 ‘누가’ ‘누구에게’가 나오지 않는다. ‘너’는 몇 번 나오지만 그가 누구인지, 어디에 있는지는 적혀 있지 않다. 그 비어 있는 자리에 무엇을 넣느냐에 따라 같은 노래가 전혀 다르게 들린다.</p>
+
+    <h3>① 잠이 오지 않는 밤의 나 — 불면의 밤</h3>
+    <p>가장 먼저 떠오르는 것은 잠 못 드는 사람의 밤이다. “눈을 감아 봐도 잠들지 못해 / 희미한 불빛만 손등에 닿아”라는 두 줄은 불면의 밤을 아는 사람이라면 누구나 알아볼 장면이다. 눈을 감을수록 더 선명해지는 불빛, 그리고 “낮은 숨소리만 벽을 타고 가”라는 대목에서는 방 안의 정적이 손에 잡힐 듯하다.</p>
+    <p>이 시선으로 들으면 ‘자정이 먼저 앉은 자리’는 잠이 들지 못해 끝까지 자리를 지키고 있는 나 자신의 자리다. “밀려오는 밤의 결을 따라가 / 깊어지는 침묵에 몸을 기대어”라는 프리코러스는 잠을 이기려 애쓰지 않고 밤의 결에 몸을 맡기는 모습으로 읽힌다.</p>
+
+    <h3>② 떠나간 사람을 그리워하는 밤 — 너의 숨결만 번져 와</h3>
+    <p>“아득한 너의 숨결만 번져 와”라는 한 줄에 무게를 두면, 곡은 누군가를 향한 오래된 그리움이 된다. “지나간 대화들이 물결처럼 / 어두운 밤공기에 흩어져 가”라니, 함께 나눈 말들이 아직 귓가에 남아 있는데 이미 물결처럼 흩어지고 있다.</p>
+    <p>“깊은 밤 끝에서 너를 불러 봐”라는 파이널 코러스의 한 줄은 목소리를 내어도 닿지 않는 거리를 조용히 고백한다. 이 시선으로 들으면 아웃트로의 “고요한 밤의 강물만 흘러가”는 잊으라는 말이 아니라, 그리움을 안은 채 밤이 흘러가도록 두는 모습이 된다.</p>
+
+    <h3>③ 하루를 다 지나보낸 사람에게 — 식어 가는 온도, 남는 장면</h3>
+    <p>“머물던 온도는 식어 가는데 / 사라지지 못할 한 장면만이”라는 브리지의 두 줄은, 어떤 사람이 아니라 지나간 하루를 돌아보게 한다. 함께 있었던 시간의 온기는 식었는데, 그날의 장면 하나만은 여전히 밤의 강물 위에 떠오른다.</p>
+    <p>그 장면을 지우지 못한 채 아웃트로까지 듣고 있으면, 흘러간다는 것은 잊는 것이 아니라 안고 흘러가는 일이라는 생각이 든다. “낮은 숨소리만 벽을 타고 가”라는 첫 절의 한 줄도 이 시선에서는 하루를 견뎌 낸 사람의 숨으로 들린다.</p>
+
+    <div class="lyric-quote">
+      <p>자정이 먼저 앉은 자리 위로<br>검푸른 밤의 물결만 고여 와<br>자정이 먼저 앉은 자리 위로<br>아득한 너의 숨결만 번져 와</p>
+      <p style="margin-top:6px;">— 코러스, 01:19</p>
+    </div>
+
+    <p>세 가지 시선은 어느 쪽도 정답이 아니다. 노래는 ‘너’가 누구인지 말해 주지 않고, 마지막에도 대답 대신 강물만 흘려보낸다. 그저 잠이 오지 않는 밤에 곁에 앉아 있는 밤을 함께 바라보는 것, 그것만으로 이 노래는 할 일을 다하는 것 같다.</p>
+
+    <h2 id="sec-points">5. 감상 포인트 세 곳</h2>
+    <p>처음 듣는다면 이 세 곳만 짚어 두어도 곡의 흐름이 잡힌다.</p>
+    <ol class="steps">
+      <li><strong>0:25 · 1절</strong> — “불빛이 잦아든 빈 창가 곁에 / 서늘한 자정이 먼저 내려와.” 잦아든 불빛 곁에 서늘한 자정이 먼저 내려앉는 대목이다. 낮은 숨소리로 곡의 문을 여는, 조용하고 서늘한 첫 걸음.</li>
+      <li><strong>1:19 · 코러스</strong> — “자정이 먼저 앉은 자리 위로 / 검푸른 밤의 물결만 고여 와.” 사람이 아니라 밤이 먼저 앉는 자리 위로 검푸른 물결이 고여 오는 순간이다. 곡의 중심이 열리며 감정이 한 단계 깊어진다.</li>
+      <li><strong>4:04 · 파이널 코러스</strong> — “아득한 너의 숨결만 번져 와 / 깊은 밤 끝에서 너를 불러 봐.” 앞의 코러스에 한 줄이 더해지며, 밤 끝에서 누군가를 불러 보는 마음이 가장 깊게 번지는 대목이다.</li>
+    </ol>
+
     <h2 id="sec-closing">6. 글을 닫으며 — 함께 보면 좋은 곳</h2>
     <p>여기까지 『자정이 먼저 앉은 자리』의 가사와 곡 이야기를 함께 읽었습니다. 오늘 밤 불빛이 잦아들 무렵, 잠이 오지 않는다면 이 노래를 한 번 틀어 보세요. 노래를 듣고 떠오른 밤이 있다면 유튜브 댓글로 남겨 주셔도 좋습니다.</p>
     <p>같은 앨범의 다른 곡과 앨범 전체 이야기는 아래 링크에서 이어서 보실 수 있습니다.</p>
@@ -441,9 +458,9 @@
     </section>
   </article>
 
-  <nav class="back-row" aria-label="이전·다음 이동">
-    <a href="./">← 블로그 목록으로</a>
-    <a href="../music/">음반 허브로 →</a>
+  <nav class="song-nav" aria-label="이전 곡·다음 곡 이동">
+    <a class="prev" href="./"><span class="dir">← 블로그 목록</span><span class="ttl">음악 이야기 전체 보기</span></a>
+    <a class="next" href="./the-night-i-let-myself-go-lyrics.html"><span class="dir">다음 곡 →</span><span class="ttl">나를 내려놓는 밤</span></a>
   </nav>
 
 </main>

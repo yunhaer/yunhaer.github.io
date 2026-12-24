@@ -15,9 +15,9 @@
 <meta property="og:title" content="아무것도 증명하지 않아도 되는 밤 | 나를 내려놓는 밤 가사·곡 이야기 | 윤해르">
 <meta property="og:description" content="높은 담장 너머만 바라보던 밤, 스스로 세운 벽과 이름을 별빛 아래 내려놓는 윤해르 『나를 내려놓는 밤 (The Night I Let Myself Go)』의 전체 가사와 곡 이야기입니다.">
 <meta property="og:url" content="https://yunhaer.com/blog/the-night-i-let-myself-go-lyrics.html">
-<meta property="og:image" content="https://yunhaer.com/og-image.png">
+<meta property="og:image" content="https://yunhaer.com/blog/assets/tracks/track02.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="675">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-24">
 <meta property="article:modified_time" content="2026-12-24">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="아무것도 증명하지 않아도 되는 밤 | 나를 내려놓는 밤 가사·곡 이야기 | 윤해르">
 <meta name="twitter:description" content="아무것도 증명하지 않아도 괜찮은 밤 — 윤해르 『나를 내려놓는 밤』의 전체 가사와 곡 이야기.">
-<meta name="twitter:image" content="https://yunhaer.com/og-image.png">
+<meta name="twitter:image" content="https://yunhaer.com/blog/assets/tracks/track02.jpg">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -165,9 +165,16 @@
 
   /* timeline */
   .timeline{ list-style:none; padding:0; margin:14px 0 6px; display:grid; gap:6px; }
-  .timeline li{ display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:baseline; margin:0; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); font-size:.88rem; line-height:1.65; color:var(--soft); }
+  .timeline li{ margin:0; }
+  .timeline a{ display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:baseline; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); font-size:.88rem; line-height:1.65; color:var(--soft); transition:border-color .15s, background .15s, transform .15s; -webkit-tap-highlight-color:transparent; }
+  .timeline a:hover, .timeline a:focus-visible{ border-color:color-mix(in srgb, var(--music) 45%, var(--border)); background:color-mix(in srgb, var(--music) 5%, var(--card)); transform:translateY(-1px); }
+  .timeline a:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .timeline a:active{ transform:translateY(0); }
   .timeline .t{ font-size:.8rem; font-weight:850; color:var(--music); font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+  .timeline .d{ word-break:keep-all; overflow-wrap:anywhere; }
   .timeline .d strong{ color:var(--text); }
+  .timeline .go{ align-self:center; font-size:.6rem; color:var(--muted); opacity:.65; transition:color .15s, opacity .15s, transform .15s; }
+  .timeline a:hover .go, .timeline a:focus-visible .go{ color:var(--music); opacity:1; transform:translateX(2px); }
 
   /* highlight lines */
   .lyric-quote{ margin:16px 0; padding:16px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--music); }
@@ -209,6 +216,30 @@
   .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
   .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
+  /* play card */
+  .song-play{ position:relative; display:block; margin:0 0 16px; border-radius:16px; overflow:hidden; border:1px solid color-mix(in srgb, var(--music) 26%, var(--border)); background:var(--bg-soft); aspect-ratio:16 / 9; box-shadow:var(--shadow); transition:transform .15s, border-color .15s; -webkit-tap-highlight-color:transparent; }
+  .song-play img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .song-play::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,.42)); pointer-events:none; }
+  .song-play .play-btn{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:999px; background:rgba(15,23,42,.72); color:#fff; font-size:.95rem; font-weight:850; letter-spacing:.01em; border:1px solid rgba(255,255,255,.38); backdrop-filter:blur(6px); transition:background .15s, color .15s, border-color .15s, transform .15s; }
+  .song-play:hover{ border-color:color-mix(in srgb, var(--music) 55%, var(--border)); transform:translateY(-1px); }
+  .song-play:hover .play-btn, .song-play:focus-visible .play-btn{ background:var(--music); border-color:transparent; transform:translate(-50%,-50%) scale(1.04); }
+  .song-play:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .song-play:active{ transform:translateY(0); }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .song-play:hover .play-btn, :root:not([data-theme="light"]) .song-play:focus-visible .play-btn{ color:#120c22; }
+  }
+  :root[data-theme="dark"] .song-play:hover .play-btn, :root[data-theme="dark"] .song-play:focus-visible .play-btn{ color:#120c22; }
+
+  /* song nav */
+  .song-nav{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:30px 0 0; }
+  .song-nav a{ display:flex; flex-direction:column; gap:2px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); transition:border-color .15s, transform .15s; -webkit-tap-highlight-color:transparent; }
+  .song-nav a:hover, .song-nav a:focus-visible{ border-color:color-mix(in srgb, var(--music) 45%, var(--border)); transform:translateY(-1px); }
+  .song-nav a:focus-visible{ outline:2px solid var(--music); outline-offset:2px; }
+  .song-nav a:active{ transform:translateY(0); }
+  .song-nav a.next{ text-align:right; }
+  .song-nav .dir{ font-size:.78rem; font-weight:800; letter-spacing:.01em; color:var(--music); }
+  .song-nav .ttl{ font-size:.92rem; font-weight:800; color:var(--text); letter-spacing:-.01em; word-break:keep-all; }
+
   /* footer */
   footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
   footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
@@ -221,10 +252,14 @@
     header.site nav a.opt{ display:none; }
     .toc ol{ columns:1; }
     .prose h2{ margin-top:36px; }
+    .timeline a{ grid-template-columns:52px 1fr auto; gap:10px; padding:10px 12px; }
     .song-card{ padding:18px 16px 16px; }
     .lyrics{ padding:22px 16px 20px; }
     .lyrics .stanza{ font-size:.98rem; line-height:2; }
     .song-links a{ flex:1 1 100%; justify-content:center; }
+    .song-nav{ gap:8px; }
+    .song-nav a{ padding:12px; }
+    .song-nav .ttl{ font-size:.86rem; }
   }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
 </style>
@@ -255,7 +290,7 @@
       <span class="cat cat-music">음악 이야기</span>
       <time datetime="2026-12-24">2026. 12. 24.</time>
       <span>기준일 2026-12-24</span>
-      <span>약 8분</span>
+      <span>약 6분</span>
     </div>
     <h1>아무것도 증명하지 않아도 되는 밤 | 나를 내려놓는 밤 가사·곡 이야기 | 윤해르</h1>
     <p class="lead">높은 담장 너머만 바라보며 달려온 밤, 어느 순간 스스로 세운 벽과 이름이 나를 가두고 있었음을 알게 된다. 윤해르 『나를 내려놓는 밤 (The Night I Let Myself Go)』의 <strong>전체 가사와 곡 이야기</strong>를 2026년 12월 24일 기준으로 정리했습니다. 아무것도 증명하지 않는 밤에 처음으로 나를 바라보는 노래입니다.</p>
@@ -268,6 +303,10 @@
     </div>
     <p class="song-title">나를 내려놓는 밤<span class="en">The Night I Let Myself Go</span></p>
     <p class="song-line">높은 담장 너머만 바라보던 밤, 이름을 내려놓고 나를 마주 보는 노래.</p>
+    <a class="song-play" href="https://youtu.be/tb80aclGy5A" target="_blank" rel="noopener" aria-label="나를 내려놓는 밤 — YouTube에서 재생">
+      <img src="./assets/tracks/track02.jpg" width="1200" height="675" alt="나를 내려놓는 밤 공식 썸네일 — 어스름한 창가 앞에 선 인물" loading="eager" fetchpriority="high" decoding="async">
+      <span class="play-btn" aria-hidden="true">▶ 재생</span>
+    </a>
     <dl class="song-meta">
       <div><dt>수록 앨범</dt><dd>2집 『무심(無心) — 마음이 머무는 자리』</dd></div>
       <div><dt>재생시간</dt><dd>5:29</dd></div>
@@ -283,79 +322,9 @@
     </div>
   </section>
 
-  <nav class="toc" aria-label="목차">
-    <strong>이 글에서 다루는 내용</strong>
-    <ol>
-      <li><a href="#sec-story">이 노래는 어떤 노래인가</a></li>
-      <li><a href="#sec-flow">한 밤의 흐름 — 도입에서 아웃트로까지</a></li>
-      <li><a href="#sec-three">가사로 읽는 세 가지 시선</a></li>
-      <li><a href="#sec-points">감상 포인트 세 곳</a></li>
-      <li><a href="#sec-lyrics">전체 가사</a></li>
-      <li><a href="#sec-closing">글을 닫으며 — 함께 보면 좋은 곳</a></li>
-    </ol>
-  </nav>
-
   <article class="prose">
 
-    <h2 id="sec-story">1. 이 노래는 어떤 노래인가</h2>
-    <p>『나를 내려놓는 밤 (The Night I Let Myself Go)』은 2집 『무심(無心) — 마음이 머무는 자리』의 두 번째 트랙으로, 2026년 12월 23일 공개됐다. 1번 트랙이 잠들지 못한 밤의 공기를 오래 들여다보는 노래라면, 이 곡은 그 밤에 스스로에게 던지는 질문이다.</p>
-    <p>첫 줄은 “높은 담장 너머 바라본 세상 / 내가 만든 그림자만 길어지고”다. 남들이 사는 세상은 담장 너머에 있고, 정작 담장 앞에 선 내 곁에는 내가 만든 그림자만 길게 누워 있다. “누구보다 앞서가려 했던 날들 / 돌아보니 홀로 서 있었네”라는 대목에서 곡의 주제가 드러난다. 이 노래는 경쟁에서 이기는 법이 아니라, 경쟁을 멈추는 법을 말한다.</p>
-    <p>제목의 ‘나를 내려놓는다’는 포기가 아니다. “틀리지 않으려 애쓴 말들 / 인정받으려 감춘 표정들 / 단단하게 쥐고 있던 마음은 / 어느새 나를 가두고 있었네.” 내려놓는 것은 그동안 지키려 애쓴 이름과 자세, 그리고 그것을 증명하려던 밤이다. “아무것도 증명하지 않는 밤 / 비로소 나의 숨을 되찾는다”라는 파이널 코러스의 두 줄이 이 노래의 결론이다.</p>
-    <p>5분 29초 동안 곡은 담장과 거울, 빗소리와 별빛 아래를 지나 새벽이 내려앉는 창가까지 간다. 마지막에 노래는 “어제와 같은 내가 서 있겠지”라고 말한다. 사람은 하룻밤에 바뀌지 않는다. 다만 “조금 가벼운 눈으로” 세상을 보게 될 뿐이다.</p>
-
-    <h2 id="sec-flow">2. 한 밤의 흐름 — 도입에서 아웃트로까지</h2>
-    <p>노래가 어떤 결을 지나가는지 시간 순서로 짚어 보면, 곡의 정서가 훨씬 또렷하게 보인다.</p>
-    <ol class="timeline">
-      <li><span class="t">00:00</span><span class="d"><strong>오프닝</strong> · 높은 담장 앞에 선 밤의 공기</span></li>
-      <li><span class="t">00:17</span><span class="d"><strong>1절</strong> · 높은 담장 너머 바라본 세상</span></li>
-      <li><span class="t">00:48</span><span class="d"><strong>1절 후반</strong> · 틀리지 않으려 애쓴 말들</span></li>
-      <li><span class="t">01:17</span><span class="d"><strong>프리코러스</strong> · 거울 속 낯선 눈빛 하나</span></li>
-      <li><span class="t">01:35</span><span class="d"><strong>코러스</strong> · 내가 세운 높은 벽을 넘어</span></li>
-      <li><span class="t">01:50</span><span class="d"><strong>코러스 후반</strong> · 이기려 했던 수많은 순간</span></li>
-      <li><span class="t">02:23</span><span class="d"><strong>2절</strong> · 빈 마당에 떨어지는 빗소리</span></li>
-      <li><span class="t">02:53</span><span class="d"><strong>프리코러스</strong> · 더 높이 오르지 않아도</span></li>
-      <li><span class="t">03:11</span><span class="d"><strong>코러스</strong> · 내가 세운 높은 벽을 넘어</span></li>
-      <li><span class="t">04:00</span><span class="d"><strong>브리지</strong> · 나를 이겨야만 살 수 있다</span></li>
-      <li><span class="t">04:18</span><span class="d"><strong>파이널 코러스</strong> · 내가 세운 높은 벽이 무너져</span></li>
-      <li><span class="t">04:51</span><span class="d"><strong>아웃트로</strong> · 새벽이 창가에 내려앉으면</span></li>
-    </ol>
-    <p>0:17, 1절은 “높은 담장 너머 바라본 세상 / 내가 만든 그림자만 길어지고”로 시작한다. 남을 앞서려 했던 날들을 돌아보니 “홀로 서 있었네”라는 고백이 뒤따른다. 0:48부터 이어지는 “틀리지 않으려 애쓴 말들 / 인정받으려 감춘 표정들”에서는 밤의 풍경이 아니라 그동안의 태도가 드러난다.</p>
-    <p>1:17의 프리코러스에서 “거울 속 낯선 눈빛 하나 / 오래도록 나를 바라본다”라는 문장이 등장한다. “그토록 지키려 했던 것은 / 대체 누구를 위한 것이었나”라는 질문 끝에, 1:35의 코러스가 “내가 세운 높은 벽을 넘어 / 나를 가리던 이름을 벗는다”로 열린다. 그리고 1:50부터 “이기려 했던 수많은 순간 / 옳다 믿었던 수많은 말들”을 “별빛 아래 내려놓고 나면 / 조금은 자유로워질까”라고 조용히 묻는다.</p>
-    <p>2:23의 2절, 배경은 빈 마당의 빗소리로 바뀐다. “젖은 돌 위로 달빛이 번지고 / 한 치도 물러서지 않던 마음 / 빗물에 천천히 무너져 내린다.” 단단한 것이 무너지는 소리는 요란하지 않다. 빗물에 젖어 천천히 흐르는 소리다. “누군가의 박수를 기다리며 / 내 목소리를 잃어버린 날들” 뒤에 “아무도 없는 길을 걸어보니 / 내 발자국 소리가 들려오네”라는 대목에서는, 남의 갈채 대신 자기 발소리를 다시 듣는 순간이 온다.</p>
-    <p>2:53의 프리코러스는 “더 높이 오르지 않아도 / 더 크게 외치지 않아도 / 이름 없는 풀잎 하나처럼 / 그 자리에 서 있을 수 있네”라고 낮게 말한다. 3:11의 코러스가 이를 한 번 더 받는다. 3:37부터 약 20초 남짓 이어지는 간주 동안 감정이 가라앉고, 4:00의 브리지에서 “나를 이겨야만 살 수 있다 / 그렇게 믿었던 긴 시간”을 돌아본다.</p>
-    <p>4:18의 파이널 코러스에서 “내가 세운 높은 벽이 무너져 / 가려졌던 하늘이 열려온다”라는 문장이 터진다. 이어 “높은 곳에 오르지 않아도 / 빛나려 애쓰지 않아도 / 이 세상 한가운데 서 있는 나 / 그것으로 충분하리라”라며 곡은 가장 넓은 자리에 도착한다. 4:51의 아웃트로, “새벽이 창가에 내려앉으면 / 어제와 같은 내가 서 있겠지 / 다만 조금 가벼운 눈으로 / 세상을 바라보리라”라는 네 줄로 노래가 닫힌다.</p>
-
-    <h2 id="sec-three">3. 가사로 읽는 세 가지 시선</h2>
-    <p>이 노래에는 ‘나’와 ‘내가 세운 벽’이 반복해서 나온다. 시선이 남들이 아니라 스스로에게 향해 있기 때문에, 듣는 사람마다 자기 앞의 벽을 떠올리게 된다.</p>
-
-    <h3>① 찬사를 기다리다 목소리를 잃은 사람</h3>
-    <p>“누군가의 박수를 기다리며 / 내 목소리를 잃어버린 날들.” 이 두 줄은 이 노래에서 가장 아픈 대목이다. “틀리지 않으려 애쓴 말들 / 인정받으려 감춘 표정들”이 쌓여 어느새 “나를 가리던 이름”이 됐다. 누군가의 기준에 맞추느라 내 목소리를 잃어 본 적이 있다면, 1:35의 코러스에서 “나를 가리던 이름을 벗는다”라는 말이 남의 이름이 아니라 내가 스스로 붙인 이름이라는 걸 알게 될 것이다.</p>
-    <p>“거울 속 낯선 눈빛 하나 / 오래도록 나를 바라본다”라는 프리코러스도 이 시선에서 다시 읽힌다. 거울 속의 얼굴이 낯선 것은 얼굴이 바뀐 것이 아니라, 오래도록 남의 눈으로만 나를 봐 왔기 때문이다.</p>
-
-    <h3>② 이기지 않고도 살 수 있다는 것을 배우는 밤</h3>
-    <p>“나를 이겨야만 살 수 있다 / 그렇게 믿었던 긴 시간.” 브리지의 이 두 줄은 경쟁을 멈추는 것이 게으름이 아니라 용기라는 사실을 말한다. “아무것도 증명하지 않는 밤 / 비로소 나의 숨을 되찾는다”라는 파이널 코러스에서는 증명을 내려놓은 자리에서 오히려 숨이 돌아온다.</p>
-    <p>“이름 없는 풀잎 하나처럼 / 그 자리에 서 있을 수 있네”라는 프리코러스는 그 자유를 가장 작고 조용한 이미지로 보여 준다. 더 높이 오르지도, 더 크게 외치지도 않아도 그 자리에 서 있을 수 있다는 말은, 애써 꺾이지 않아도 된다는 허락처럼 들린다.</p>
-
-    <h3>③ 새벽에 돌아온 ‘어제와 같은 나’</h3>
-    <p>이 노래는 하룻밤 사이에 다른 사람이 되는 이야기를 하지 않는다. “새벽이 창가에 내려앉으면 / 어제와 같은 내가 서 있겠지.” 아웃트로는 그렇게 말한다. 다만 “다만 조금 가벼운 눈으로 / 세상을 바라보리라”라는 한 줄이 더해진다.</p>
-    <p>모든 것을 내려놓고 다른 사람이 되는 대신, 무거운 것 몇 가지를 내려놓은 채로 같은 자리에 서 있는 것. 그것이 이 노래가 말하는 ‘나를 내려놓는 밤’의 모습이다. “별빛 아래 내려놓고 나면 / 조금은 자유로워질까”라는 코러스의 질문도 그래서 다음 날의 나를 향한 조용한 물음이 된다.</p>
-
-    <div class="lyric-quote">
-      <p>내가 세운 높은 벽이 무너져<br>가려졌던 하늘이 열려온다<br>아무것도 증명하지 않는 밤<br>비로소 나의 숨을 되찾는다</p>
-      <p style="margin-top:6px;">— 파이널 코러스, 04:18</p>
-    </div>
-
-    <p>세 가지 시선은 어느 쪽도 정답이 아니다. 노래는 ‘이기는 법’을 알려 주지 않는다. 대신 “이기려 했던 수많은 순간”을 별빛 아래 내려놓고 나면 “조금은 자유로워질까”라고 조용히 묻는다. 오늘 밤 무언가를 증명하느라 지쳐 있다면, 이 노래와 함께 그 질문 앞에 잠시 앉아 보면 좋겠다.</p>
-
-    <h2 id="sec-points">4. 감상 포인트 세 곳</h2>
-    <p>처음 듣는다면 이 세 곳만 짚어 두어도 곡의 흐름이 잡힌다.</p>
-    <ol class="steps">
-      <li><strong>0:17 · 1절</strong> — “높은 담장 너머 바라본 세상 / 내가 만든 그림자만 길어지고.” 높은 담장 너머를 바라보며 달려온 날들, 돌아보니 홀로 남은 그림자를 마주하는 대목이다. 낮은 목소리로 곡의 문을 여는 첫 걸음.</li>
-      <li><strong>1:35 · 코러스</strong> — “내가 세운 높은 벽을 넘어 / 나를 가리던 이름을 벗는다.” 스스로 쌓은 벽을 넘어, 나를 가리던 이름을 벗어 던지는 순간이다. 아무도 보지 않는 이 밤에 처음으로 나를 바라보며 감정이 열린다.</li>
-      <li><strong>4:18 · 파이널 코러스</strong> — “내가 세운 높은 벽이 무너져 / 가려졌던 하늘이 열려온다.” 벽이 무너지고 가려졌던 하늘이 열려오는 대목이다. 이어 “그것으로 충분하리라”며 새벽을 맞이하며 곡이 가장 넓어지는 순간.</li>
-    </ol>
-
-    <h2 id="sec-lyrics">5. 전체 가사</h2>
+    <h2 id="sec-lyrics">1. 전체 가사</h2>
     <p>『나를 내려놓는 밤』의 전체 가사는 아래와 같다. 구간 표시나 연출 메모는 걷어내고, 노래로 불려지는 가사만 담았다.</p>
 
     <div class="lyrics" role="group" aria-label="나를 내려놓는 밤 전체 가사">
@@ -446,6 +415,52 @@
     </div>
     <p class="lyrics-note">위 가사는 2026년 12월 23일 공개된 『나를 내려놓는 밤』 본편의 한국어 자막 56줄과 글자 하나까지 대조해 옮긴 전체 가사입니다.</p>
 
+    <h2 id="sec-story">2. 곡 이야기</h2>
+    <p>『나를 내려놓는 밤 (The Night I Let Myself Go)』은 2집 『무심(無心) — 마음이 머무는 자리』의 두 번째 트랙으로, 2026년 12월 23일 공개됐다. 1번 트랙이 잠들지 못한 밤의 공기를 오래 들여다보는 노래라면, 이 곡은 그 밤에 스스로에게 던지는 질문이다. “높은 담장 너머 바라본 세상 / 내가 만든 그림자만 길어지고.” 남들이 사는 세상은 담장 너머에 있고, 정작 담장 앞에 선 내 곁에는 내가 만든 그림자만 길게 누워 있다.</p>
+    <p>“누구보다 앞서가려 했던 날들 / 돌아보니 홀로 서 있었네.” 이 노래는 경쟁에서 이기는 법이 아니라, 경쟁을 멈추는 법을 말한다. 제목의 ‘나를 내려놓는다’는 포기가 아니다. “틀리지 않으려 애쓴 말들 / 인정받으려 감춘 표정들 / 단단하게 쥐고 있던 마음은 / 어느새 나를 가두고 있었네.” 내려놓는 것은 그동안 지키려 애쓴 이름과 자세, 그리고 그것을 증명하려던 밤이다. “아무것도 증명하지 않는 밤 / 비로소 나의 숨을 되찾는다”라는 파이널 코러스의 두 줄이 이 노래의 결론이다.</p>
+    <p>5분 29초 동안 곡은 담장과 거울, 빗소리와 별빛 아래를 지나 새벽이 내려앉는 창가까지 간다. 마지막에 노래는 “어제와 같은 내가 서 있겠지”라고 말한다. 사람은 하룻밤에 바뀌지 않는다. 다만 “조금 가벼운 눈으로” 세상을 보게 될 뿐이다.</p>
+
+    <h2 id="sec-flow">3. 핵심 흐름 — 도입에서 아웃트로까지</h2>
+    <p>노래가 어떤 결을 지나가는지, 자주 찾게 되는 지점만 여섯 곳으로 추렸다. 시간을 누르면 YouTube에서 그 지점부터 바로 이어 들을 수 있다.</p>
+    <ol class="timeline">
+      <li><a href="https://youtu.be/tb80aclGy5A?t=0" target="_blank" rel="noopener" aria-label="00:00 도입 — YouTube에서 이 지점부터 듣기"><span class="t">00:00</span><span class="d"><strong>도입</strong> · 높은 담장 앞에 선 밤의 공기</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/tb80aclGy5A?t=17" target="_blank" rel="noopener" aria-label="00:17 1절 — YouTube에서 이 지점부터 듣기"><span class="t">00:17</span><span class="d"><strong>1절</strong> · 높은 담장 너머 바라본 세상</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/tb80aclGy5A?t=95" target="_blank" rel="noopener" aria-label="01:35 코러스 — YouTube에서 이 지점부터 듣기"><span class="t">01:35</span><span class="d"><strong>코러스</strong> · 내가 세운 높은 벽을 넘어</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/tb80aclGy5A?t=143" target="_blank" rel="noopener" aria-label="02:23 2절 — YouTube에서 이 지점부터 듣기"><span class="t">02:23</span><span class="d"><strong>2절</strong> · 빈 마당에 떨어지는 빗소리</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/tb80aclGy5A?t=240" target="_blank" rel="noopener" aria-label="04:00 브리지 → 파이널 코러스 — YouTube에서 이 지점부터 듣기"><span class="t">04:00</span><span class="d"><strong>브리지 → 파이널 코러스</strong> · 나를 이겨야만 살 수 있다, 04:18 ‘아무것도 증명하지 않는 밤’</span><span class="go" aria-hidden="true">▶</span></a></li>
+      <li><a href="https://youtu.be/tb80aclGy5A?t=291" target="_blank" rel="noopener" aria-label="04:51 아웃트로 — YouTube에서 이 지점부터 듣기"><span class="t">04:51</span><span class="d"><strong>아웃트로</strong> · 새벽이 창가에 내려앉으면</span><span class="go" aria-hidden="true">▶</span></a></li>
+    </ol>
+
+    <h2 id="sec-three">4. 열린 해석 — 가사로 읽는 세 가지 시선</h2>
+    <p>이 노래에는 ‘나’와 ‘내가 세운 벽’이 반복해서 나온다. 시선이 남들이 아니라 스스로에게 향해 있기 때문에, 듣는 사람마다 자기 앞의 벽을 떠올리게 된다.</p>
+
+    <h3>① 찬사를 기다리다 목소리를 잃은 사람</h3>
+    <p>“누군가의 박수를 기다리며 / 내 목소리를 잃어버린 날들.” 이 두 줄은 이 노래에서 가장 아픈 대목이다. “틀리지 않으려 애쓴 말들 / 인정받으려 감춘 표정들”이 쌓여 어느새 “나를 가리던 이름”이 됐다. 누군가의 기준에 맞추느라 내 목소리를 잃어 본 적이 있다면, 1:35의 코러스에서 “나를 가리던 이름을 벗는다”라는 말이 남의 이름이 아니라 내가 스스로 붙인 이름이라는 걸 알게 될 것이다.</p>
+    <p>“거울 속 낯선 눈빛 하나 / 오래도록 나를 바라본다”라는 프리코러스도 이 시선에서 다시 읽힌다. 거울 속의 얼굴이 낯선 것은 얼굴이 바뀐 것이 아니라, 오래도록 남의 눈으로만 나를 봐 왔기 때문이다.</p>
+
+    <h3>② 이기지 않고도 살 수 있다는 것을 배우는 밤</h3>
+    <p>“나를 이겨야만 살 수 있다 / 그렇게 믿었던 긴 시간.” 브리지의 이 두 줄은 경쟁을 멈추는 것이 게으름이 아니라 용기라는 사실을 말한다. “아무것도 증명하지 않는 밤 / 비로소 나의 숨을 되찾는다”라는 파이널 코러스에서는 증명을 내려놓은 자리에서 오히려 숨이 돌아온다.</p>
+    <p>“이름 없는 풀잎 하나처럼 / 그 자리에 서 있을 수 있네”라는 프리코러스는 그 자유를 가장 작고 조용한 이미지로 보여 준다. 더 높이 오르지도, 더 크게 외치지도 않아도 그 자리에 서 있을 수 있다는 말은, 애써 꺾이지 않아도 된다는 허락처럼 들린다.</p>
+
+    <h3>③ 새벽에 돌아온 ‘어제와 같은 나’</h3>
+    <p>이 노래는 하룻밤 사이에 다른 사람이 되는 이야기를 하지 않는다. “새벽이 창가에 내려앉으면 / 어제와 같은 내가 서 있겠지.” 아웃트로는 그렇게 말한다. 다만 “다만 조금 가벼운 눈으로 / 세상을 바라보리라”라는 한 줄이 더해진다.</p>
+    <p>모든 것을 내려놓고 다른 사람이 되는 대신, 무거운 것 몇 가지를 내려놓은 채로 같은 자리에 서 있는 것. 그것이 이 노래가 말하는 ‘나를 내려놓는 밤’의 모습이다. “별빛 아래 내려놓고 나면 / 조금은 자유로워질까”라는 코러스의 질문도 그래서 다음 날의 나를 향한 조용한 물음이 된다.</p>
+
+    <div class="lyric-quote">
+      <p>내가 세운 높은 벽이 무너져<br>가려졌던 하늘이 열려온다<br>아무것도 증명하지 않는 밤<br>비로소 나의 숨을 되찾는다</p>
+      <p style="margin-top:6px;">— 파이널 코러스, 04:18</p>
+    </div>
+
+    <p>세 가지 시선은 어느 쪽도 정답이 아니다. 노래는 ‘이기는 법’을 알려 주지 않는다. 대신 “이기려 했던 수많은 순간”을 별빛 아래 내려놓고 나면 “조금은 자유로워질까”라고 조용히 묻는다. 오늘 밤 무언가를 증명하느라 지쳐 있다면, 이 노래와 함께 그 질문 앞에 잠시 앉아 보면 좋겠다.</p>
+
+    <h2 id="sec-points">5. 감상 포인트 세 곳</h2>
+    <p>처음 듣는다면 이 세 곳만 짚어 두어도 곡의 흐름이 잡힌다.</p>
+    <ol class="steps">
+      <li><strong>0:17 · 1절</strong> — “높은 담장 너머 바라본 세상 / 내가 만든 그림자만 길어지고.” 높은 담장 너머를 바라보며 달려온 날들, 돌아보니 홀로 남은 그림자를 마주하는 대목이다. 낮은 목소리로 곡의 문을 여는 첫 걸음.</li>
+      <li><strong>1:35 · 코러스</strong> — “내가 세운 높은 벽을 넘어 / 나를 가리던 이름을 벗는다.” 스스로 쌓은 벽을 넘어, 나를 가리던 이름을 벗어 던지는 순간이다. 아무도 보지 않는 이 밤에 처음으로 나를 바라보며 감정이 열린다.</li>
+      <li><strong>4:18 · 파이널 코러스</strong> — “내가 세운 높은 벽이 무너져 / 가려졌던 하늘이 열려온다.” 벽이 무너지고 가려졌던 하늘이 열려오는 대목이다. 이어 “그것으로 충분하리라”며 새벽을 맞이하며 곡이 가장 넓어지는 순간.</li>
+    </ol>
+
     <h2 id="sec-closing">6. 글을 닫으며 — 함께 보면 좋은 곳</h2>
     <p>여기까지 『나를 내려놓는 밤』의 가사와 곡 이야기를 함께 읽었습니다. 오늘 밤 누군가에게 나를 증명하느라 지쳤다면, 이 노래를 한 번 틀어 보세요. 노래를 듣고 떠오른 생각이 있다면 유튜브 댓글로 남겨 주셔도 좋습니다.</p>
     <p>같은 앨범의 다른 곡과 앨범 전체 이야기는 아래 링크에서 이어서 보실 수 있습니다.</p>
@@ -474,9 +489,9 @@
     </section>
   </article>
 
-  <nav class="back-row" aria-label="이전·다음 이동">
-    <a href="./">← 블로그 목록으로</a>
-    <a href="../music/">음반 허브로 →</a>
+  <nav class="song-nav" aria-label="이전 곡·다음 곡 이동">
+    <a class="prev" href="./where-midnight-sits-first-lyrics.html"><span class="dir">← 이전 곡</span><span class="ttl">자정이 먼저 앉은 자리</span></a>
+    <a class="next" href="./cleansed-beneath-the-moon-lyrics.html"><span class="dir">다음 곡 →</span><span class="ttl">달빛 아래 나를 씻는다</span></a>
   </nav>
 
 </main>
