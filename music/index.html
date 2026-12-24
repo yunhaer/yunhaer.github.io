@@ -205,13 +205,18 @@
   .track-dur{ margin-left:auto; flex:none; font-size:.76rem; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; }
   .track-go{ width:14px; height:14px; color:var(--muted); flex:none; align-self:center; transition:color .15s; }
   .track-note{ font-size:.81rem; line-height:1.58; color:var(--soft); }
+  .track-wrap{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .track-wrap > .track{ flex:1; }
+  .track-more{ display:inline-flex; align-items:center; gap:5px; align-self:flex-start; margin:0 4px; padding:5px 11px; border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:-.01em; color:var(--brand); background:var(--brand-soft); border:1px solid color-mix(in srgb,var(--brand) 24%,var(--border)); transition:border-color .15s, background .15s, transform .15s; }
+  .track-more:hover{ border-color:color-mix(in srgb,var(--brand) 55%,var(--border)); transform:translateY(-1px); }
+  .track-more svg{ width:13px; height:13px; flex:none; }
   .track.pending{ background:var(--bg-soft); border-style:dashed; border-color:var(--border-strong); box-shadow:none; }
   .track.pending .track-title, .track.pending .track-note{ color:var(--muted); }
   .badge-pending{ margin-left:auto; flex:none; font-size:.68rem; font-weight:850; padding:3px 9px; border-radius:999px; color:var(--soft); background:var(--card); border:1px solid var(--border-strong); }
   .pending-note{ display:flex; align-items:center; gap:8px; margin:12px 2px 0; font-size:.8rem; font-weight:700; color:var(--muted); }
   .pending-note::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--border-strong); flex:none; }
 
-  .story{ display:flex; align-items:center; gap:10px; margin-top:14px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-sm); color:var(--soft); font-size:.85rem; transition:border-color .15s, color .15s, transform .15s; }
+  .story{ display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-sm); color:var(--soft); font-size:.85rem; transition:border-color .15s, color .15s, transform .15s; }
   .story:hover{ border-color:color-mix(in srgb,var(--brand) 45%,var(--border)); color:var(--text); transform:translateY(-2px); }
   .story > svg:first-child{ width:20px; height:20px; color:var(--brand); flex:none; }
   .story strong{ color:var(--text); font-weight:850; margin-right:4px; }
@@ -397,6 +402,12 @@
         <svg class="feature-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>
       </a>
 
+      <a class="story" href="https://blog.yunhaer.com/entry/yunhaer-album2-musim" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
+        <span><strong>앨범 이야기</strong> 열 곡의 이야기와 감상 포인트 읽기</span>
+        <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
       <div class="track-grid">
         <a class="track" href="https://youtu.be/r_ugjJxvbRg" target="_blank" rel="noopener">
           <span class="track-head"><span class="track-no">01</span><span class="track-title">자정이 먼저 앉은 자리</span><span class="track-dur">5:18</span><svg class="track-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></span>
@@ -410,18 +421,17 @@
           <span class="track-head"><span class="track-no">03</span><span class="track-title">달빛 아래 나를 씻는다</span><span class="track-dur">5:18</span><svg class="track-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></span>
           <span class="track-note">오래 묻어 둔 마음의 흔적을 달빛 아래 조용히 씻어내는 노래.</span>
         </a>
-        <a class="track" href="https://youtu.be/tnOdqDOXpKM" target="_blank" rel="noopener">
-          <span class="track-head"><span class="track-no">04</span><span class="track-title">바람이 머문 언덕</span><span class="track-dur">4:43</span><svg class="track-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></span>
-          <span class="track-note">끝내 전하지 못한 마음이 남는 밤, 돌아본 언덕 위에 바람만 머무는 노래.</span>
-        </a>
+        <div class="track-wrap">
+          <a class="track" href="https://youtu.be/tnOdqDOXpKM" target="_blank" rel="noopener">
+            <span class="track-head"><span class="track-no">04</span><span class="track-title">바람이 머문 언덕</span><span class="track-dur">4:43</span><svg class="track-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></span>
+            <span class="track-note">끝내 전하지 못한 마음이 남는 밤, 돌아본 언덕 위에 바람만 머무는 노래.</span>
+          </a>
+          <a class="track-more" href="https://yunhaer.com/blog/hill-where-the-wind-lingers-lyrics.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg> 가사·곡 이야기
+          </a>
+        </div>
       </div>
       <p class="pending-note">Track 05–10 순차 공개 예정</p>
-
-      <a class="story" href="https://blog.yunhaer.com/entry/yunhaer-album2-musim" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
-        <span><strong>앨범 이야기</strong> 전체 가사와 곡 이야기 읽기</span>
-        <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
     </div>
   </section>
 
@@ -442,6 +452,12 @@
           <span class="feature-meta">10곡 · 1:36:14 · YouTube에서 보기</span>
         </span>
         <svg class="feature-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>
+      </a>
+
+      <a class="story" href="https://blog.yunhaer.com/entry/%EC%83%88%EB%B2%BD%EC%97%90-%EB%93%A3%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B0%90%EC%84%B1-%EB%B0%9C%EB%9D%BC%EB%93%9C-%EB%AA%A8%EC%9D%8C-%EC%9C%A4%ED%95%B4%EB%A5%B4-1%EC%A7%91-%EB%B0%A4%EC%9D%84-%EA%B1%B4%EB%84%88%EB%8A%94-%EB%85%B8%EB%9E%98%EB%93%A4" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
+        <span><strong>1집 앨범 이야기</strong> 열 곡의 이야기와 감상 포인트 읽기</span>
+        <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
 
       <div class="track-grid">
@@ -486,12 +502,6 @@
           <span class="track-note">돌아올 길 없어도 좋으니 어디서든 무사히만 살아다오, 라고 말하는 이별의 노래.</span>
         </a>
       </div>
-
-      <a class="story" href="https://blog.yunhaer.com/entry/%EC%83%88%EB%B2%BD%EC%97%90-%EB%93%A3%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EA%B0%90%EC%84%B1-%EB%B0%9C%EB%9D%BC%EB%93%9C-%EB%AA%A8%EC%9D%8C-%EC%9C%A4%ED%95%B4%EB%A5%B4-1%EC%A7%91-%EB%B0%A4%EC%9D%84-%EA%B1%B4%EB%84%88%EB%8A%94-%EB%85%B8%EB%9E%98%EB%93%A4" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
-        <span><strong>1집 전곡 해설</strong> 열 곡의 가사와 곡 이야기 읽기</span>
-        <svg class="story-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
     </div>
   </section>
 
