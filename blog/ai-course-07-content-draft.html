@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[AI 실전 7강] 블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법 | YUNHAER 블로그</title>
+<meta name="description" content="AI 초안에서 상투어·과장·근거 없는 단정을 걷어내고 내 경험·숫자를 넣어 블로그·카드뉴스·SNS에 맞게 다듬는 4단계 편집법. 매체별 비교표와 AI 티 나는 표현→다듬은 표현 예시, 복붙용 프롬프트 네 가지, 발행 전 체크리스트를 2026년 12월 25일 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/ai-course-07-content-draft.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="[AI 실전 7강] 블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법">
+<meta property="og:description" content="AI 초안에서 상투어·과장·근거 없는 단정을 걷어내고 내 경험·숫자를 넣어 블로그·카드뉴스·SNS에 맞게 다듬는 4단계 편집법. 매체별 비교표와 AI 티 나는 표현→다듬은 표현 예시, 복붙용 프롬프트 네 가지, 발행 전 체크리스트를 2026년 12월 25일 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/ai-course-07-content-draft.html">
+<meta property="og:image" content="https://yunhaer.com/blog/images/ai-course-07-hero.png">
+<meta property="og:image:width" content="1671">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AI 로봇 옆에서 턱을 괴고 미소 짓는 여성, '초안' 종이에 '~것 같습니다·~할 수 있습니다·~이것이 좋습니다'가 빨간 줄로 지워진 모습, '초안 구조 잡기·상투적 표현 덜어내기·말투·근거 다듬기·가독성 높이기' 체크 4줄, 'AI 초안도 이제는 내 글처럼!' 손글씨, '블로그·카드뉴스·SNS 초안 쓰기'·'AI 티 지우는 편집법' 문구와 말풍선·하트·문서 아이콘이 그려진 일러스트. '[AI 실전 7강]' 표시">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<meta property="article:section" content="AI 실전 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[AI 실전 7강] 블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법">
+<meta name="twitter:description" content="뼈대 생성부터 상투어·과장 제거, 경험·숫자 삽입, 매체별 호흡 조절까지 4단계 편집 파이프라인과 복붙용 프롬프트 네 가지를 2026년 12월 25일 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/blog/images/ai-course-07-hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[AI 실전 7강] 블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법",
+  "description": "AI 초안에서 상투어·과장·근거 없는 단정을 걷어내고 내 경험·숫자를 넣어 블로그·카드뉴스·SNS에 맞게 다듬는 4단계 편집법. 매체별 비교표와 AI 티 나는 표현→다듬은 표현 예시, 복붙용 프롬프트 네 가지, 발행 전 체크리스트를 2026년 12월 25일 기준으로 정리한 안내입니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "articleSection": "AI 실전 가이드",
+  "image": "https://yunhaer.com/blog/images/ai-course-07-hero.png",
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/ai-course-07-content-draft.html",
+  "url": "https://yunhaer.com/blog/ai-course-07-content-draft.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "YUNHAER 웹도구", "item": "https://yunhaer.com/" },
+    { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://yunhaer.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "AI 실전 7강 — 블로그·카드뉴스·SNS 초안 쓰기", "item": "https://yunhaer.com/blog/ai-course-07-content-draft.html" }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero + diagram images */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+  figure.diagram{ margin:18px 0 8px; text-align:center; }
+  figure.diagram img{ display:block; width:100%; max-width:540px; height:auto; margin:0 auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:#0b1730; }
+  figure.diagram figcaption{ margin-top:8px; font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; word-break:keep-all; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; word-break:keep-all; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; word-break:keep-all; }
+  .summary li strong{ color:var(--text); }
+
+  /* course card */
+  .course-card{ margin:18px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .course-card .tag{ display:inline-block; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:7px; padding:2px 9px; }
+  .course-card > p{ margin:8px 0 10px; font-size:.85rem; color:var(--muted); word-break:keep-all; }
+  .course-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .course-list li{ display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:8px; margin:0; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:.82rem; line-height:1.5; color:var(--soft); word-break:keep-all; }
+  .course-list li .no{ display:grid; place-items:center; width:24px; height:24px; border-radius:7px; background:var(--bg-soft); color:var(--muted); font-weight:850; font-size:.74rem; }
+  .course-list li .state{ font-size:.7rem; font-weight:800; color:var(--muted); white-space:nowrap; padding:2px 7px; border-radius:6px; border:1px solid var(--border); }
+  .course-list li.current{ border-color:var(--brand); background:var(--brand-soft); color:var(--text); font-weight:750; }
+  .course-list li.current .no{ background:var(--brand); color:#fff; }
+  .course-list li.current .state{ color:var(--brand); border-color:var(--brand); background:var(--card); }
+  .course-list li.upcoming{ opacity:.82; }
+  .course-list li.done .no{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); }
+  .course-list li.done .state{ color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .course-list li .ttl a{ font-weight:700; color:var(--text); }
+  .course-list li .ttl a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* copy cards + example card */
+  .copy-card, .example-card{ margin:12px 0; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow:hidden; }
+  .copy-head, .example-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--bg-soft); border-bottom:1px solid var(--border); }
+  .copy-head strong, .example-head strong{ font-size:.9rem; color:var(--text); line-height:1.5; word-break:keep-all; }
+  .copy-btn{ flex:none; border:1px solid var(--border); background:var(--card); color:var(--brand); font:inherit; font-size:.78rem; font-weight:800; border-radius:9px; padding:6px 11px; cursor:pointer; line-height:1.4; }
+  .copy-btn:hover, .copy-btn:focus-visible{ border-color:var(--brand); outline:none; }
+  .copy-btn.done{ color:var(--accent); border-color:var(--accent); }
+  .copy-text{ margin:0; padding:13px 15px; font-family:inherit; font-size:.88rem; line-height:1.75; color:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+
+  /* before / after example */
+  .ba{ display:grid; gap:8px; margin:12px 0; }
+  .ba .row{ padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--card); font-size:.89rem; line-height:1.75; color:var(--soft); word-break:keep-all; }
+  .ba .row b{ display:inline-block; margin-right:8px; font-size:.74rem; font-weight:850; border-radius:6px; padding:1px 7px; vertical-align:1px; }
+  .ba .row.bad{ border-left:3px solid var(--warn); }
+  .ba .row.bad b{ color:var(--warn); background:color-mix(in srgb, var(--warn) 12%, transparent); }
+  .ba .row.good{ border-left:3px solid var(--accent); }
+  .ba .row.good b{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; color:var(--soft); word-break:keep-all; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+  .steps li > strong{ display:block; margin-bottom:2px; color:var(--text); }
+  .steps li .ex{ display:block; margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.65; }
+  .steps li .ex strong{ display:inline; color:var(--soft); }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; word-break:keep-all; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .course-list li{ grid-template-columns:22px 1fr auto; gap:7px; padding:8px; font-size:.78rem; }
+    .course-list li .state{ padding:2px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">AI 실전 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">AI 실전 가이드</span>
+      <time datetime="2026-12-25">2026. 12. 25.</time>
+      <span>기준일 2026-12-25</span>
+      <span>약 13분</span>
+    </div>
+    <h1>[AI 실전 7강] 블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법</h1>
+    <p class="lead">AI에게 <strong>“블로그 글 하나 써 줘”</strong>라고 하면 5초 만에 그럴듯한 초안이 나옵니다. 문제는 그 초안에 <strong>어느 글에나 붙는 뻔한 뼈대</strong>, <strong>정보 없는 상투어와 과장</strong>, <strong>근거 없는 단정</strong>, <strong>내 경험과 숫자 부재</strong>, <strong>매체와 안 맞는 호흡</strong>이 그대로 남는다는 점입니다. 이 글은 「직장인·1인 사업자 AI 실전 10강」의 7강으로, <strong>① 뼈대 생성 → ② 상투어·과장 제거 → ③ 경험·숫자 삽입 → ④ 매체별 호흡 조절</strong>의 4단계 편집 파이프라인과 복붙용 프롬프트 네 가지를 2026년 12월 25일 기준으로 정리했습니다. 표·숫자 검산은 <a class="inline" href="ai-course-06-data-excel.html">6강</a>, 질문 공식은 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>, AI가 지어내는 답을 거르는 기본기는 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에서 이어서 다룹니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-why">AI 초안이 티 나는 이유 — 뼈대·상투어·근거·호흡</a></li>
+      <li><a href="#sec-brief">쓰기 전 3분 — 콘텐츠 브리프 다섯 칸</a></li>
+      <li><a href="#sec-routine">4단계 초안 편집 파이프라인</a></li>
+      <li><a href="#sec-prompts">복사해서 바로 쓰는 콘텐츠 프롬프트 4개</a></li>
+      <li><a href="#sec-media">매체별 비교표와 AI 티 → 다듬은 표현</a></li>
+      <li><a href="#sec-mistakes">흔한 초보 실수 3가지</a></li>
+      <li><a href="#sec-checklist">발행 전 체크리스트</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <figure class="hero">
+      <img src="/blog/images/ai-course-07-hero.png" alt="AI 로봇 옆에서 턱을 괴고 미소 짓는 여성, '초안' 종이에 '~것 같습니다·~할 수 있습니다·~이것이 좋습니다'가 빨간 줄로 지워진 모습, '초안 구조 잡기·상투적 표현 덜어내기·말투·근거 다듬기·가독성 높이기' 체크 4줄, 'AI 초안도 이제는 내 글처럼!' 손글씨, '블로그·카드뉴스·SNS 초안 쓰기'·'AI 티 지우는 편집법' 문구와 말풍선·하트·문서 아이콘이 그려진 일러스트. '[AI 실전 7강]' 표시" width="1671" height="941" decoding="async">
+      <figcaption>AI 초안은 ‘뼈대’로만 받고, 상투어를 지우고, 내 경험·숫자를 넣고, 매체에 맞게 호흡을 바꿉니다. 이 글은 그 4단계 편집 순서를 다룹니다.</figcaption>
+    </figure>
+
+    <section class="summary" aria-label="3줄 핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li>AI 초안이 티 나는 이유는 문장력이 아니라 <strong>뼈대·상투어·근거·호흡</strong>입니다. “써 줘”로 받은 초안은 그럴듯하지만 <strong>내 경험도, 확인한 숫자도, 매체에 맞는 길이도</strong> 빠져 있습니다.</li>
+        <li>해결은 순서입니다. <strong>① 뼈대 생성 → ② 상투어·과장 제거 → ③ 경험·숫자 삽입 → ④ 매체별 호흡 조절.</strong> 상투어는 덜어내고, 숫자는 기준일·출처와 함께 넣고, 확인 못 한 값은 <strong>‘미확인’</strong>으로 남깁니다.</li>
+        <li><strong>매체가 다르면 같은 내용도 뼈대가 달라집니다.</strong> 블로그는 소제목과 문단, 카드뉴스는 1장 1메시지, SNS는 첫 문장 훅과 짧은 줄바꿈입니다. 기본기는 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>에 정리해 두었습니다.</li>
+      </ol>
+    </section>
+
+    <section class="course-card" aria-label="AI 실전 10강 전체 목차">
+      <span class="tag">AI 실전 10강 · 전체 목차</span>
+      <p>직장인·1인 사업자를 위한 <strong>AI 실전 10강</strong> 시리즈입니다. 1강부터 순서대로 보면 좋고, 지금 읽는 글은 <strong>7강</strong>입니다. 8강 이후는 순차 공개 예정입니다.</p>
+      <ol class="course-list">
+        <li class="done"><span class="no" aria-hidden="true">1</span><span class="ttl"><a href="ai-course-01-setup.html">처음 쓸 때 5분 만에 세팅하는 법 — 개인정보·기억·역할 기본 설정</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">2</span><span class="ttl"><a href="ai-course-02-prompt-basics.html">결과 품질이 확 달라지는 질문 공식 4단계 (목적·맥락·조건·형식)</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">3</span><span class="ttl"><a href="ai-course-03-docs-summary.html">긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">4</span><span class="ttl"><a href="ai-course-04-email-writing.html">어색하지 않은 업무 메일·답장·사과문 1분 완성</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">5</span><span class="ttl"><a href="ai-course-05-research-verify.html">조사 보고서·비교표 만들기와 출처 팩트체크 루틴</a></span><span class="state">완료</span></li>
+        <li class="done"><span class="no" aria-hidden="true">6</span><span class="ttl"><a href="ai-course-06-data-excel.html">엑셀·표 데이터 정리와 숫자 오류 걸러내기</a></span><span class="state">완료</span></li>
+        <li class="current"><span class="no" aria-hidden="true">7</span><span class="ttl">블로그·카드뉴스·SNS 초안 쓰기 — AI 티 지우는 편집법</span><span class="state" aria-current="page">지금 보는 글</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">8</span><span class="ttl">회의 준비·녹취 요약·결정 사항과 할 일 자동 추출</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">9</span><span class="ttl">반복 업무 줄이기 — 나만의 프롬프트 템플릿·체크리스트 조립</span><span class="state">예정</span></li>
+        <li class="upcoming"><span class="no" aria-hidden="true">10</span><span class="ttl">처음부터 끝까지 연결하는 나만의 AI 실전 워크플로우 완성</span><span class="state">예정</span></li>
+      </ol>
+    </section>
+
+    <h2 id="sec-why">1. AI 초안이 티 나는 이유 — 뼈대·상투어·근거·호흡</h2>
+    <p>AI가 쓴 글을 읽고 “AI가 썼네”라고 느끼는 것은 맞춤법이나 문법이 틀려서가 아닙니다. <strong>정답을 아는 사람처럼 말하다가, 정작 쓴 사람의 경험이나 확인한 숫자가 하나도 없을 때</strong> 그렇게 느껴집니다. 특히 업무용 블로그·카드뉴스·SNS에서 아래 네 가지 신호가 반복됩니다.</p>
+
+    <h3>AI 티가 나는 네 가지 신호 — 뻔한 뼈대·상투어·근거 없는 단정·매체 무시</h3>
+    <ul>
+      <li><strong>어느 글에나 붙는 뻔한 뼈대</strong> — “서론 → 본론 3개 → 결론 ‘이제 시작하세요’”가 매번 같은 순서로 나옵니다. 읽는 사람이 누구이고, 언제 무엇을 하다가 막혔는지가 빠져 있습니다.</li>
+      <li><strong>정보 없는 상투어와 과장</strong> — “혁신적”, “완벽 정리”, “꿀팁”, “이것만 알면 끝”, “많은 도움이 되었으면 좋겠습니다”. 예쁘게 들리지만 읽고 나서 남는 것이 거의 없는 문장입니다.</li>
+      <li><strong>근거 없는 최상급·단정</strong> — “누구나 쉽게 할 수 있습니다”, “업계에서 가장 좋은 방법입니다”처럼 기준·출처·범위가 없는 말이 그대로 남습니다. 확인되지 않은 숫자도 그럴듯한 문장 속에 섞입니다.</li>
+      <li><strong>매체를 무시한 호흡</strong> — 블로그를 SNS처럼 짧게 쓰거나, 카드뉴스 한 장에 문단을 통째로 넣거나, SNS 첫 문장을 인사말로 시작합니다. 같은 내용이라도 매체마다 뼈대와 분량이 다릅니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>AI에게 기대할 것은 ‘완성본’이 아니라 ‘뼈대’입니다.</strong> 편집의 핵심은 내 경험·숫자·근거를 넣고, 상투어와 과장을 걷어내는 일입니다. 뼈대는 AI가 빠르게 만들고, 살은 내가 붙입니다.</p>
+    </div>
+
+    <h2 id="sec-brief">2. 쓰기 전 3분 — 콘텐츠 브리프 다섯 칸</h2>
+    <p>초안이 내 의도와 다르게 나오는 가장 큰 이유는 AI가 못 써서가 아니라 <strong>매체·독자·목적을 말하지 않았기 때문</strong>입니다. <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>에서 다룬 질문 공식(목적·맥락·조건·형식)을 콘텐츠용으로 바꾼 다섯 칸을 먼저 메모에 적어 프롬프트에 넣으세요.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 콘텐츠 브리프 다섯 칸 — 흐린 요청을 고정된 지시로 바꾸기 (일반 예시) · 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">무엇을 정하나</th>
+            <th scope="col">흐린 예 (나쁨)</th>
+            <th scope="col">고정한 예 (좋음)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>매체·분량</strong></td>
+            <td class="hl">블로그·카드뉴스·SNS와 길이</td>
+            <td>“블로그 글 하나 써 줘”</td>
+            <td>“블로그 1,800자 · 소제목 3개 · 문단 2~3줄 · 검색어 ‘가계부 앱 비교’”</td>
+          </tr>
+          <tr>
+            <td><strong>독자</strong></td>
+            <td>누가, 언제, 무엇을 하다 읽는가</td>
+            <td>“사람들이 볼 글”</td>
+            <td>“퇴근 후 10분에 읽는 30대 직장인 · 처음 가계부를 쓰는 사람”</td>
+          </tr>
+          <tr>
+            <td><strong>목적</strong></td>
+            <td>읽고 무엇을 하게 할지</td>
+            <td>“홍보 글”</td>
+            <td>“무료 가계부 앱 3개를 같은 기준으로 비교해 하나를 고르게”</td>
+          </tr>
+          <tr>
+            <td><strong>톤·금지어</strong></td>
+            <td>말투와 쓰지 말 것</td>
+            <td>“친근하게”</td>
+            <td>“해요체 · 상투어·최상급 금지 · 내 경험 1개 포함 · 숫자는 확인된 것만”</td>
+          </tr>
+          <tr>
+            <td><strong>형식·산출</strong></td>
+            <td>구조·표·해시태그</td>
+            <td>“예쁘게”</td>
+            <td>“제목 3안 + 소제목 3개 + 표 1개 + 마무리 확인 질문 1개”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 표 1은 콘텐츠 브리프를 설명하기 위한 일반 예시입니다. 실제 글에서는 매체와 독자, 검색어를 내 상황에 맞게 바꿔 쓰세요.</p>
+
+    <h3>브리프는 AI에게 먼저 되읽게 한다</h3>
+    <p>브리프를 다 적었으면 바로 본문을 쓰게 하지 말고, <strong>“시작 전에 내 요청과 매체·독자·분량을 3줄로 다시 말해 줘. 빠진 칸이 있으면 질문 1개만 해 줘”</strong>라고 붙이세요. AI가 되읽은 내용이 내 의도와 다르면 그 자리에서 고치면 됩니다. 초안을 다 받은 뒤에 “이건 내가 원한 글이 아니야”를 발견하는 것보다 훨씬 빠릅니다.</p>
+
+    <div class="callout warn">
+      <p><strong>개인정보·미공개 정보는 초안 재료로 넣지 마세요.</strong> 고객 실명·연락처·계약 단가·미공개 매출·사내 계획·아직 공개하지 않은 제품 정보는 가리거나 빼고 넣으세요. 이름은 ‘김○○’, 회사는 ‘A사’로 바꾼 가림본을 만들고, 회사 규정상 외부 AI에 입력해도 되는 자료인지 먼저 확인하세요.</p>
+    </div>
+
+    <h2 id="sec-routine">3. 4단계 초안 편집 파이프라인</h2>
+    <p>이제 AI에 맡기는 순서를 정합니다. 핵심은 <strong>“AI가 쓴 글을 다듬기”가 아니라 “뼈대는 AI에게, 살은 내가 붙이기”</strong>입니다. 아래 도식을 한눈에 본 뒤 단계별로 따라오세요.</p>
+
+    <figure class="diagram">
+      <img src="/blog/images/ai-course-07-diagram.png" alt="AI 초안 편집 4단계 흐름도: 1 뼈대 생성, 2 상투어·과장 제거, 3 경험·숫자 삽입, 4 매체별 호흡 조절" width="1000" height="1500" loading="lazy" decoding="async">
+      <figcaption>AI 초안 편집 4단계 파이프라인 — 뼈대 생성 → 상투어·과장 제거 → 경험·숫자 삽입 → 매체별 호흡 조절. 저장해 두고 초안을 쓸 때마다 순서대로 따라 하세요.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><strong>① 뼈대 생성 — 매체·독자·목적·분량을 정하고 제목·소제목·요점만 받는다</strong>본문을 통째로 받지 말고 뼈대만 받습니다. 제목 3안, 소제목 3~5개, 소제목마다 요점 한 줄. 이 단계에서 구조가 마음에 안 들면 빨리 버리고 다시 받는 편이 시간을 아낍니다. 각 요점 옆에는 내가 채워야 할 경험·숫자 자리를 빈칸으로 남겨 두게 합니다.<span class="ex"><strong>예:</strong> “제목 3안 · 소제목 4개 · 소제목마다 요점 1줄 · 각 요점에 넣을 내 경험/숫자 자리는 [ ]로 비워 두기”</span></li>
+      <li><strong>② 상투어·과장 제거 — “혁신적·꿀팁·완벽”을 지우고 단정을 근거 있는 말로 바꾼다</strong>AI가 쓴 문장에서 상투어·최상급·근거 없는 단정을 목록으로 뽑게 하고 하나씩 지웁니다. “누구나 쉽게”는 “처음이면 5분”처럼 범위를 좁히고, “최고의”는 “내가 3개월 써 본 중”처럼 근거를 붙입니다. 꾸미는 방향이 아니라 <strong>덜어내는 방향</strong>으로 고칩니다.<span class="ex"><strong>예:</strong> “‘혁신적·완벽 정리·꼭 알아야 할’ 상투어 목록 | 최상급·단정 문장 | 대체 문장(범위·근거 포함)”</span></li>
+      <li><strong>③ 경험·숫자 삽입 — 내가 겪은 일·확인한 숫자·구체 사례를 1개 이상 넣는다</strong>AI 초안에는 “제 경험상” 같은 빈말밖에 없습니다. 빈칸에 내가 실제로 겪은 일, 직접 확인한 숫자, 날짜, 출처를 넣습니다. 숫자는 기준일과 출처를 함께 적고, 확인하지 못한 값은 지어내지 말고 <strong>‘미확인’</strong>으로 남깁니다.<span class="ex"><strong>예:</strong> “가계부 앱 3개를 3개월 써 봄 · 입력 1건 평균 12초(2026-12-20 내 기록) · 요금은 각 앱 공식 도움말에서 2026-12-25 확인”</span></li>
+      <li><strong>④ 매체별 호흡 조절 — 블로그는 문단, 카드뉴스는 1장 1메시지, SNS는 첫 문장 훅</strong>같은 내용을 매체에 맞게 다시 자릅니다. 블로그는 소제목과 문단 2~3줄, 카드뉴스는 1장에 메시지 1개와 15자 안팎의 제목, SNS는 첫 문장에 결론·궁금증을 두고 2~4줄마다 줄바꿈으로 리듬을 만듭니다.<span class="ex"><strong>통과 기준:</strong> 매체별 비교표(5절) 기준을 채우고, 상투어 0개, 근거 없는 최상급 0개, 내 경험·숫자 1개 이상, 출처 확인이 끝나면 통과입니다.</span></li>
+    </ol>
+
+    <p>1단계 초기 세팅은 <a class="inline" href="ai-course-01-setup.html">1강</a>, 질문 공식은 <a class="inline" href="ai-course-02-prompt-basics.html">2강</a>, 긴 문서·약관을 읽히는 법은 <a class="inline" href="ai-course-03-docs-summary.html">3강</a>, 업무 메일은 <a class="inline" href="ai-course-04-email-writing.html">4강</a>, 조사·팩트체크는 <a class="inline" href="ai-course-05-research-verify.html">5강</a>, 표·숫자 검산은 <a class="inline" href="ai-course-06-data-excel.html">6강</a>에서 이어집니다.</p>
+
+    <h2 id="sec-prompts">4. 복사해서 바로 쓰는 콘텐츠 프롬프트 4개</h2>
+    <p>그대로 복사해 붙여 넣고 <code>[ ]</code> 안만 채우면 되는 프롬프트 네 가지입니다. <strong>①은 브리프 정리와 뼈대 생성, ②는 AI 티 제거 편집, ③은 매체 변환(블로그↔카드뉴스↔SNS), ④는 발행 전 자기 점검·팩트체크</strong>에 씁니다. 오른쪽 위 <strong>복사</strong> 버튼을 누르면 바로 클립보드에 담깁니다.</p>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>① 콘텐츠 브리프 → 뼈대 — 본문은 쓰지 말고 구조부터 잠그기</strong>
+        <button type="button" class="copy-btn" data-copy="copy-draft-1" aria-label="프롬프트 1 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-draft-1">너는 글을 쓰기 전에 독자와 매체를 먼저 확인하는 콘텐츠 편집자야. 아래 브리프를 읽고, 본문은 쓰지 말고 뼈대만 잡아 줘.
+
+[콘텐츠 브리프]
+- 매체·분량: [예: 블로그 1,800자 / 카드뉴스 8장 / SNS 280자]
+- 독자: [예: 퇴근 후 10분에 읽는 30대 직장인]
+- 목적: [예: 무료 가계부 앱 3개를 비교하고 하나를 고르게]
+- 톤·금지어: [예: 해요체, 상투어·최상급 금지, 내 경험 1개 포함]
+- 꼭 들어갈 내용: [예: 내가 3개월 써 본 기록, 확인한 요금표]
+- 빼야 할 내용: [예: 회사명, 고객 이름, 미공개 수치]
+
+[출력]
+1) 내 요청을 3줄로 다시 말해 줘. 내가 말하지 않은 가정은 표시해 줘.
+2) 제목 안 3개 (검색어가 있으면 앞쪽에 배치)
+3) 소제목 3~5개와 소제목마다 요점 1줄
+4) 각 요점 옆에 "[내 경험/숫자 자리]"처럼 내가 채워야 할 칸을 표시
+5) 빠지면 결과가 달라지는 질문은 최대 2개만 해 줘.
+
+[조건]
+- 완성된 문단을 지금 쓰지 마. 뼈대만 써 줘.
+- 내가 주지 않은 숫자·사례·출처를 지어내지 마.
+- "누구나 쉽게", "이것만 알면 끝" 같은 상투어는 쓰지 마.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>② AI 티 제거 편집 — 상투어·과장·근거 없는 단정만 걷어내기</strong>
+        <button type="button" class="copy-btn" data-copy="copy-draft-2" aria-label="프롬프트 2 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-draft-2">너는 AI가 쓴 초안을 사람이 쓴 글처럼 다듬는 편집자야. 아래 초안에서 'AI 티'만 지워 줘. 내용과 사실은 바꾸지 마.
+
+[초안]
+여기에 AI가 쓴 초안을 붙여 넣으세요.
+
+[지울 것]
+1) 상투어·과장: 혁신적, 완벽 정리, 꿀팁, 필수, 이것만 알면 끝, 많은 도움이 되었으면 좋겠습니다
+2) 근거 없는 최상급·단정: 최고의, 누구나 쉽게, 무조건, 100% — 근거가 없으면 범위를 좁히거나 "확인 필요"로 바꿔 줘
+3) AI 특유의 문장: "~것 같습니다" 남발, "~할 수 있습니다" 반복, 같은 어미로 끝나는 문단, 과한 접속사(또한·게다가·따라서)
+4) 빈말: 제 경험상, 많은 분들이 아시다시피 — 구체적 경험·숫자로 바꾸거나 지워 줘
+
+[출력]
+- 표: 원문 | 문제 유형 | 다듬은 문장 | 왜 바꿨는지
+- 다듬은 전체 본문 (원래 길이의 ±10% 안에서)
+- 내가 직접 넣어야 할 경험·숫자 자리 [ ]를 3~5곳 표시
+
+[조건]
+- 사실·숫자·출처를 새로 만들지 마.
+- 문장을 더 화려하게 꾸미지 마. 정보만 남기고 덜어내는 방향으로 고쳐 줘.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>③ 매체 변환 — 블로그 ↔ 카드뉴스 ↔ SNS로 뼈대 바꾸기</strong>
+        <button type="button" class="copy-btn" data-copy="copy-draft-3" aria-label="프롬프트 3 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-draft-3">아래 완성된 글을 [바꿀 매체] 버전으로 바꿔 줘. 핵심 메시지와 숫자는 그대로 유지하고, 매체에 맞게 구조와 호흡만 바꿔 줘.
+
+[원본 글]
+여기에 ②에서 다듬은 본문을 붙여 넣으세요.
+
+[바꿀 매체] (하나만 남기세요)
+- 블로그: 제목 1개 + 소제목 3개 + 문단 2~3줄 + 표 1개 + 마무리 확인 질문 1개, 1,500~2,000자
+- 카드뉴스: 8~10장. 각 장: 제목 15자 이내 | 본문 40자 이내 | 넣을 아이콘·이미지 설명 1줄
+- SNS: 첫 문장에 결론 또는 궁금증 | 2~4줄마다 줄바꿈 | 해시태그 3~5개 | 링크 넣을 자리 + 전체 280자 이내
+
+[조건]
+- 원본에 없는 사실·숫자를 추가하지 마.
+- 매체별 글자 수 제한을 지켜 줘. 넘치면 문장을 늘리지 말고 덜어내 줘.
+- 마지막에 "매체별로 잘린 내용"을 3줄로 알려 줘.</pre>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-head">
+        <strong>④ 발행 전 자기 점검 — 상투어·근거·형식·개인정보 한 번에 확인</strong>
+        <button type="button" class="copy-btn" data-copy="copy-draft-4" aria-label="프롬프트 4 복사">복사</button>
+      </div>
+      <pre class="copy-text" id="copy-draft-4">너는 발행 전 교정·팩트체크 담당자야. 아래 최종 글을 읽고, 발행해도 되는지 점검해 줘. 문장을 새로 쓰지 말고 점검표만 만들어 줘.
+
+[최종 글]
+여기에 최종 본문을 붙여 넣으세요.
+
+[점검 항목]
+1) 상투어·과장·근거 없는 최상급이 남아 있는가
+2) 숫자·날짜·요금·정책처럼 확인이 필요한 주장과 그 출처가 적혀 있는가
+3) 출처가 없는 주장 목록 (문장 인용 + 확인 방법)
+4) 내 경험·구체 사례가 최소 1개 있는가
+5) 매체 형식(분량·소제목·해시태그·문단 길이)에 맞는가
+6) 개인정보·미공개 정보·타사 비방이 들어 있는가
+7) 제목과 본문이 약속한 내용이 실제로 본문에 있는가
+
+[출력]
+- 표: 항목 | 통과/수정 필요 | 근거(문장 인용) | 고칠 곳
+- "발행 전 사람이 직접 확인해야 할 것 3개"
+- 확인하지 못한 값은 추측하지 말고 "미확인"이라고 적어 줘.</pre>
+    </div>
+
+    <p>순서는 ①로 뼈대 → ②로 AI 티 제거 → ③으로 매체 변환 → ④로 발행 전 점검입니다. ②와 ④는 ①과 다른 대화에서 돌려도 좋습니다. 내가 쓴 문장에 익숙해지면 상투어를 잘 못 봅니다.</p>
+
+    <h2 id="sec-media">5. 매체별 비교표와 AI 티 → 다듬은 표현</h2>
+    <p>같은 내용이라도 블로그·카드뉴스·SNS는 뼈대가 다릅니다. 아래 비교표를 저장해 두고 ④단계에서 매체를 바꿀 때 기준으로 쓰세요.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 매체별 비교 — 블로그 · 카드뉴스 · SNS (일반 기준 예시) · 휴대폰에서는 표를 좌우로 밀어 보세요</caption>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">블로그</th>
+            <th scope="col">카드뉴스</th>
+            <th scope="col">SNS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>읽는 상황</strong></td>
+            <td>검색으로 찾아와 3~10분</td>
+            <td>스크롤하며 한 장씩 30초~1분</td>
+            <td>피드에서 스쳐 지나감 5~20초</td>
+          </tr>
+          <tr>
+            <td><strong>뼈대</strong></td>
+            <td class="hl">제목 + 소제목 3~5개 + 문단</td>
+            <td class="hl">표지 1장 + 본문 6~10장 + 마무리 1장</td>
+            <td class="hl">훅 1문장 + 핵심 2~3줄 + 질문·행동</td>
+          </tr>
+          <tr>
+            <td><strong>첫 문장</strong></td>
+            <td>검색어와 약속을 밝히는 제목·리드</td>
+            <td>표지 카피 한 줄(15자 이내)</td>
+            <td>결론·궁금증·숫자로 시작</td>
+          </tr>
+          <tr>
+            <td><strong>분량</strong></td>
+            <td>1,500~2,500자</td>
+            <td>장당 본문 40자 이내</td>
+            <td>280자 이내(플랫폼 기준)</td>
+          </tr>
+          <tr>
+            <td><strong>리듬</strong></td>
+            <td>문단 2~3줄, 소제목으로 끊기</td>
+            <td>1장 = 1메시지, 글자는 크게</td>
+            <td>2~4줄마다 줄바꿈, 이모지·해시태그 절제</td>
+          </tr>
+          <tr>
+            <td><strong>증거</strong></td>
+            <td>표·스크린샷·출처 링크</td>
+            <td>숫자 1개, 비교 1개</td>
+            <td>숫자 1개 또는 내 경험 한 줄</td>
+          </tr>
+          <tr>
+            <td><strong>마무리</strong></td>
+            <td>다음 행동·확인 질문</td>
+            <td>저장 유도·다음 편 예고</td>
+            <td>댓글 질문 1개</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 표 2는 매체별 글쓰기 차이를 설명하기 위한 일반 예시입니다. 실제 글자 수·이미지 규격·노출 방식은 각 플랫폼 안내를 확인하세요.</p>
+
+    <h3>AI 티 나는 표현 vs 다듬은 표현 예시</h3>
+    <p>자주 보는 표현을 같은 뜻의 ‘다듬은 문장’으로 바꿔 두었습니다. 내 글에서 비슷한 표현이 보이면 이 표처럼 바꿔 보세요.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. AI 티 나는 표현 → 다듬은 표현 — 같은 뜻, 다른 신뢰도</caption>
+        <thead>
+          <tr>
+            <th scope="col">AI 티 나는 표현</th>
+            <th scope="col">왜 티가 나나</th>
+            <th scope="col">다듬은 표현</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>“혁신적인 가계부 앱을 완벽 정리했습니다”</td>
+            <td>평가어만 있고 정보가 없음</td>
+            <td class="hl">“가계부 앱 3개를 3개월 써 보고 입력 속도·카드 연동·광고를 같은 기준으로 비교했습니다”</td>
+          </tr>
+          <tr>
+            <td>“누구나 쉽게 사용할 수 있습니다”</td>
+            <td>주어가 ‘누구나’, 근거 없음</td>
+            <td class="hl">“처음 쓰는 사람도 첫 지출을 기록하는 데 5분이 걸렸습니다(내 기록, 2026-12-20)”</td>
+          </tr>
+          <tr>
+            <td>“~것 같습니다 / ~할 수 있습니다” 반복</td>
+            <td>책임을 흐리고 어미가 반복됨</td>
+            <td class="hl">“제 경우에는 …였습니다 / 공식 안내에는 …라고 적혀 있습니다”</td>
+          </tr>
+          <tr>
+            <td>“이것만 알면 끝! 꿀팁 대방출”</td>
+            <td>클릭을 부르는 상투어</td>
+            <td class="hl">“초안에서 상투어를 지우는 3단계”</td>
+          </tr>
+          <tr>
+            <td>“많은 분들이 아시다시피”</td>
+            <td>아는 사람을 전제로 함</td>
+            <td class="hl">(삭제) “가계부 앱을 고를 때 먼저 볼 것은 …”</td>
+          </tr>
+          <tr>
+            <td>“최고의 선택이 될 것입니다”</td>
+            <td>최상급·단정</td>
+            <td class="hl">“환급 조건이 맞으면 후보 1순위로 볼 만합니다”</td>
+          </tr>
+          <tr>
+            <td>“또한, 게다가, 따라서” 연속</td>
+            <td>번역투 접속사 남발</td>
+            <td class="hl">접속사를 지우고 문장을 둘로 끊기</td>
+          </tr>
+          <tr>
+            <td>“많은 도움이 되었으면 좋겠습니다”</td>
+            <td>끝인사 상투어</td>
+            <td class="hl">“표를 저장해 두고 앱을 고를 때 다시 꺼내 보세요”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 위 문장은 표현 차이를 설명하기 위한 가상 예시입니다. 실제 앱·요금·수치는 각 공식 안내에서 확인하세요.</p>
+
+    <h3>전후 비교 — 같은 내용, 다른 신뢰도</h3>
+    <div class="ba">
+      <div class="row bad"><b>제목</b> 가계부 앱 완벽 정리! 이것만 알면 끝</div>
+      <div class="row good"><b>제목</b> 가계부 앱 3개 3개월 비교 — 입력 속도·카드 연동·광고</div>
+      <div class="row bad"><b>본문</b> 혁신적인 기능으로 누구나 쉽게 쓸 수 있습니다. 많은 도움이 되었으면 좋겠습니다.</div>
+      <div class="row good"><b>본문</b> 세 앱을 3개월 썼습니다. 입력 1건 평균 12초, 카드 연동은 2개가 됐고 1개는 실패했습니다(2026-12-20 내 기록). 요금은 2026-12-25 기준 각 앱 공식 도움말로 확인했습니다.</div>
+      <div class="row bad"><b>SNS</b> 안녕하세요! 오늘은 가계부 앱을 소개해 드릴게요. 많이 기대해 주세요 :)</div>
+      <div class="row good"><b>SNS</b> 가계부 앱 3개, 3개월 써 보고 하나 남겼습니다. 탈락 이유는 두 줄로 적었어요.</div>
+    </div>
+    <p>문장이 더 길어지거나 화려해졌다고 좋은 글이 아닙니다. <strong>확인한 숫자와 경험 하나가 들어가면, 꾸미지 않아도 읽히는 글</strong>이 됩니다.</p>
+
+    <h3>매체별 호흡 5원칙</h3>
+    <ul>
+      <li><strong>한 글에 메시지 하나</strong> — 제목이 약속한 것만 본문에 담습니다. 곁가지가 둘을 넘으면 다음 글로 나눕니다.</li>
+      <li><strong>첫 문장에 결론 또는 궁금증</strong> — “안녕하세요, 오늘은 …”으로 시작하지 않습니다.</li>
+      <li><strong>문단은 2~3줄</strong> — 휴대폰에서 5줄을 넘는 문단은 벽처럼 보입니다. 소제목으로 끊습니다.</li>
+      <li><strong>숫자·경험은 하나만 제대로</strong> — “많이”보다 “3개월, 12초, 3개 중 1개”처럼 확인한 숫자 하나가 낫습니다.</li>
+      <li><strong>상투어를 지워도 문장이 서야 한다</strong> — “혁신적·완벽·꿀팁”을 지웠을 때 남는 내용이 없으면, 그 문장은 다시 써야 합니다.</li>
+    </ul>
+
+    <h2 id="sec-mistakes">6. 흔한 초보 실수 3가지</h2>
+    <p>4단계 루틴을 알아도 아래 세 가지에 걸리면 초안을 다듬은 뒤에 후회하게 됩니다. 자주 보는 순서대로 정리했습니다.</p>
+    <ol class="steps">
+      <li><strong>AI 티를 ‘예쁜 문장’으로 덮는다 — “더 전문적으로 써 줘”라고 하면 상투어가 늘어난다</strong>“전문가처럼”, “감성적으로”라고 시키면 “혁신적”, “성공적인”, “~하시기 바랍니다”가 늘어납니다. AI 티를 지우는 방향은 꾸미기가 아니라 <strong>덜어내기</strong>입니다. “정보만 남기고 상투어를 지워 줘”라고 방향을 분명히 적으세요.</li>
+      <li><strong>경험·숫자 없이 출처만 붙인다 — 없는 참고문헌·링크가 남는다</strong>AI가 붙인 출처는 실제로 없는 주소일 수 있습니다. 링크는 직접 열어 보고, 숫자·날짜·요금은 공식 안내에서 기준일과 함께 확인합니다. 확인하지 못한 값은 ‘미확인’으로 남기고, AI가 만든 가짜 출처를 거르는 방법은 <a class="inline" href="ai-course-05-research-verify.html">5강</a>과 <a class="inline" href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a>를 참고하세요.</li>
+      <li><strong>한 초안을 모든 매체에 복붙한다 — 블로그·카드뉴스·SNS 호흡이 뭉개진다</strong>같은 글을 SNS에 그대로 올리면 첫 문장이 묻히고, SNS 문장을 카드뉴스에 넣으면 한 장에 메시지가 둘로 불어납니다. 매체를 바꿀 때는 문장을 고치는 게 아니라 뼈대부터 다시 잡습니다(③ 매체 변환 프롬프트).</li>
+    </ol>
+
+    <div class="callout warn">
+      <p><strong>AI가 쓴 글의 책임은 발행하는 사람에게 있습니다.</strong> 표절·타사 비방·개인정보·미공개 정보·근거 없는 수치가 들어가지 않았는지 발행 전에 직접 읽어 확인하세요. 허위·과장 표시가 되지 않도록 표시광고 관련 기준과 회사 규정을 확인하고, 법률·세무·의료 같은 전문 영역의 내용은 전문가의 확인을 거치세요.</p>
+    </div>
+
+    <h2 id="sec-checklist">7. 발행 전 체크리스트</h2>
+    <p>위 내용을 한 장으로 줄였습니다. 초안을 올리기 전에 하나씩 확인해 보세요.</p>
+    <ul class="check">
+      <li>콘텐츠 브리프(매체·분량·독자·목적·톤·금지어)를 먼저 적었다</li>
+      <li>뼈대(제목 3안·소제목·요점)만 먼저 받고 구조를 확인했다</li>
+      <li>상투어·과장(“혁신적·완벽·꿀팁·이것만 알면 끝”)을 목록으로 뽑아 지웠다</li>
+      <li>근거 없는 최상급·단정(“누구나 쉽게·최고의·100%”)은 범위를 좁히거나 근거를 붙였다</li>
+      <li>내 경험·확인한 숫자·구체 사례를 1개 이상 넣었다</li>
+      <li>숫자·날짜·요금·정책에 기준일과 출처를 적었고, 확인 못 한 값은 ‘미확인’으로 남겼다</li>
+      <li>AI가 붙인 출처·링크를 직접 열어 확인했다</li>
+      <li>매체에 맞는 뼈대와 분량인지 비교표(블로그·카드뉴스·SNS)로 확인했다</li>
+      <li>첫 문장이 인사말이 아니라 결론·궁금증으로 시작하고, 문단은 2~3줄이다</li>
+      <li>개인정보·미공개 정보·타사 비방·과장 광고가 없는지 발행 전에 직접 읽어 확인했다</li>
+    </ul>
+
+    <h2 id="sec-faq">8. 자주 묻는 질문 (FAQ)</h2>
+
+    <details class="faq">
+      <summary>Q. 챗GPT·제미나이·클로드 중 어느 걸 써야 하나요?</summary>
+      <p>A. 이 글의 프롬프트는 세 서비스에서 공통으로 쓸 수 있게 짰습니다. 한 곳에서 뼈대·초안을 받고 다른 곳(또는 새 대화)에서 AI 티 제거와 점검을 맡기는 식으로 나눠 써도 좋습니다. 서비스별 UI·요금제·데이터 처리 정책은 수시로 바뀌니 각 서비스 공식 안내를 확인하세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI 티가 정확히 뭔가요? 기준이 있나요?</summary>
+      <p>A. 이 글에서는 ① 어느 글에나 붙는 뻔한 뼈대 ② 정보 없는 상투어·과장 ③ 근거 없는 최상급·단정 ④ 내 경험·숫자 부재 ⑤ 매체를 무시한 호흡, 다섯 가지로 봤습니다. 느끼는 기준은 사람마다 다르니, 자주 보이는 표현을 내 목록으로 만들어 ② 프롬프트에 넣으면 더 정확해집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI 티를 지우면 글이 너무 딱딱해지지 않나요?</summary>
+      <p>A. 덜어내기는 무뚝뚝하게 쓰라는 뜻이 아닙니다. 상투어 대신 내 경험·구체적 숫자·독자에게 묻는 한 문장을 넣으면, 꾸미지 않아도 읽히는 글이 됩니다. 말투는 브리프의 ‘톤’ 칸에 정해 주세요(예: 해요체, 존댓말, 1인칭).</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. 블로그 글을 카드뉴스·SNS로 바꿀 때 가장 먼저 볼 것은?</summary>
+      <p>A. 분량이 아니라 메시지 수입니다. 카드뉴스는 한 장에 메시지 하나, SNS는 한 문장에 메시지 하나입니다. 원문에서 메시지를 먼저 골라내고 나머지를 덜어낸 뒤, ③ 매체 변환 프롬프트로 장과 문장을 나누세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q. AI가 쓴 글을 그대로 올리면 안 되나요?</summary>
+      <p>A. 사실 확인과 책임은 발행하는 사람 몫입니다. 특히 숫자·날짜·요금·정책, 인용과 출처, 타사·타인에 대한 평가는 반드시 원문을 확인하세요. 개인정보·미공개 정보가 들어가지 않았는지도 확인하고, 회사 규정이나 플랫폼 정책이 있다면 그 기준을 우선하세요. 반복 규칙을 템플릿으로 만드는 방법은 9강 「반복 업무 줄이기 — 나만의 프롬프트 템플릿·체크리스트 조립」에서 이어서 다룹니다.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">9. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-25</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 25일 기준으로 작성한 AI 콘텐츠 초안 작성·편집 활용 안내입니다. 운영자는 AI·법률·미디어 분야의 전문 자격이 없는 <strong>비전문가 개인</strong>이며, 이 글은 일반 정보 참고용으로 정리한 것입니다. 이 글의 어떤 내용도 특정 AI 서비스나 플랫폼에 대한 비방이나 법률 자문이 아닙니다.</p>
+      <p><strong>콘텐츠·표현 판단의 책임은 발행자에게</strong> — 발행하는 글의 사실 확인, 인용·출처, 타사·타인 평가, 저작권·초상권, 표시광고 기준 준수 여부는 발행하는 사람의 책임입니다. 저작권·표시광고·계약 등 법적 판단은 변호사 등 전문가의 확인을 먼저 받으세요. 이 글의 제목·본문·수치는 구조를 설명하기 위한 가상 예시이며 실제 상품·요금·실적이 아닙니다.</p>
+      <p><strong>AI 서비스 UI/정책·가격·규정 변동 가능</strong> — 챗GPT·제미나이·클로드 등 각 AI 서비스의 기능, 요금제, 데이터 처리 정책과 입력 방식, 그리고 블로그·카드뉴스·SNS 플랫폼의 글자 수·이미지 규격·노출 방식은 기준일 이후에도 수시로 변경될 수 있습니다. 화면과 안내가 다를 수 있으니 각 서비스와 플랫폼의 공식 안내를 직접 확인하시길 권합니다.</p>
+      <p>AI가 생성한 내용은 틀릴 수 있습니다. 숫자, 날짜, 요금, 정책, 인용, 링크는 반드시 원문에서 다시 확인하고 대조하세요. 개인정보·기밀 정보의 입력 여부, 그리고 발행한 글에 대한 최종 책임은 이용자 본인에게 있습니다.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>이 글은 2026년 12월 25일 기준으로 각 AI 서비스가 공개한 일반적인 안내와 블로그·카드뉴스·SNS 플랫폼의 공개 도움말, 운영자의 실사용 경험을 바탕으로 새로 쓴 오리지널 입문 글입니다. 타 강의나 인포그래픽을 복제하지 않았으며, 화면·문장 예시는 특정 버전의 캡처가 아닌 설명용 예시입니다.</p>
+      <p>함께 보면 좋은 글 — <a href="ai-course-01-setup.html">1강: 처음 쓸 때 5분 만에 세팅하는 법</a> · <a href="ai-course-02-prompt-basics.html">2강: 결과 품질이 확 달라지는 질문 공식 4단계</a> · <a href="ai-course-03-docs-summary.html">3강: 긴 문서·약관·PDF 핵심만 뽑고 누락 잡아내는 법</a> · <a href="ai-course-04-email-writing.html">4강: 어색하지 않은 업무 메일·답장·사과문 1분 완성</a> · <a href="ai-course-05-research-verify.html">5강: 조사 보고서·비교표 만들기와 출처 팩트체크 루틴</a> · <a href="ai-course-06-data-excel.html">6강: 엑셀·표 데이터 정리와 숫자 오류 걸러내기</a> · <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별법·대처법·길들이기 실전 가이드</a></p>
+      <p>초안을 다듬을 때 함께 쓸 수 있는 무료 도구 — <a href="../korean-fix-studio/">우리말 톡톡 교정기(korean-fix-studio)</a> · <a href="../text-diff-highlighter/">텍스트 비교 하이라이터(text-diff-highlighter)</a> · <a href="../privacy-mosaic-studio/">캡처 모자이크·GPS 삭제기(privacy-mosaic-studio)</a>. 모든 도구는 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://chatgpt.com/" rel="noopener" target="_blank">ChatGPT 공식</a>
+        <a href="https://help.openai.com/" rel="noopener" target="_blank">OpenAI 고객센터</a>
+        <a href="https://gemini.google.com/" rel="noopener" target="_blank">Gemini 공식</a>
+        <a href="https://support.google.com/gemini/" rel="noopener" target="_blank">Google Gemini 고객센터</a>
+        <a href="https://claude.ai/" rel="noopener" target="_blank">Claude 공식</a>
+        <a href="https://www.anthropic.com/legal/privacy" rel="noopener" target="_blank">Anthropic 개인정보 처리방침</a>
+        <a href="https://www.korean.go.kr/" rel="noopener" target="_blank">국립국어원</a>
+        <a href="https://www.ftc.go.kr/" rel="noopener" target="_blank">공정거래위원회</a>
+        <a href="https://www.copyright.or.kr/" rel="noopener" target="_blank">한국저작권위원회</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="ai-course-06-data-excel.html">← AI 실전 6강 보기</a>
+    <a href="ai-hallucination-taming-guide.html">구라치는 AI 판별·길들이기 가이드 →</a>
+    <a href="../">도구 모음으로 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.copy-btn[data-copy]');
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.replace(/^\n+|\n+$/g, '');
+      function mark(ok){
+        btn.textContent = ok ? '복사됨!' : '복사 실패';
+        if (ok) { btn.classList.add('done'); } else { btn.classList.remove('done'); }
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function(){
+          btn.textContent = '복사';
+          btn.classList.remove('done');
+        }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ mark(true); }, function(){ mark(fallbackCopy(text)); });
+      } else {
+        mark(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
