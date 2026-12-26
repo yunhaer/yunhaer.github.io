@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법 | YUNHAER 블로그</title>
+<meta name="description" content="유튜브에 올리기 전 영상에서 검은 화면, 멈춘 장면, 흐림, 무음 구간, 오디오 클리핑을 타임라인 마커로 짚어 주는 무료 도구 VISION CHECK. 사용 순서와 민감도 설정, 점수 읽는 법을 2026년 12월 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/vision-check-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법">
+<meta property="og:description" content="유튜브에 올리기 전 영상에서 검은 화면, 멈춘 장면, 흐림, 무음 구간, 오디오 클리핑을 타임라인 마커로 짚어 주는 무료 도구 VISION CHECK. 사용 순서와 민감도 설정, 점수 읽는 법을 2026년 12월 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/vision-check-guide.html">
+<meta property="og:image" content="https://yunhaer.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:section" content="웹도구 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법">
+<meta name="twitter:description" content="유튜브에 올리기 전 영상에서 검은 화면, 멈춘 장면, 흐림, 무음 구간, 오디오 클리핑을 타임라인 마커로 짚어 주는 무료 도구 VISION CHECK. 사용 순서와 민감도 설정, 점수 읽는 법을 2026년 12월 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법",
+  "description": "유튜브에 올리기 전 영상에서 검은 화면, 멈춘 장면, 흐림, 무음 구간, 오디오 클리핑을 타임라인 마커로 짚어 주는 무료 도구 VISION CHECK. 사용 순서와 민감도 설정, 점수 읽는 법을 2026년 12월 기준으로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "articleSection": "웹도구 가이드",
+  "image": ["https://yunhaer.com/blog/images/vision-check-main.jpg", "https://yunhaer.com/blog/images/vision-check-result.jpg"],
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/vision-check-guide.html",
+  "url": "https://yunhaer.com/blog/vision-check-guide.html"
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero image */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; }
+  .summary li strong{ color:var(--text); }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.ok{ color:var(--accent); font-weight:800; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  table.data td.warn{ color:var(--warn); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+
+  /* tool list */
+  .tool-list{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .tool-list li{ margin:0; padding:11px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.86rem; line-height:1.65; }
+  .tool-list li a{ color:var(--brand); font-weight:750; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 30%, transparent); text-underline-offset:3px; }
+  .tool-list li span{ display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .tool-list{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">웹도구 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">웹도구 가이드</span>
+      <time datetime="2026-12-26">2026. 12. 26.</time>
+      <span>기준일 2026-12-26</span>
+      <span>약 10분</span>
+    </div>
+    <h1>유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법</h1>
+    <p class="lead">영상 편집을 끝내고 업로드 버튼만 남겨 두었을 때, 전체를 처음부터 다시 보며 검수하는 건 생각보다 시간이 많이 듭니다. 검은 화면이 몇 초 끼었는지, 어디가 뚝 멈췄는지, 소리가 빠진 구간이 있는지 일일이 찾아 헤매기보다, 의심 구간을 타임라인에 표시해 주는 도구가 있으면 편합니다. yunhaer.com의 무료 도구 <strong>VISION CHECK(영상 건강검진)</strong>가 MP4·WebM·MOV 영상을 서버에 올리지 않고 브라우저 안에서 그 검사를 합니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-what">VISION CHECK가 봐 주는 것 — 다섯 가지 검사 항목</a></li>
+      <li><a href="#sec-how">브라우저 안에서만 도는 검사 — 서버 업로드 0건</a></li>
+      <li><a href="#sec-steps">사용 순서 — 고르고, 돌리고, 마커를 눌러 확인</a></li>
+      <li><a href="#sec-settings">검수 모드와 민감도 프리셋</a></li>
+      <li><a href="#sec-result">결과 화면 읽는 법 — 점수·체크리스트·이슈 목록</a></li>
+      <li><a href="#sec-card">검수 요약 카드 PNG</a></li>
+      <li><a href="#sec-tips">써 보면 알게 되는 것들 — 긴 영상·450MB·오디오</a></li>
+      <li><a href="#sec-related">같이 쓰면 좋은 도구</a></li>
+      <li><a href="#sec-limits">한계와 체크리스트</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <section class="summary" aria-label="핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li><strong>VISION CHECK(영상 건강검진)</strong>는 MP4·WebM·MOV 영상을 서버에 올리지 않고 브라우저 안에서만 0.5초(정밀)·1.5초(빠른) 간격으로 샘플링해 <strong>검은 화면·정지 화면·흐림·무음 구간·오디오 클리핑</strong> 다섯 가지를 타임라인 마커로 짚어 줍니다.</li>
+        <li>결과는 100점 만점 종합 건강 점수와 등급, 체크리스트, 이슈 목록으로 보여 주고, 마커를 누르면 그 장면 0.5초 전부터 바로 재생됩니다. 1200×1600 요약 카드 PNG로 저장할 수 있습니다.</li>
+        <li>파일 없이 체험할 수 있는 14초짜리 내장 샘플이 있습니다. 이 글을 쓰면서 직접 돌려 보니 <strong>62점 · 보완 권장 · 이슈 5건</strong>이 나왔습니다.</li>
+      </ol>
+    </section>
+
+    <h2 id="sec-what">1. VISION CHECK가 봐 주는 것 — 다섯 가지 검사 항목</h2>
+    <p><a class="inline" href="../vision-check/">VISION CHECK</a>는 페이지 첫 화면에 적힌 대로 “유튜브에 올리기 전, 검은 화면·멈춘 장면·무음을 찾아냅니다”를 위한 검수 도구입니다. 0원이고 회원가입도 없습니다. 파일을 고르면 브라우저가 영상을 0.5초(정밀) 또는 1.5초(빠른) 간격으로 샘플링해 다섯 가지 항목을 살펴봅니다.</p>
+
+    <figure class="hero">
+      <img src="images/vision-check-main.jpg" width="1100" height="664" alt="VISION CHECK 영상 건강검진 페이지 첫 화면. '유튜브에 올리기 전, 검은 화면·멈춘 장면·무음을 찾아냅니다'라는 제목 아래에 영상 선택 영역과 '영상 파일 선택', '내장 샘플 만들고 바로 검수' 버튼, 0원·회원가입 없음·서버 업로드 0건·MP4·WebM·MOV·요약 카드 PNG 저장 배지가 보인다." decoding="async">
+      <figcaption>VISION CHECK 첫 화면. 영상을 끌어다 놓거나 파일을 고르면 되고, 내장 샘플로 바로 검수해 볼 수도 있습니다. (2026-12-26 직접 캡처)</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. VISION CHECK가 감지하는 다섯 가지 항목과 기본(표준) 판정 기준</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">무엇을 보나</th>
+            <th scope="col">표준 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>검은 화면</strong></td>
+            <td>프레임 평균 휘도(0~255)와 휘도 표준편차</td>
+            <td>평균 휘도 18 미만(표준편차 14 미만일 때)</td>
+          </tr>
+          <tr>
+            <td><strong>정지 화면</strong></td>
+            <td>연속 샘플 프레임의 차이(MAD)</td>
+            <td>차이가 1.0 미만</td>
+          </tr>
+          <tr>
+            <td><strong>흐림</strong></td>
+            <td>라플라시안 분산(선명도)을 영상 전체 중앙값과 비교</td>
+            <td>중앙값의 35% 미만</td>
+          </tr>
+          <tr>
+            <td><strong>무음 구간</strong></td>
+            <td>50ms 창의 RMS</td>
+            <td>-45 dBFS 미만이 1.5초 이상 이어질 때</td>
+          </tr>
+          <tr>
+            <td><strong>오디오 클리핑</strong></td>
+            <td>창 피크와 0.99 이상 샘플 비율</td>
+            <td>창 피크 0.99 이상이면서 0.99 이상 샘플이 0.50% 이상</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 2026-12-26 현재 라이브 페이지와 내장 스크립트에서 확인한 표준 프리셋 값입니다. 여유·엄격 프리셋이나 고급 임계값으로 바꿀 수 있습니다.</p>
+
+    <p>도구 페이지에는 “기준일 2026-12-20 · 100% 브라우저 로컬 · 서버 업로드 0건”이라고 적혀 있고, 상단 배지에도 0원·회원가입 없음, 서버 업로드 0건·외부 요청 0건, MP4·WebM·MOV, 요약 카드 PNG 저장이 붙어 있습니다. 결과는 100점 만점의 종합 건강 점수와 등급으로 요약되니, 다섯 항목을 다 외우지 않아도 “어디를 고쳐야 하는지”는 바로 알 수 있습니다.</p>
+
+    <h2 id="sec-how">2. 브라우저 안에서만 도는 검사 — 서버 업로드 0건</h2>
+    <p>이 도구의 가장 큰 특징은 <strong>영상 파일이 내 브라우저 밖으로 나가지 않는다</strong>는 점입니다. 페이지에는 외부 스크립트·폰트·이미지·분석 도구가 없고, 검사 과정에서 네트워크 요청(fetch·XHR·WebSocket·beacon)을 보내지 않는다고 적혀 있습니다. 회원가입이나 로그인 절차도 없습니다.</p>
+    <p>검사는 크게 프레임과 오디오 두 갈래로 이뤄지고, 결과를 타임라인에 묶어 주는 단계가 뒤따릅니다.</p>
+    <ul>
+      <li><strong>프레임 검사</strong> — 영상에서 0.5초(정밀) 또는 1.5초(빠른) 간격으로 장면을 꺼내 <strong>160×90</strong> 크기 캔버스로 줄인 뒤, 휘도 평균·표준편차(검은 화면), 연속 프레임 차이 MAD(정지 화면), 라플라시안 분산(흐림)을 계산합니다.</li>
+      <li><strong>오디오 검사</strong> — 파일을 메모리로 읽어 Web Audio API의 <code>OfflineAudioContext.decodeAudioData()</code>로 22050Hz로 디코딩한 뒤, 50ms 창마다 RMS(무음)와 최대 진폭·0.99 이상 샘플 비율(클리핑)을 계산합니다.</li>
+      <li><strong>판정과 점프</strong> — 연속으로 감지된 프레임과 창을 하나의 구간으로 묶어 타임라인 마커로 표시합니다. 마커를 누르면 그 시점 <strong>0.5초 전</strong>부터 영상이 바로 재생됩니다.</li>
+      <li><strong>내장 샘플</strong> — 파일이 없어도 체험할 수 있게 브라우저의 <code>Canvas</code>와 <code>MediaRecorder</code>로 검은 화면·흐림·정지·무음·클리핑이 들어간 약 14초 WebM을 즉석에서 만듭니다. 탭을 켜 둔 채 약 14초 걸립니다.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>먼저 알아 둘 점:</strong> 브라우저가 재생할 수 있는 영상이어야 합니다. 페이지에는 MP4·WebM·MOV(브라우저가 재생할 수 있는 H.264/AAC, VP8/VP9/Opus 영상)라고 적혀 있으니, 브라우저가 열지 못하는 코덱이나 MOV 파일은 검수가 되지 않을 수 있습니다.</p>
+    </div>
+
+    <h2 id="sec-steps">3. 사용 순서 — 고르고, 돌리고, 마커를 눌러 확인</h2>
+    <p>화면은 1번 영상 선택부터 4번 검수 결과까지 위에서 아래로 이어집니다. 처음 써 보는 분은 내장 샘플부터 눌러 보는 게 가장 빠릅니다.</p>
+    <ol class="steps">
+      <li><strong>영상 선택</strong> — 검수할 영상을 페이지에 끌어다 놓거나 <strong>“영상 파일 선택”</strong> 버튼으로 고릅니다. 파일이 없으면 <strong>“내장 샘플 만들고 바로 검수”</strong>를 누르세요. 샘플은 약 14초짜리 WebM을 만들자마자 정밀 검수·표준 민감도로 자동 실행합니다.</li>
+      <li><strong>미리보기와 타임라인 확인</strong> — 파일을 고르면 해상도·화면비·길이·크기·형식·오디오 트랙 유무와 함께 미리보기, 항목별 레인이 있는 타임라인이 나타납니다. 타임라인의 빈 곳을 누르면 그 시점으로 이동합니다.</li>
+      <li><strong>검수 설정</strong> — <strong>빠른 검수(1.5초 간격)</strong>와 <strong>정밀 검수(0.5초 간격)</strong> 중 하나를 고르고, 민감도 프리셋을 여유·표준·엄격 중에서 정합니다. 필요하면 “고급 임계값 직접 조정”을 펼쳐 다섯 개 슬라이더를 직접 움직입니다. 파일을 올리면 기본값은 빠른 검수·표준입니다.</li>
+      <li><strong>검수 시작</strong> — <strong>“검수 시작”</strong>을 누르면 진행률과 함께 몇 프레임 중 몇 번째를 처리 중인지 표시됩니다. 중간에 멈추려면 <strong>“중단”</strong>을 누릅니다.</li>
+      <li><strong>결과 확인</strong> — 점수와 등급, 체크리스트, 통계, 감지된 이슈 목록이 나옵니다. 이슈 카드나 타임라인 마커의 <strong>“이 장면 보기”</strong>를 누르면 해당 구간 0.5초 전부터 재생되니, 의도한 연출인지 직접 보고 판단하면 됩니다. 보관할 결과는 <strong>“요약 카드 PNG 저장”</strong>으로 내려받습니다.</li>
+    </ol>
+    <div class="callout">
+      <p><strong>시간 아끼는 순서:</strong> 실제 영상은 빠른 검수·표준으로 한 번 훑은 뒤, 걸린 구간이 의심스러우면 정밀 검수로 다시 돌리는 편이 빠릅니다. 결과 화면의 설정 칸에서 모드나 민감도를 바꾸고 <strong>“다시 검수”</strong>를 누르면 같은 영상을 새 설정으로 다시 분석합니다.</p>
+    </div>
+
+    <h2 id="sec-settings">4. 검수 모드와 민감도 프리셋 — 빠르게 훑을지, 촘촘히 볼지</h2>
+    <p>같은 영상이라도 샘플링 간격과 민감도에 따라 잡히는 구간이 달라집니다. 모드와 프리셋은 아래 두 표만 기억하면 됩니다.</p>
+
+    <h3>검수 모드 — 빠른 검수와 정밀 검수</h3>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 검수 모드 두 가지</caption>
+        <thead>
+          <tr>
+            <th scope="col">모드</th>
+            <th scope="col">샘플링 간격</th>
+            <th scope="col">화면 표기</th>
+            <th scope="col">어울리는 경우</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>빠른 검수</strong></td>
+            <td>1.5초</td>
+            <td>1.5초 간격 · 2배 빠름</td>
+            <td>긴 영상을 먼저 훑어 의심 구간만 찾을 때(파일 선택 시 기본값)</td>
+          </tr>
+          <tr>
+            <td class="hl"><strong>정밀 검수</strong></td>
+            <td>0.5초</td>
+            <td>0.5초 간격 · 촘촘한 탐지</td>
+            <td>짧은 영상, 업로드 직전 최종 점검, 내장 샘플(자동 선택)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 샘플은 최대 420프레임까지만 찍습니다. 이 상한을 넘는 긴 영상은 간격이 자동으로 넓어지고, 결과 메모에 “영상이 길어 샘플 간격을 N.NN초로 자동 조정했습니다”라고 표시됩니다. 420프레임을 기준으로 계산하면 빠른 검수는 약 10분 30초, 정밀 검수는 약 3분 30초를 넘길 때 자동 조정됩니다.</p>
+
+    <h3>민감도 프리셋 세 가지</h3>
+    <p>프리셋은 다섯 개 판정 임계값을 한 번에 바꿔 줍니다. <strong>여유</strong>는 확실한 구간만 이슈로 잡도록, <strong>엄격</strong>은 작은 흠까지 이슈로 잡도록 기준을 옮긴 값입니다. 표의 숫자는 “이 값보다 낮으면/높으면 이슈로 본다”는 경계입니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. 민감도 프리셋별 판정 임계값</caption>
+        <thead>
+          <tr>
+            <th scope="col">프리셋</th>
+            <th scope="col">검은 화면<br>평균 휘도 미만</th>
+            <th scope="col">정지 화면<br>차이 MAD 미만</th>
+            <th scope="col">흐림<br>기준 대비 미만</th>
+            <th scope="col">무음<br>RMS 미만</th>
+            <th scope="col">클리핑<br>샘플 비율 이상</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>여유</strong> — 오탐 최소</td>
+            <td>12</td>
+            <td>0.5</td>
+            <td>22%</td>
+            <td>-52 dBFS</td>
+            <td>1.5%</td>
+          </tr>
+          <tr>
+            <td class="hl"><strong>표준</strong> — 권장(기본)</td>
+            <td>18</td>
+            <td>1.0</td>
+            <td>35%</td>
+            <td>-45 dBFS</td>
+            <td>0.50%</td>
+          </tr>
+          <tr>
+            <td><strong>엄격</strong> — 작은 흠까지</td>
+            <td>26</td>
+            <td>1.8</td>
+            <td>48%</td>
+            <td>-38 dBFS</td>
+            <td>0.15%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>판정 방향은 항목마다 다릅니다. <strong>검은 화면·무음·클리핑은 기준을 넘으면</strong>, <strong>정지 화면·흐림은 기준보다 작으면</strong> 감지합니다. “고급 임계값 직접 조정”을 펼치면 슬라이더 다섯 개가 나오는데, 범위는 검은 화면 6~40, 정지 화면 0.2~4.0, 흐림 10~70%, 무음 -60~-25 dBFS, 클리핑 0.05~3.00%입니다. 슬라이더를 움직이면 프리셋 표시가 ‘직접 설정’으로 바뀝니다.</p>
+    <div class="callout">
+      <p><strong>어떤 프리셋을 고를까:</strong> 암전이나 정지 컷을 일부러 넣은 영상은 <strong>여유</strong>로 먼저 보고, 일반적인 편집물은 <strong>표준</strong>이 무난합니다. 업로드 직전에 작은 흠까지 잡고 싶으면 <strong>정밀 검수 + 엄격</strong>으로 한 번 더 돌려 보세요.</p>
+    </div>
+
+    <h2 id="sec-result">5. 결과 화면 읽는 법 — 점수, 체크리스트, 이슈 목록</h2>
+    <p>검수가 끝나면 오른쪽에 100점 만점의 <strong>종합 건강 점수</strong>와 등급이, 왼쪽에 미리보기와 타임라인이 나옵니다. 아래는 내장 샘플을 정밀 검수·표준으로 돌린 실제 결과 화면입니다.</p>
+
+    <figure class="hero">
+      <img src="images/vision-check-result.jpg" width="1100" height="760" alt="내장 샘플을 정밀 검수한 결과 화면. 왼쪽에는 샘플 영상 미리보기와 검은·정지·흐림·무음·클리핑 5개 레인의 타임라인 마커가, 오른쪽에는 62점 종합 건강 점수와 '보완 권장' 등급, 체크리스트, 샘플 프레임·평균 휘도·오디오 피크·RMS·클리핑 샘플 통계가 보인다." loading="lazy" decoding="async">
+      <figcaption>내장 샘플(14.2초 WebM)을 정밀 검수한 결과 화면. 62점·보완 권장 등급과 체크리스트, 통계, 항목별 타임라인 마커가 보입니다. (2026-12-26 직접 캡처)</figcaption>
+    </figure>
+
+    <h3>점수와 등급 — 어떻게 계산되나</h3>
+    <p>점수는 100점에서 이슈마다 정해진 만큼 감점하는 방식입니다. 같은 유형의 감점은 <strong>유형당 최대 40점</strong>까지만 깎이고, 0점 아래로는 내려가지 않습니다. 점수 구간별 등급은 아래와 같습니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 4. 종합 건강 점수 구간별 등급</caption>
+        <thead>
+          <tr>
+            <th scope="col">점수</th>
+            <th scope="col">등급</th>
+            <th scope="col">읽는 법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ok"><strong>90~100</strong></td>
+            <td>업로드 적합</td>
+            <td>잡힌 이슈가 없거나 아주 가벼운 수준</td>
+          </tr>
+          <tr>
+            <td><strong>75~89</strong></td>
+            <td>양호 · 경미 보완</td>
+            <td>몇 군데만 손보면 되는 수준</td>
+          </tr>
+          <tr>
+            <td class="warn"><strong>60~74</strong></td>
+            <td>보완 권장</td>
+            <td>이슈를 하나씩 확인해 고치는 게 좋은 수준</td>
+          </tr>
+          <tr>
+            <td class="warn"><strong>60 미만</strong></td>
+            <td>재검수 필요</td>
+            <td>감점이 커서 다시 손보고 재검수하는 게 좋은 수준</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 5. 유형·심각도별 감점</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">높음</th>
+            <th scope="col">보통</th>
+            <th scope="col">낮음</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>검은 화면</strong></td><td>-15</td><td>-9</td><td>-5</td></tr>
+          <tr><td><strong>정지 화면</strong></td><td>-10</td><td>-6</td><td>-3</td></tr>
+          <tr><td><strong>흐림</strong></td><td>-8</td><td>-5</td><td>-2</td></tr>
+          <tr><td><strong>무음 구간</strong></td><td>-6</td><td>-4</td><td>-2</td></tr>
+          <tr><td><strong>오디오 클리핑</strong></td><td>-8</td><td>-5</td><td>-3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 심각도(높음·보통·낮음)는 지속 시간과 측정값에 따라 자동으로 붙습니다. 예를 들어 검은 화면은 1초 이상이면 ‘높음’, 흐림은 4초 이상이면 ‘높음’입니다.</p>
+
+    <h3>체크리스트와 통계 타일</h3>
+    <p>점수 아래에는 다섯 항목을 통과(✓) 또는 주의(!)로 표시한 <strong>유튜브 업로드 전 체크리스트</strong>가 있고, 오디오 트랙 확인 줄이 하나 더 붙습니다. 그 아래에는 샘플 프레임 수와 간격, 평균 휘도(0~255), 선명도 기준(라플라시안 분산 중앙값), 오디오 피크·RMS, 클리핑 샘플 비율, 검수 시간, 해상도가 숫자 타일로 나옵니다.</p>
+
+    <h3>이슈 목록과 타임라인</h3>
+    <p>이슈 카드에는 항목 이름, 심각도, 시작~끝 시각, 지속 시간, 판정에 쓴 측정값이 함께 적힙니다. 내장 샘플을 돌렸을 때는 아래 다섯 건이 잡혔습니다.</p>
+    <ul>
+      <li><strong>흐림</strong> 00:01.3 – 00:03.2(2.0초, 보통) — 선명도 4.6 (기준 2349.5의 0%) · 라플라시안 분산</li>
+      <li><strong>검은 화면</strong> 00:03.2 – 00:04.2(1.0초, 높음) — 평균 휘도 0.0 / 255 (기준 18 미만) · 저휘도 화소 100%</li>
+      <li><strong>정지 화면</strong> 00:06.0 – 00:07.5(1.5초, 보통) — 연속 프레임 차이 MAD 0.36 (기준 1 미만) · 3프레임 정지</li>
+      <li><strong>무음 구간</strong> 00:10.0 – 00:12.5(2.5초, 보통) — 구간 RMS 무음(-∞) (기준 -45 dBFS 미만) · 2.5초 지속</li>
+      <li><strong>오디오 클리핑</strong> 00:12.5 – 00:14.0(1.5초, 높음) — 피크 0.00 dBFS · 클리핑 샘플 최대 60.83% (기준 0.50%) · 1.50초</li>
+    </ul>
+    <p>타임라인은 검은·정지·흐림·무음·클리핑 다섯 레인으로 나뉘어 있고, 각 이슈가 해당 위치에 색 막대로 표시됩니다. 카드나 막대를 누르면 그 장면 0.5초 전부터 재생되니, “이건 일부러 넣은 암전인지, 실수로 들어간 검은 화면인지”를 바로 가려낼 수 있습니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 6. 내장 샘플을 직접 검수한 결과 (2026-12-26, 정밀 검수 · 표준 민감도)</caption>
+        <tbody>
+          <tr>
+            <th scope="row">파일</th>
+            <td>vision-check-sample.webm · 640×360(16:9 가로) · 0:14(14.2초) · 2.5MB · WEBM · 오디오 트랙 있음</td>
+          </tr>
+          <tr>
+            <th scope="row">샘플·시간</th>
+            <td>29프레임 · 0.50초 간격 · 검수 시간 2.7초</td>
+          </tr>
+          <tr>
+            <th scope="row">점수·등급</th>
+            <td><strong>62점</strong> · 보완 권장</td>
+          </tr>
+          <tr>
+            <th scope="row">잡힌 이슈</th>
+            <td>다섯 항목이 각각 1건씩, 총 5건(위 목록과 같음)</td>
+          </tr>
+          <tr>
+            <th scope="row">오디오</th>
+            <td>피크 0.00 dBFS · RMS -9.9 dBFS · 클리핑 샘플 6.518%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 내장 샘플은 일부러 검은 화면·흐림·정지·무음·클리핑을 넣어 만든 체험용 영상입니다. 구성이 뚜렷해 29프레임에서 다섯 항목이 모두 잡혔습니다.</p>
+
+    <h2 id="sec-card">6. 검수 요약 카드 PNG — 영상 원본 없이 수치만 담아</h2>
+    <p>결과 화면 맨 아래의 <strong>“검수 요약 카드”</strong>는 결과를 한 장 이미지로 남기는 기능입니다. 카드는 브라우저 안에서 캔버스로 직접 그리며, 크기는 <strong>1200×1600 PNG</strong>입니다. 이미지 어디에도 영상 원본 프레임은 들어가지 않고, 파일명·해상도·길이·크기·점수·등급·체크리스트·이슈 목록·미니 타임라인·오디오 요약만 담깁니다.</p>
+    <ul>
+      <li><strong>파일명 규칙</strong> — <code>vision-check_원본이름_YYYYMMDD.png</code>. 날짜는 저장한 날짜 기준이고, 원본 이름은 확장자를 뺀 뒤 특수문자를 밑줄로 바꿔 최대 40자까지 씁니다.</li>
+      <li><strong>이슈 목록</strong> — 카드에는 앞의 7건까지 시간·지속 시간·심각도와 함께 적히고, 7건이 넘으면 “외 N건”으로 줄여 표시합니다.</li>
+      <li><strong>미리보기</strong> — 결과 화면에서 카드를 먼저 그려 보여 주니, 저장하기 전에 내용이 넘치거나 빠진 곳이 없는지 눈으로 확인할 수 있습니다.</li>
+    </ul>
+
+    <h2 id="sec-tips">7. 써 보면 알게 되는 것들 — 긴 영상, 450MB, 오디오가 안 풀릴 때</h2>
+    <p>실제 영상을 넣어 보면 결과 메모에 짤막한 안내가 붙는 경우가 있습니다. 이건 오류가 아니라 그 영상에 맞게 검사 범위를 줄였다는 표시입니다.</p>
+    <ul>
+      <li><strong>450MB를 넘는 파일</strong> — 프레임 검사는 그대로 진행하지만, 오디오 상세 분석(무음·클리핑)은 생략합니다. 체크리스트에 “오디오 상세 분석 생략 · 대용량 파일”, 메모에 “파일이 커서(450MB 초과) 오디오 상세 분석을 생략했습니다”라고 표시됩니다.</li>
+      <li><strong>오디오 트랙이 없는 영상</strong> — 무음·클리핑 분석을 건너뛰고 정상으로 처리합니다. 체크리스트에는 “오디오 트랙 없음 · 무음 영상으로 처리”가 붙습니다.</li>
+      <li><strong>오디오를 디코딩하지 못한 영상</strong> — 트랙은 있으나 브라우저가 풀지 못하면 “오디오 상세 분석 생략 · 트랙은 있으나 디코딩 불가”로 표시합니다.</li>
+      <li><strong>디코딩된 오디오가 영상보다 짧을 때</strong> — 녹화한 WebM처럼 컨테이너에 길이 정보가 없는 파일에서 생길 수 있습니다. 이때는 디코딩된 구간까지만 무음·클리핑을 판정하고 “부분 N.N초 분석”이라고 알려 줍니다.</li>
+      <li><strong>전체가 흐린 영상</strong> — 흐림은 영상 전체 선명도의 중앙값과 비교하는 상대 판정이라, 중앙값이 8 미만으로 낮으면 흐림 판정을 생략하고 체크리스트에 “판정 생략”으로 표시합니다.</li>
+      <li><strong>의도한 연출도 이슈로 잡힘</strong> — 암전, 정지 컷, 흐린 배경, 여운을 남기는 무음 구간은 일부러 만든 것이어도 이슈로 표시됩니다. 마커를 눌러 직접 보고 넘길 것인지 고치러 갈 것인지 정하면 됩니다.</li>
+    </ul>
+
+    <h2 id="sec-related">8. 같이 쓰면 좋은 도구</h2>
+    <p>영상을 만드는 흐름에서 VISION CHECK와 함께 쓰기 좋은 yunhaer.com의 도구들입니다. 모두 브라우저 안에서 동작합니다.</p>
+    <ul class="tool-list">
+      <li><a href="../audio-reactive-mv-studio/">audio-reactive-mv-studio</a><span>BEAT FRAME v3.0 — 음원과 가사로 오디오 반응형 MV·쇼츠를 만드는 스튜디오. 영상을 만든 뒤 VISION CHECK로 검수하면 흐름이 이어집니다.</span></li>
+      <li><a href="../ai-audio-mastering/">ai-audio-mastering</a><span>AI 음원 1분 로컬 마스터링 스튜디오 — EQ·리미터로 음원을 다듬고 WAV로 저장합니다. 클리핑이 잡힌 영상은 음량부터 손보면 좋습니다.</span></li>
+      <li><a href="../true-pdf-redactor/">true-pdf-redactor</a><span>진짜 삭제 PDF · 먹칠·메타데이터 소거 도구. 문서에 남은 개인정보를 지우는 방법은 <a class="inline" href="./true-pdf-redactor-guide.html">PDF 개인정보 먹칠 가이드</a>에 정리해 두었습니다.</span></li>
+    </ul>
+
+    <h2 id="sec-limits">9. 한계와 체크리스트</h2>
+    <p>VISION CHECK는 업로드 전 영상 품질을 빠르게 점검하기 위한 <strong>참고용 자동 검수기</strong>입니다. YouTube의 공식 검수 도구가 아니고, YouTube·Google과 무관합니다. 아래 한계를 알고 쓰면 오해가 줄어듭니다.</p>
+    <ul>
+      <li><strong>샘플링 사이의 짧은 장면은 놓칠 수 있습니다.</strong> 빠른 검수는 1.5초, 정밀 검수는 0.5초 간격으로 장면을 꺼내 보므로 그 사이에 스친 순간은 잡히지 않을 수 있습니다.</li>
+      <li><strong>160×90으로 줄여 계산합니다.</strong> 작은 자막이나 미세한 흔들림, 아주 짧은 깜빡임까지 잡아내는 용도는 아닙니다.</li>
+      <li><strong>흐림은 상대 판정입니다.</strong> 영상 전체 선명도의 중앙값과 비교하므로, 처음부터 끝까지 흐린 영상은 흐림 판정이 생략되거나 약하게 나올 수 있습니다.</li>
+      <li><strong>무음·클리핑은 오디오가 풀려야 합니다.</strong> 브라우저가 디코딩하지 못하는 오디오, 450MB를 넘는 파일은 오디오 항목이 생략됩니다.</li>
+      <li><strong>샘플 간격·임계값에 따라 결과가 달라집니다.</strong> 같은 영상도 모드와 민감도에 따라 점수가 달라질 수 있으니, 점수는 절대 평가가 아니라 기준으로만 보세요.</li>
+      <li><strong>연출로 넣은 구간도 이슈가 됩니다.</strong> 검은 화면·정지·흐림·무음은 의도한 연출이어도 그대로 표시됩니다.</li>
+      <li><strong>결과는 페이지를 닫으면 사라집니다.</strong> 카드 PNG만 저장됩니다. 영상 원본은 따로 보관하고, 최종 업로드 전에는 직접 재생해 확인하세요.</li>
+    </ul>
+    <p>업로드 전에 아래 체크리스트를 한 번 훑어보면 좋습니다.</p>
+    <ul class="check">
+      <li>영상 원본은 손대지 않고 그대로 보관해 두었나요?</li>
+      <li>업로드할 영상이 브라우저에서 재생되는 형식(MP4·WebM·MOV)인가요?</li>
+      <li>정밀 검수로 한 번은 돌려 봤나요?</li>
+      <li>감지된 이슈를 마커로 눌러 “의도한 연출”과 “실수”를 구분했나요?</li>
+      <li>암전·정지 컷이 많은 영상이라면 여유 프리셋 결과도 함께 봤나요?</li>
+      <li>체크리스트에서 “생략”으로 표시된 항목이 있으면 그 이유를 확인했나요?</li>
+      <li>요약 카드 PNG를 저장해 두었나요?</li>
+    </ul>
+
+    <h2 id="sec-faq">10. 자주 묻는 질문 (FAQ)</h2>
+    <details class="faq">
+      <summary>Q. 영상이 서버로 올라가나요?</summary>
+      <p>A. 아니요. 페이지에는 100% 브라우저 로컬 처리, 서버 업로드 0건이라고 적혀 있고, 파일은 브라우저 안에서만 열립니다. 외부 스크립트·폰트·이미지·분석 도구도 없고, 검사 중 네트워크 요청을 보내지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 파일 크기 제한이 있나요?</summary>
+      <p>A. 프레임 검사에는 별도의 입력 크기 제한이 보이지 않습니다. 다만 파일이 450MB를 넘으면 오디오 상세 분석(무음·클리핑)을 생략하고 그 사실을 화면에 알려 줍니다. 아주 긴 영상은 샘플을 최대 420프레임까지만 찍도록 간격이 자동으로 조정됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 어떤 형식의 영상을 쓸 수 있나요?</summary>
+      <p>A. MP4·WebM·MOV를 안내하고 있고, 브라우저가 재생할 수 있는 코덱(H.264/AAC, VP8/VP9/Opus)이어야 합니다. 브라우저가 열지 못하는 파일은 검수할 수 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 세로 영상(쇼츠)도 되나요?</summary>
+      <p>A. 네. 해상도 옆에 화면비를 9:16 세로 · Shorts, 16:9 가로, 1:1 정사각, 4:5 세로, 3:4 세로로 구분해 표시합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 같은 영상을 설정을 바꿔 다시 검수할 수 있나요?</summary>
+      <p>A. 네. 결과 화면의 설정 칸에서 검수 모드나 민감도를 바꾸고 “다시 검수”를 누르면 같은 영상을 새 설정으로 다시 분석합니다. 내장 샘플도 버튼을 누르면 약 14초를 다시 만들어 새로 검수합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 점수가 낮게 나왔는데 영상에 문제가 있는 걸까요?</summary>
+      <p>A. 점수는 참고용입니다. 연출로 넣은 암전·정지 컷·흐림·무음도 이슈로 잡히기 때문에, 마커를 눌러 장면을 직접 확인한 뒤 의도한 구간이면 넘기면 됩니다. 반대로 샘플링 사이에 스친 짧은 문제는 놓칠 수도 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 검수 결과는 어디에 저장되나요?</summary>
+      <p>A. 페이지를 닫으면 사라집니다. 보관하려면 “요약 카드 PNG 저장”으로 1200×1600 카드 이미지를 내려받으세요. 영상 원본은 도구가 건드리지 않으니 따로 보관하면 됩니다.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">11. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-26</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 26일 기준으로 작성했습니다. <strong>본 글 작성자는 영상 제작·미디어·법률 분야의 전문가가 아니며</strong>, yunhaer.com의 모든 도구와 글은 <strong>일반 정보·참고용</strong>입니다.</p>
+      <p>VISION CHECK는 업로드 전 영상 품질을 빠르게 점검하기 위한 참고용 자동 검수기이며 YouTube의 공식 검수 도구가 아닙니다. 이 페이지는 YouTube·Google과 무관하며 어떤 보증도 하지 않습니다. 브라우저 종류와 버전, 코덱 지원 여부가 바뀌면 재생·디코딩과 검수 결과가 달라질 수 있습니다.</p>
+      <p>영상 원본과 검수 결과의 보관·최종 확인 책임은 이용자 본인에게 있습니다. 원본 파일은 따로 보관하고, 업로드 전에는 직접 재생해 확인하시길 권합니다.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>도구의 기능·버튼 이름·수치·제한 사항은 2026년 12월 26일 현재 <a href="../vision-check/">VISION CHECK 도구 페이지</a>와 내장 스크립트, 직접 실행 결과를 기준으로 정리했습니다. 아래 공식·기술 출처 링크는 모두 정상 접속을 확인했습니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../vision-check/" rel="noopener">VISION CHECK 도구</a>
+        <a href="./">블로그</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback" rel="noopener" target="_blank">MDN — HTMLVideoElement.requestVideoFrameCallback</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" rel="noopener" target="_blank">MDN — Web Audio API</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext" rel="noopener" target="_blank">MDN — OfflineAudioContext</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" rel="noopener" target="_blank">MDN — Canvas API</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaStream_Recording_API" rel="noopener" target="_blank">MDN — MediaStream Recording API</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream" rel="noopener" target="_blank">MDN — HTMLCanvasElement.captureStream()</a>
+        <a href="https://www.w3.org/TR/mediacapture-streams/" rel="noopener" target="_blank">W3C — Media Capture and Streams</a>
+        <a href="https://support.google.com/youtube/answer/1722171?hl=ko" rel="noopener" target="_blank">YouTube 고객센터 — YouTube 권장 업로드 인코딩 설정</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="../vision-check/">VISION CHECK 바로 가기 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
