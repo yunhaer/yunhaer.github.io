@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드 | YUNHAER 블로그</title>
+<meta name="description" content="가로 16:9 영상을 9:16 쇼츠로 자를 때 4K와 1080p·720p의 화질 차이, 꽉 채우기와 배경 블러 선택, 크롭 X로 피사체 맞추기, 카라오케 진행 바와 2줄 가사 안전 위치, 500MiB 대용량·HEVC .mov 대처까지 BEAT FRAME v3.0.1 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/beat-frame-shorts-extraction-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드">
+<meta property="og:description" content="가로 16:9 영상을 9:16 쇼츠로 자를 때 4K와 1080p·720p의 화질 차이, 꽉 채우기와 배경 블러 선택, 크롭 X로 피사체 맞추기, 카라오케 진행 바와 2줄 가사 안전 위치, 500MiB 대용량·HEVC .mov 대처까지 BEAT FRAME v3.0.1 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/beat-frame-shorts-extraction-guide.html">
+<meta property="og:image" content="https://yunhaer.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:section" content="웹도구 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드">
+<meta name="twitter:description" content="가로 16:9 영상을 9:16 쇼츠로 자를 때 4K와 1080p·720p의 화질 차이, 꽉 채우기와 배경 블러 선택, 크롭 X로 피사체 맞추기, 카라오케 진행 바와 2줄 가사 안전 위치, 500MiB 대용량·HEVC .mov 대처까지 BEAT FRAME v3.0.1 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드",
+  "description": "가로 16:9 영상을 9:16 쇼츠로 자를 때 4K와 1080p·720p의 화질 차이, 꽉 채우기와 배경 블러 선택, 크롭 X로 피사체 맞추기, 카라오케 진행 바와 2줄 가사 안전 위치, 500MiB 대용량·HEVC .mov 대처까지 BEAT FRAME v3.0.1 기준으로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "articleSection": "웹도구 가이드",
+  "image": [
+    "https://yunhaer.com/blog/images/beatframe-shorts-desktop.png",
+    "https://yunhaer.com/blog/images/beatframe-shorts-fit-compare.png",
+    "https://yunhaer.com/blog/images/beatframe-karaoke-2line.png"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "YUNHAER",
+    "email": "contact@yunhaer.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "YUNHAER",
+    "email": "contact@yunhaer.com"
+  },
+  "mainEntityOfPage": "https://yunhaer.com/blog/beat-frame-shorts-extraction-guide.html",
+  "url": "https://yunhaer.com/blog/beat-frame-shorts-extraction-guide.html"
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero image */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; }
+  .summary li strong{ color:var(--text); }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.ok{ color:var(--accent); font-weight:800; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  table.data td.warn{ color:var(--warn); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+
+  /* tool list */
+  .tool-list{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .tool-list li{ margin:0; padding:11px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.86rem; line-height:1.65; }
+  .tool-list li a{ color:var(--brand); font-weight:750; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 30%, transparent); text-underline-offset:3px; }
+  .tool-list li span{ display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .tool-list{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">웹도구 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">웹도구 가이드</span>
+      <time datetime="2026-12-26">2026. 12. 26.</time>
+      <span>기준일 2026-12-26</span>
+      <span>약 16분</span>
+    </div>
+    <h1>가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드</h1>
+    <p class="lead">가로로 찍거나 만든 16:9 영상에서 세로 9:16 쇼츠로 쓸 구간만 잘라내고 싶을 때, 결과 화질을 좌우하는 건 편집 기술보다 <strong>원본 해상도</strong>와 <strong>배치 방식</strong>입니다. 4K 가로 원본은 가운데를 떼어내도 해상도가 남지만, 1080p·720p 가로 원본을 꽉 채워 자르면 확대가 일어나 흐려질 수 있습니다. yunhaer.com의 무료 도구 <strong>BEAT FRAME(오디오 반응형 MV·쇼츠 스튜디오) v3.0.1</strong>에 붙은 <strong>📱 영상 → 9:16 쇼츠 추출</strong> 탭을 직접 열어 내보내기까지 해 보며 배치·크롭·구간·한도를 정리했습니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-summary">결론부터 — 해상도별 화질과 배치 한눈에</a></li>
+      <li><a href="#sec-math">9:16 크롭은 가로의 1/3만 남는다</a></li>
+      <li><a href="#sec-start">쇼츠 추출 탭 열고 영상 넣기</a></li>
+      <li><a href="#sec-fit">꽉 채우기 vs 배경 블러</a></li>
+      <li><a href="#sec-crop">크롭 X·Y로 피사체 맞추기</a></li>
+      <li><a href="#sec-range">추출 구간 — 60초 권장, 최대 3분</a></li>
+      <li><a href="#sec-export">9:16 쇼츠 내보내기 — 파일명·형식·실측 시간</a></li>
+      <li><a href="#sec-karaoke">카라오케 진행 바와 2줄 가사 안전 위치</a></li>
+      <li><a href="#sec-extra">파티클 오버레이·9:16 썸네일·프리뷰</a></li>
+      <li><a href="#sec-large">대용량·HEVC .mov·무음·WebM 길이</a></li>
+      <li><a href="#sec-next">내보낸 뒤 — VISION CHECK·자막·음반 허브</a></li>
+      <li><a href="#sec-limits">한계와 체크리스트</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <section class="summary" aria-label="핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li><strong>📱 영상 → 9:16 쇼츠 추출</strong> 탭에 로컬 영상(MP4(H.264)·WebM·MOV 호환 제한, 최대 500MiB ≈ 524MB)을 넣고, 시작·끝 슬라이더로 구간(60초 이하 권장, 최대 3분)을 잡아 9:16 크롭 프리뷰를 확인한 뒤 <strong>Full HD 1080×1920</strong>(또는 HD 720×1280)으로 내보냅니다.</li>
+        <li><strong>4K(3840×2160)</strong> 가로 원본은 가운데 1215×2160을 떼어 1080×1920로 <strong>0.89배 축소</strong>해 화질 손실이 없지만, <strong>1080p</strong> 가로는 607.5×1080을 <strong>1.78배</strong>, <strong>720p</strong>는 <strong>2.67배</strong> 확대해 흐려질 수 있어 <strong>배경 블러</strong>를 권합니다.</li>
+        <li>가로 원본에서 남는 폭은 약 1/3(31.6%)뿐이라 <strong>크롭 X</strong>로 피사체를 맞추고, 실시간 녹화라 15초 구간은 실제로 15.6~16.5초 걸립니다. 직접 내보내니 1080×1920 · H.264 + Opus · 6.97MB(15초)였습니다.</li>
+      </ol>
+    </section>
+
+    <h2 id="sec-summary">1. 결론부터 — 해상도별 화질과 배치 한눈에</h2>
+    <p><a class="inline" href="../audio-reactive-mv-studio/">BEAT FRAME 스튜디오</a>의 <strong>📱 영상 → 9:16 쇼츠 추출</strong> 탭은 브라우저 안에서만 도는 도구입니다. 영상 파일을 넣고 시작·끝 구간과 9:16 크롭 위치를 정하면, 고른 해상도로 9:16 세로 클립을 만들어 바로 내려받습니다. 결과 화질을 가르는 건 세 가지 — <strong>원본 해상도</strong>, <strong>배치 방식(꽉 채우기·배경 블러)</strong>, <strong>크롭 위치</strong>입니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 가로 원본 해상도별 9:16 크롭 배율 — 1920×1080 Full HD 기준</caption>
+        <thead>
+          <tr>
+            <th scope="col">원본</th>
+            <th scope="col">꽉 채우기로 남는 영역</th>
+            <th scope="col">1080×1920로 만들 때</th>
+            <th scope="col">720×1280로 만들 때</th>
+            <th scope="col">권장 배치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>4K UHD</strong> 3840×2160</td>
+            <td>1215×2160</td>
+            <td class="ok"><strong>0.89배 (축소)</strong></td>
+            <td>0.59배 (축소)</td>
+            <td class="ok"><strong>꽉 채우기</strong></td>
+          </tr>
+          <tr>
+            <td><strong>QHD</strong> 2560×1440</td>
+            <td>810×1440</td>
+            <td class="warn">1.33배 (확대)</td>
+            <td>0.89배 (축소)</td>
+            <td>배경 블러</td>
+          </tr>
+          <tr>
+            <td><strong>Full HD</strong> 1920×1080</td>
+            <td>607.5×1080</td>
+            <td class="warn"><strong>1.78배 (확대)</strong></td>
+            <td class="warn">1.19배 (확대)</td>
+            <td class="hl"><strong>배경 블러</strong></td>
+          </tr>
+          <tr>
+            <td><strong>HD</strong> 1280×720</td>
+            <td>405×720</td>
+            <td class="warn"><strong>2.67배 (확대)</strong></td>
+            <td class="warn">1.78배 (확대)</td>
+            <td class="hl"><strong>배경 블러</strong></td>
+          </tr>
+          <tr>
+            <td><strong>9:16 세로</strong> 1080×1920</td>
+            <td>1080×1920 그대로</td>
+            <td class="ok">1.00배</td>
+            <td>0.67배 (축소)</td>
+            <td class="ok">꽉 채우기</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 16:9 가로 원본을 '꽉 채우기'로 세로를 가득 채울 때의 계산값입니다. 실측 캡처는 1920×1080 원본으로 했고, QHD·9:16 행은 같은 식으로 계산했습니다. 720×1280(HD)로 낮춰 내보내도 1080p 원본은 1.19배 확대가 남습니다.</p>
+
+    <div class="callout">
+      <p><strong>한 줄 정리:</strong> 4K 가로 원본이면 <strong>꽉 채우기</strong>, 1080p 이하 가로 원본이면 <strong>배경 블러</strong>가 정답에 가깝습니다. 구간은 60초 이하를 권장하고, 한 번에 최대 3분까지 내보냅니다.</p>
+    </div>
+
+    <h2 id="sec-math">2. 9:16 크롭은 가로의 1/3만 남는다 — 숫자로 보는 화질</h2>
+    <p>16:9 가로 영상을 9:16 세로로 '꽉 채우기'로 자르면 세로 높이는 그대로 쓰고 가로는 가운데만 남습니다. 남는 가로 폭은 원본 높이의 9/16입니다. 1920×1080이면 1080×9/16 = <strong>607.5px</strong>, 원본 폭 1920px의 <strong>31.6%</strong>뿐입니다(좌우 합쳐 68.4%가 잘림). 4K 3840×2160도 2160×9/16 = <strong>1215px</strong>으로 역시 31.6%입니다. 해상도가 커져도 남는 비율은 같습니다.</p>
+    <p>차이는 그 31.6%를 얼마나 키워서 1080×1920로 맞추느냐에서 납니다. 배율은 <code>1080 ÷ (원본 높이 × 9/16)</code>입니다.</p>
+    <ul>
+      <li><strong>4K 3840×2160 → 0.89배</strong> — 1080 ÷ 1215. 픽셀이 줄어드는 방향이라 보간으로 늘리는 일이 없고, 화질 손실이 없습니다.</li>
+      <li><strong>Full HD 1920×1080 → 1.78배</strong> — 1080 ÷ 607.5. 없는 픽셀을 만들어 늘리므로 윤곽이 뭉개지고 미세한 질감이 흐려질 수 있습니다.</li>
+      <li><strong>HD 1280×720 → 2.67배</strong> — 1080 ÷ 405. 확대 폭이 커서 흐림이 더 도드라집니다.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>왜 HD(720×1280)로 낮춰도 안 되나:</strong> 1080p 원본을 HD 출력에 맞춰도 607.5px을 720px으로 늘리는 1.19배 확대가 남습니다. 해상도를 낮추는 대신 <strong>배치를 바꾸는 쪽(배경 블러)</strong>이 더 깔끔합니다.</p>
+    </div>
+    <p>참고로 YouTube 고객센터는 Shorts의 업로드 가능한 최대 해상도를 <strong>1080p</strong>로 안내합니다(2026-12-26 확인). 이 도구의 내보내기 해상도도 Full HD 1080×1920와 HD 720×1280 두 가지뿐이라, 4K 원본이어도 1080×1920으로 살짝 줄여 내보내는 셈입니다. 영상 자체가 9:16 세로(1080×1920)라면 크롭할 것도 확대할 것도 없으니 꽉 채우기 그대로 내보내면 됩니다.</p>
+
+    <h2 id="sec-start">3. 쇼츠 추출 탭 열고 영상 넣기 — 지원 형식과 500MiB 한도</h2>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-desktop.png" width="1280" height="900" alt="BEAT FRAME 스튜디오의 영상 → 9:16 쇼츠 추출 탭. 왼쪽에 01 영상 첨부(1920×1080 · 0:29 데모 파일 LOCAL)와 02 추출 구간(시작 0:05.0, 끝 0:20.0), 가운데에 꽉 채우기 · 크롭 50/50 배지와 9:16 세로 프리뷰, 오른쪽에 03 9:16 크롭 · 배치(꽉 채우기/배경 블러, 크롭 X·Y 슬라이더)와 04 파티클 오버레이 패널이 보인다." decoding="async">
+      <figcaption>BEAT FRAME 스튜디오의 📱 영상 → 9:16 쇼츠 추출 탭. 왼쪽 01 영상 첨부·02 추출 구간, 가운데 9:16 프리뷰, 오른쪽 03 9:16 크롭·배치·04 파티클 오버레이·05 쇼츠 내보내기 패널로 나뉩니다. 1920×1080 가로 영상을 넣고 0:05~0:20 구간을 잡은 상태. (2026-12-26 라이브 캡처, 1280×900)</figcaption>
+    </figure>
+    <p>도구 페이지(<a class="inline" href="../audio-reactive-mv-studio/">yunhaer.com/audio-reactive-mv-studio/</a>)를 열면 맨 위에 모드 탭 두 개가 있습니다. <strong>🎵 음원 + 이미지 MV</strong>는 음원과 가사로 새 영상을 만드는 모드이고, 이 글에서 다루는 <strong>📱 영상 → 9:16 쇼츠 추출</strong>은 이미 가진 가로 영상에서 세로 구간을 떼어내는 모드입니다. 탭을 누르면 화면이 다섯 패널로 바뀝니다.</p>
+    <ol class="steps">
+      <li><strong>영상 첨부</strong> — 01 영상 첨부의 점선 상자에 파일을 끌어다 놓거나 <strong>“영상 드래그&amp;드롭 · 파일 선택”</strong>을 누릅니다. 상자 아래 안내는 “.MP4(H.264) · .WEBM · .MOV(호환 제한) · 최대 500MiB (약 524MB)”입니다. 첨부하면 파일 이름과 “0:29 · 1920×1080” 같은 길이·해상도, LOCAL 배지가 붙습니다.</li>
+      <li><strong>구간 정하기</strong> — 02 추출 구간에서 시작 지점·끝 지점 슬라이더를 움직입니다. 앞 15초·앞 30초·앞 60초·전체 버튼과 “⏺ 현재 위치를 시작으로”·“현재 위치를 끝으로” 버튼도 있습니다(6절).</li>
+      <li><strong>배치·크롭</strong> — 03 9:16 크롭 · 배치에서 꽉 채우기/배경 블러를 고르고 크롭 X·Y로 피사체를 맞춥니다(4·5절). 04 파티클 오버레이로 비·보케·반짝임을 얹을 수도 있습니다(9절).</li>
+      <li><strong>해상도·형식</strong> — 프리뷰 위쪽 드롭다운에서 Full HD · 1080×1920(기본) 또는 HD · 720×1280을 고르고, 05 쇼츠 내보내기의 출력 형식(자동 권장)을 확인합니다.</li>
+      <li><strong>내보내기</strong> — <strong>“📱 9:16 쇼츠 내보내기”</strong>를 누르면 선택한 구간을 다시 재생하며 실시간 녹화합니다. 끝나면 결과 플레이어가 나오고 “⬇ 쇼츠 영상 다운로드”로 저장합니다(7절).</li>
+    </ol>
+    <p>영상 파일은 서버로 전송되지 않습니다. 페이지 상단에도 “100% 브라우저 로컬 · 업로드 0바이트 · 외부 요청 0”이라고 적혀 있고, 첨부·미리보기·내보내기 모두 브라우저 메모리 안에서 이뤄집니다. 대신 페이지를 새로고침하거나 닫으면 불러온 영상과 결과가 사라지니, 내보낸 파일은 그때그때 내려받아 두세요.</p>
+
+    <figure class="hero">
+      <img src="images/beatframe-shorts-390.png" width="780" height="1688" alt="휴대폰 390×844 화면. 모드 탭에서 '영상 → 9:16 쇼츠 추출'이 노란색으로 선택되어 있고, 아래 9:16 쇼츠 추출 모드 · Full HD 1080×1920 드롭다운, '꽉 채우기 · 크롭 50/50' 배지, '자동 코덱: MP4 · H.264 (오디오 AAC/Opus)' 배지, 그리고 호수 장면의 9:16 세로 프리뷰가 보인다." loading="lazy" decoding="async">
+      <figcaption>휴대폰(390×844) 화면. 모드 탭에서 📱 영상 → 9:16 쇼츠 추출을 고르면 그 아래에 9:16 프리뷰가 나옵니다. 배지에는 “꽉 채우기 · 크롭 50/50”과 자동 코덱(크롬·엣지 계열은 MP4 · H.264 (오디오 AAC/Opus))이 표시됩니다. (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 쇼츠 추출 모드의 범위와 한도 (2026-12-26 라이브 화면 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">화면 표기·값</th>
+            <th scope="col">비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>지원 영상</strong></td>
+            <td>.MP4(H.264) · .WEBM · .MOV(호환 제한)</td>
+            <td>브라우저가 재생할 수 있는 코덱이어야 함</td>
+          </tr>
+          <tr>
+            <td><strong>최대 파일 크기</strong></td>
+            <td>500MiB (약 524MB)</td>
+            <td>넘으면 “파일이 너무 큽니다…” 안내 후 첨부 안 됨</td>
+          </tr>
+          <tr>
+            <td><strong>내보내기 해상도</strong></td>
+            <td>Full HD · 1080×1920 (기본) / HD · 720×1280</td>
+            <td>프리뷰는 540×960 캔버스</td>
+          </tr>
+          <tr>
+            <td><strong>구간</strong></td>
+            <td>최소 0.2초 · 60초 이하 권장 · 최대 3분</td>
+            <td>60초를 넘으면 경고 표시</td>
+          </tr>
+          <tr>
+            <td><strong>출력 형식</strong></td>
+            <td>자동 (권장 · 브라우저가 지원하는 최적 코덱)</td>
+            <td>MP4(H.264) 또는 WebM(VP9·VP8 + Opus)</td>
+          </tr>
+          <tr>
+            <td><strong>처리 위치</strong></td>
+            <td>100% 브라우저 로컬</td>
+            <td>업로드 0바이트 · 외부 요청 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sec-fit">4. 꽉 채우기 vs 배경 블러 — 원본 1080p 이하면 배경 블러</h2>
+    <p>03 9:16 크롭 · 배치의 ‘배치 방식’에는 두 버튼이 있습니다. 같은 1920×1080 원본, 같은 시점(0:08)에서 두 방식을 바꿔 본 화면이 아래입니다.</p>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-fit-compare.png" width="900" height="690" alt="같은 1920×1080 원본을 9:16 프리뷰에서 세 가지로 비교한 이미지. 왼쪽은 꽉 채우기(크롭 50/50)로 갈대가 있는 가운데가 세로를 가득 채우고, 가운데는 배경 블러로 16:9 호수 띠가 세로 가운데에 놓이고 위아래는 흐린 배경으로 채워지며, 오른쪽은 꽉 채우기(크롭 X 18)로 안개 낀 왼쪽 호숫가가 보인다." loading="lazy" decoding="async">
+      <figcaption>같은 16:9 · 1920×1080 원본을 같은 시점에 놓고 꽉 채우기(크롭 50/50), 배경 블러(크롭 50/50), 꽉 채우기(크롭 X 18)로 바꿔 캡처한 9:16 프리뷰(540×960). (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+    <h3>꽉 채우기</h3>
+    <p>영상이 9:16 화면을 가득 채우도록 확대·크롭합니다. 패널 안내에도 “꽉 채우기 — 영상이 9:16 화면을 가득 채우도록 확대·크롭합니다. 가로 영상은 좌우가 잘려요.”라고 적혀 있습니다. 1920×1080 원본이면 1.78배 확대, 3840×2160 원본이면 0.89배 축소입니다. 화면을 빈틈없이 채우고 싶고 원본이 4K라면 이쪽이 낫습니다.</p>
+    <h3>배경 블러</h3>
+    <p>원본 비율을 유지한 채 위아래 빈 곳을 블러 배경으로 채웁니다. 1920×1080 원본은 1080×607.5 크기의 16:9 띠로 세로 가운데에 놓이고, 위아래 약 656px씩은 같은 화면을 흐리게(반경 약 32px)·어둡게(밝기 0.62) 깐 배경으로 채워집니다. 띠는 한 픽셀도 확대하지 않으므로 원본 1080p의 또렷함이 그대로 남고, 피사체도 잘리지 않습니다. 4K 원본이면 띠가 1080px 폭으로 줄어들 뿐 역시 확대는 없습니다. 패널 안내는 “배경 블러 — 원본 비율을 유지한 채 위아래 빈 곳을 블러 배경으로 채웁니다. 피사체가 잘리지 않아요.”입니다.</p>
+    <div class="callout">
+      <p><strong>어떤 걸 고를까:</strong> 4K(3840×2160) 가로 원본 → 꽉 채우기(0.89배 축소) · 1080p·720p 가로 원본 → 배경 블러(확대 없음) · 인물·피사체가 좌우에 걸쳐 있다 → 배경 블러(안 잘림) · 이미 9:16 세로로 찍은 영상 → 꽉 채우기(1:1 그대로).</p>
+    </div>
+
+    <h2 id="sec-crop">5. 크롭 X·Y로 피사체 맞추기 — 좌우 68%가 잘린다</h2>
+    <p>9:16으로 세로를 꽉 채우면 16:9 원본의 31.6%만 남습니다. 인물이 가운데가 아니라 왼쪽이나 오른쪽에 서 있다면 그대로 둬도 프레임 밖으로 나갑니다. 이때 쓰는 슬라이더가 <strong>크롭 X(좌 ↔ 우)</strong>와 <strong>크롭 Y(상 ↔ 하)</strong>입니다. 둘 다 0~100이고 기본값은 50(가운데)입니다. 프리뷰 위 배지에도 “꽉 채우기 · 크롭 50/50”처럼 현재 값이 표시되고, “↺ 가운데로”를 누르면 50/50으로 돌아갑니다.</p>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-390-crop.png" width="780" height="1688" alt="휴대폰 화면의 03 9:16 크롭 · 배치 패널. 배치 방식에서 꽉 채우기가 선택되어 있고, 크롭 X(좌 ↔ 우) 50과 크롭 Y(상 ↔ 하) 50 슬라이더, '↺ 가운데로' 버튼, 9:16 프리뷰 1080×1920 비율 안내가 보인다. 그 아래에 04 파티클 오버레이 패널이 이어진다." loading="lazy" decoding="async">
+      <figcaption>휴대폰 화면의 03 9:16 크롭 · 배치 패널. 배치 방식(꽉 채우기/배경 블러), 크롭 X·Y 슬라이더(0~100), “↺ 가운데로” 버튼이 있습니다. (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. 크롭 X·Y 값이 실제로 움직이는 것 — 1920×1080 가로 원본에서 직접 확인</caption>
+        <thead>
+          <tr>
+            <th scope="col">설정</th>
+            <th scope="col">크롭 X 0</th>
+            <th scope="col">크롭 X 50</th>
+            <th scope="col">크롭 X 100</th>
+            <th scope="col">크롭 Y 0 / 100</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>꽉 채우기</strong></td>
+            <td>원본 왼쪽 끝</td>
+            <td>가운데</td>
+            <td>원본 오른쪽 끝</td>
+            <td>변화 없음</td>
+          </tr>
+          <tr>
+            <td><strong>배경 블러</strong></td>
+            <td>흐린 배경이 왼쪽으로</td>
+            <td>가운데</td>
+            <td>흐린 배경이 오른쪽으로</td>
+            <td>16:9 띠가 아래(0) / 위(100)로 이동</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 540×960 프리뷰 캔버스를 같은 시점에 캡처해 비교했습니다. 가로 원본은 세로로 밀 여유가 없어 꽉 채우기에서 크롭 Y는 아무것도 바꾸지 않습니다. 배경 블러에서 크롭 X는 흐린 배경 쪽을 움직이고, 16:9 띠의 상하 위치는 크롭 Y가 옮깁니다.</p>
+    <p>인물이 왼쪽 1/3에 서 있다면 크롭 X를 20~30 근처로, 오른쪽이면 70~80 근처로 두면 가운데로 들어옵니다. 배경 블러에서는 크롭 Y 슬라이더로 16:9 띠를 위아래로 옮겨 아래쪽 빈 자리를 만들 수도 있습니다(0이면 띠가 아래, 100이면 위). 슬라이더를 움직인 만큼 프리뷰가 바로 다시 그려지고, 내보내는 영상에도 같은 값이 적용됩니다.</p>
+
+    <h3>모바일 카드 폭 168px에서는 어떻게 보일까</h3>
+    <figure class="hero">
+      <img src="images/beatframe-168px-preview.png" width="800" height="580" alt="9:16 프리뷰를 168px 너비로 줄여 비교한 그림. 왼쪽은 꽉 채우기(크롭 50/50)로 1080p 원본을 1.78배 확대, 가운데는 배경 블러로 확대 없이 16:9 띠와 위아래 흐린 배경, 오른쪽은 꽉 채우기(크롭 X 18)로 왼쪽 해와 안개 쪽으로 이동한 화면이다." loading="lazy" decoding="async">
+      <figcaption>실제 9:16 프리뷰(540×960)를 모바일 카드 폭인 168px 너비로 줄여 본 비교. 왼쪽부터 꽉 채우기(크롭 50/50), 배경 블러, 꽉 채우기(크롭 X 18). (2026-12-26 라이브 캡처로 구성)</figcaption>
+    </figure>
+    <p>168px 폭으로 줄이면 셋 다 비슷해 보입니다. 하지만 실제 내보낸 1080×1920 영상을 큰 화면에서 보면, 1080p 원본의 꽉 채우기는 1.78배 확대 흔적이 드러납니다. 모바일에서 고를 때도 배경 블러가 무난합니다.</p>
+
+    <h2 id="sec-range">6. 추출 구간 — 60초 권장, 최대 3분, 최소 0.2초</h2>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-390-panels.png" width="780" height="1688" alt="휴대폰 화면의 01 영상 첨부와 02 추출 구간 패널. 첨부한 demo_16x9_30s.mp4 파일 카드에 0:29 · 1920×1080이 표시되고, 시작 지점 0:05.0과 끝 지점 0:20.0 슬라이더, 앞 15초·앞 30초·앞 60초·전체 버튼, 현재 위치를 시작으로·끝으로 버튼, '구간 0:05.0 ~ 0:20.0 (15.0초) · 1080×1920 · 꽉 채우기 · 내보내기 예상 약 15초' 안내가 보인다." loading="lazy" decoding="async">
+      <figcaption>휴대폰 화면의 01 영상 첨부·02 추출 구간. 파일을 넣으면 “0:29 · 1920×1080”처럼 길이·해상도가 붙고, 구간 줄에는 “구간 0:05.0 ~ 0:20.0 (15.0초) · 1080×1920 · 꽉 채우기 · 내보내기 예상 약 15초”처럼 결과 예상이 표시됩니다. (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+    <p>02 추출 구간에서는 두 슬라이더로 시작·끝을 정합니다. 슬라이더는 0.1초 단위이고, 값 옆에 “0:05.0”, “0:20.0”처럼 시각이 표시됩니다. 빠르게 잡을 때는 <strong>앞 15초·앞 30초·앞 60초·전체</strong> 버튼을, 재생 중인 지점을 기준으로 잡을 때는 <strong>“⏺ 현재 위치를 시작으로”·“현재 위치를 끝으로”</strong> 버튼을 쓰면 됩니다. 구간을 정하면 아래 줄에 “구간 0:05.0 ~ 0:20.0 (15.0초) · 1080×1920 · 꽉 채우기 · 내보내기 예상 약 15초”처럼 결과 예상이 한 줄로 나옵니다. 구간 길이가 곧 내보내기 시간입니다(실시간 녹화).</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 4. 구간 입력 규칙 (2026-12-26 라이브 화면에서 확인)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">값</th>
+            <th scope="col">화면 반응</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>슬라이더 단위</strong></td>
+            <td>0.1초</td>
+            <td>값을 움직이면 프리뷰가 시작·끝 지점으로 이동</td>
+          </tr>
+          <tr>
+            <td><strong>최소 구간</strong></td>
+            <td>0.2초</td>
+            <td>더 짧으면 “끝 지점은 시작 지점보다 0.2초 이상 커야 합니다”</td>
+          </tr>
+          <tr>
+            <td><strong>권장 구간</strong></td>
+            <td class="hl"><strong>60초 이하</strong></td>
+            <td>“⚠ 권장 60초를 넘었습니다 (65.0초). 쇼츠·릴스는 60초 이하를 권장하며, 길수록 내보내기 시간도 길어집니다.”</td>
+          </tr>
+          <tr>
+            <td><strong>최대 구간</strong></td>
+            <td>3분 (180.5초)</td>
+            <td>“한 번에 내보낼 수 있는 구간은 최대 3분입니다. 60초 이하를 권장합니다.”</td>
+          </tr>
+          <tr>
+            <td><strong>긴 원본</strong></td>
+            <td>60초 초과 영상</td>
+            <td>파일 정보에 “60초 이하 구간 권장”이 붙음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>길이가 60초를 넘는 원본(예: 1:10, 3:20 영상)을 넣으면 파일 정보 줄에 “60초 이하 구간 권장”이 붙고, 구간을 60초 넘게 잡으면 경고 상자가 뜹니다. YouTube 고객센터는 Shorts를 “최대 3분 길이의 짧은 형식 동영상”으로 안내하고 있어 1~3분 구간을 내보내는 것도 막히지는 않습니다. 다만 도구의 권장은 60초 이하이고, 실시간 녹화라 3분 구간은 3분을 그대로 기다려야 합니다.</p>
+    <div class="callout">
+      <p><strong>재생·확인:</strong> 프리뷰 아래 재생 버튼(▶)을 누르면 시작 지점부터 끝 지점까지만 재생하고 멈춘 뒤 다시 시작 지점으로 돌아갑니다. 탐색 바를 움직여 원하는 장면에서 멈춘 뒤 “⏺ 현재 위치를 시작으로”를 누르는 순서가 빠릅니다.</p>
+    </div>
+
+    <h2 id="sec-export">7. 9:16 쇼츠 내보내기 — 파일명·형식·실측 시간</h2>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-export-390.png" width="780" height="1688" alt="휴대폰 화면의 05 쇼츠 내보내기 패널. 출력 형식이 '자동 (권장 · MP4 · H.264 (오디오 AAC/Opus))'로 선택되어 있고, 진행률 100% 완료와 '쇼츠 내보내기 완료 · demo_16x9_30s_9x16_00m05s-00m20s.mp4 (7.01 MB)' 문구, 세로 결과 플레이어(0:00 / 0:15), 아래에 파일명 · 7.01 MB · 15.0초 · 1080×1920 · video/mp4;codecs=avc1,opus 안내가 보인다." loading="lazy" decoding="async">
+      <figcaption>휴대폰 화면의 05 쇼츠 내보내기. 15초 구간(0:05~0:20)을 Full HD 1080×1920으로 내보낸 직후. 진행률 100%, “쇼츠 내보내기 완료 · demo_16x9_30s_9x16_00m05s-00m20s.mp4 (7.01 MB)” 문구와 결과 플레이어가 나옵니다. (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+    <p>내보내기 전에 프리뷰 위쪽 드롭다운에서 해상도를 고릅니다. <strong>Full HD · 1080×1920</strong>(기본값) 또는 <strong>HD · 720×1280</strong>입니다. 05 패널의 “출력 형식 (지원 코덱 자동 감지)”은 기본이 “자동 (권장 · MP4 · H.264 (오디오 AAC/Opus))”이고, 브라우저가 지원하는 형식만 목록에 나옵니다. 이 글을 쓰며 쓴 Chromium에서는 MP4 · H.264 (오디오 AAC/Opus), WebM · VP9 + Opus, WebM · VP8 + Opus, WebM(브라우저 기본) 네 가지가 감지됐습니다.</p>
+    <ol class="steps">
+      <li><strong>형식·해상도 확인</strong> — 출력 형식을 “자동”으로 두면 브라우저가 지원하는 것 중 가장 좋은 코덱을 고릅니다. MP4가 안 되는 브라우저는 WebM으로 저장됩니다.</li>
+      <li><strong>“📱 9:16 쇼츠 내보내기”</strong> — 누르면 버튼이 “⏳ 9:16 내보내는 중…”으로 바뀌고 옆에 “중단” 버튼이 나타납니다. 진행률과 함께 “내보내는 중… 0.7초 / 15.0초 · 영상을 다시 재생하며 실시간 녹화 중이니 탭을 유지하세요.”처럼 진행 상황이 표시됩니다.</li>
+      <li><strong>결과 확인·저장</strong> — “쇼츠 내보내기 완료 · 파일명 (용량) · 아래 플레이어에서 확인한 뒤 다운로드하세요.”가 나오고 결과 플레이어와 “⬇ 쇼츠 영상 다운로드” 버튼이 생깁니다. 같은 화면의 “🖼️ 현재 프레임 9:16 PNG”는 지금 멈춰 있는 프레임을 선택 해상도의 PNG(1080×1920)로 저장합니다.</li>
+    </ol>
+    <p>파일 이름은 “원본이름_9x16_시작-끝.확장자” 규칙입니다. 0:05~0:20 구간을 내보내면 “demo_16x9_30s_9x16_00m05s-00m20s.mp4”가 되고, 결과 줄에는 “demo_16x9_30s_9x16_00m05s-00m20s.mp4 · 6.97 MB · 15.0초 · 1080×1920 · video/mp4;codecs=avc1,opus”처럼 적힙니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 5. 직접 내보내 본 결과 — 2026-12-26, Chromium 헤드리스, 자동 코덱</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">15초 구간 (1920×1080 데모 → 0:05~0:20)</th>
+            <th scope="col">3초 구간 (640×360 테스트 클립)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>파일 이름</strong></td>
+            <td>demo_16x9_30s_9x16_00m05s-00m20s.mp4</td>
+            <td>test_3s_16x9_9x16_00m00s-00m03s.mp4</td>
+          </tr>
+          <tr>
+            <td><strong>용량</strong></td>
+            <td>6.97~7.01 MB</td>
+            <td>1.42 MB</td>
+          </tr>
+          <tr>
+            <td><strong>해상도·길이</strong></td>
+            <td>1080×1920 · 15.13초</td>
+            <td>1080×1920 · 3.14초</td>
+          </tr>
+          <tr>
+            <td><strong>코덱</strong></td>
+            <td>H.264 영상 + Opus 오디오</td>
+            <td>H.264 영상 + Opus 오디오</td>
+          </tr>
+          <tr>
+            <td><strong>실제 걸린 시간</strong></td>
+            <td>15.6초(1280×900 화면) / 16.5초(390×844 화면)</td>
+            <td>약 3초</td>
+          </tr>
+          <tr>
+            <td><strong>PNG 썸네일</strong></td>
+            <td>선택 해상도 그대로 1080×1920 PNG로 저장</td>
+            <td>test_3s_16x9_9x16_thumb.png · 1080×1920 PNG</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>내보내기는 브라우저의 MediaRecorder로 화면을 실시간 녹화하는 방식입니다. 그래서 15초 구간은 실제로 15.6~16.5초, 60초 구간은 약 1분이 걸립니다. 화면에도 “짧은 클립은 몇 초, 60초 클립은 약 1분 걸립니다. 내보내는 동안 탭을 닫거나 백그라운드로 보내지 마세요.”라고 적혀 있습니다. 녹화 중에는 다른 모드 탭으로 바꾸지 못하게 막혀 있고(“쇼츠 내보내기 중에는 모드를 바꿀 수 없어요”), 완료되기 전에 멈추고 싶으면 “중단” 버튼을 누르면 됩니다. 결과물에는 제작자 정보나 워터마크가 들어가지 않습니다.</p>
+    <div class="callout">
+      <p><strong>출력 화질의 기준:</strong> 도구가 잡는 인코딩 설정은 1080×1920에서 영상 8 Mbps, 720×1280에서 5 Mbps, 오디오 128 kbps, 30fps입니다. 1080p 가로 원본을 꽉 채우기로 1.78배 키운 영상도 여기서 8 Mbps로 다시 압축됩니다.</p>
+    </div>
+
+    <h2 id="sec-karaoke">8. 카라오케 진행 바와 2줄 가사 안전 위치</h2>
+    <p>쇼츠 추출 탭의 9:16 프레임은 영상(+설정한 파티클 오버레이)만 그립니다. 가사와 카라오케 진행 바가 얹힌 9:16 영상은 <strong>🎵 음원 + 이미지 MV</strong> 탭에서 만들어야 합니다 — 비율에서 <strong>9:16 쇼츠</strong>를 고르고, ‘가사 타이포그래피 · 위치’ 패널의 ‘표현 방식’을 <strong>카라오케</strong>로 고르면 됩니다(‘카라오케 진행 바 스타일’ 칩을 눌러도 자동 전환됩니다).</p>
+    <p>카라오케 진행 바 스타일은 <strong>없음(글자만 채우기)</strong> · <strong>얇은 직선 바</strong> · <strong>글로우 도트 바</strong> · <strong>물결 · 점선 바</strong> 네 가지입니다. ‘없음’은 글자만 진행률만큼 채웁니다. 바는 현재 가사 줄의 재생 진행률에 맞춰 왼쪽에서 오른쪽으로 채워지고, 내보내는 영상에도 미리보기와 똑같이 들어갑니다.</p>
+    <h3>v3.0.1에서 달라진 것 — 바는 ‘마지막 줄’ 아래로</h3>
+    <p>가사가 길면 9:16 폭(가운데 정렬 기준 928.8px)에서 2줄로 감깁니다. 글자 크기 50일 때 한 줄에 한글 12~13자 안팎(공백 포함 15~17자)까지 들어가고, 그보다 길면 자동으로 2줄로 감깁니다. 예를 들어 “긴 하루 끝에 남은 장면을 세로로 담아 본다”는 “긴 하루 끝에 남은 장면을 / 세로로 담아 본다” 2줄이 됩니다. v3.0.1에서는 이때 진행 바가 둘째 줄을 가로지르지 않고 <strong>마지막 줄 아래</strong>로 내려갑니다. 위치는 기준선 cy 아래 <code>(줄 수−1) × px × 0.6 + px × 1.05</code>입니다(px = 글자 크기 픽셀). 1줄이면 cy + px×1.05, 2줄이면 cy + px×1.65입니다. 가사가 2줄로 감기면 진행 바와 다음 줄 미리보기도 그만큼 아래로 밀립니다.</p>
+    <h3>숫자로 보는 2줄 가사 안전 위치</h3>
+    <p>1080×1920 · 글자 크기 50이면 px = 65.9px, 줄 간격은 79.1px입니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 6. 가사 Y 위치별 2줄 가사·진행 바·다음 줄 미리보기 좌표 (1080×1920, 글자 크기 50)</caption>
+        <thead>
+          <tr>
+            <th scope="col">가사 Y 위치</th>
+            <th scope="col">기준선 cy</th>
+            <th scope="col">2줄 중심 (1줄째 / 2줄째)</th>
+            <th scope="col">진행 바</th>
+            <th scope="col">다음 줄 미리보기</th>
+            <th scope="col">바닥(1920px)까지</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>50%</strong> (중앙 프리셋)</td>
+            <td>960px</td>
+            <td>920 / 1000px</td>
+            <td>1069px</td>
+            <td>1117px</td>
+            <td class="ok">약 790px</td>
+          </tr>
+          <tr>
+            <td class="hl"><strong>78%</strong> (하단 프리셋)</td>
+            <td>1498px</td>
+            <td>1458 / 1537px</td>
+            <td>1606px</td>
+            <td>1654px</td>
+            <td class="ok"><strong>약 250px</strong></td>
+          </tr>
+          <tr>
+            <td><strong>90%</strong> (슬라이더 최대)</td>
+            <td>1728px</td>
+            <td>1689 / 1768px</td>
+            <td>1837px</td>
+            <td>1885px</td>
+            <td class="warn">약 20px</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 가사 Y 슬라이더 범위는 10~90%이고, 상단 프리셋은 22%, 중앙은 50%, 하단은 78%입니다. 수치는 2026-12-26 라이브 스크립트에서 확인했고, 실제 프리뷰 캔버스(540×960)에서 진행 바 픽셀 위치도 일치했습니다(Y 78% → 1606px, Y 90% → 1837px).</p>
+    <figure class="hero">
+      <img src="images/beatframe-karaoke-2line.png" width="1120" height="836" alt="9:16 카라오케 배치에서 2줄 가사와 진행 바 위치 비교. 왼쪽은 가사 Y 78%로 '긴 하루 끝에 남은 장면을 / 세로로 담아 본다' 2줄 가사 아래에 노란 진행 바가 있고 그 아래 다음 줄 미리보기가 들어오며, 오른쪽은 가사 Y 90%로 진행 바와 다음 줄 미리보기가 화면 맨 아래 하단 진행선 부근까지 내려온 모습이다." loading="lazy" decoding="async">
+      <figcaption>9:16 카라오케 배치에서 2줄 가사와 진행 바 위치. 왼쪽(가사 Y 78%, 하단 프리셋)은 2줄 가사·진행 바·다음 줄 미리보기가 화면 안에 여유 있게 들어오고, 오른쪽(Y 90%)은 다음 줄 미리보기가 하단 진행선 아래로 내려가 바닥에 붙습니다. (2026-12-26 실제 프리뷰 540×960 캡처)</figcaption>
+    </figure>
+    <p>9:16 프레임 맨 아래에는 영상 진행선이 하나 더 그려집니다(화면 높이의 3.2% 위, 1080×1920 기준 y≈1859px). Y 90%에서는 다음 줄 미리보기(중심 1885px)가 이 선 아래로 내려가고 화면 바닥까지 20px 남짓만 남습니다. 게다가 YouTube Shorts 앱 화면에서는 영상 아래쪽에 제목·채널명이, 오른쪽에 좋아요·댓글 버튼이 겹쳐 보입니다. 그래서 2줄 가사 + 카라오케 바에서는 <strong>가사 Y를 78%(하단 프리셋)에 두고, 그보다 아래(90% 쪽)로는 내리지 않는</strong> 편이 안전합니다.</p>
+    <div class="callout">
+      <p><strong>글자 크기를 키우면 더 내려갑니다:</strong> 글자 크기 100이면 px가 95.0px로 커져 2줄 기준 진행 바가 기준선 아래 156.8px(50일 때 108.7px), 다음 줄 미리보기가 기준선 아래 226.2px(50일 때 156.8px)에 놓입니다. 같은 Y 78%라도 글자를 키우면 바와 다음 줄이 더 아래로 내려가니, 미리보기 캔버스에서 위치를 눈으로 확인하고 내보내세요.</p>
+    </div>
+
+    <h2 id="sec-extra">9. 파티클 오버레이·9:16 썸네일·프리뷰</h2>
+    <figure class="hero">
+      <img src="images/beatframe-shorts-390-stage.png" width="780" height="1688" alt="휴대폰 화면에서 본 9:16 프리뷰 전체와 재생 바. 호수 장면이 세로 프레임을 가득 채우고, 아래 재생 버튼과 0:08.0 · 탐색 슬라이더 · 0:29 시간 표시가 보인다." loading="lazy" decoding="async">
+      <figcaption>휴대폰 화면에서 본 9:16 프리뷰 전체와 재생 바. 프리뷰는 540×960 캔버스에 실시간으로 그려지고, 재생 바에는 현재 시각(0:08.0)과 전체 길이(0:29), 탐색 슬라이더가 있습니다. (2026-12-26 라이브 캡처)</figcaption>
+    </figure>
+    <p>04 파티클 오버레이 패널은 쇼츠 추출 모드에서도 그대로 쓸 수 있습니다. <strong>없음</strong>(기본, 1픽셀도 그리지 않음) · <strong>비</strong> · <strong>보케</strong> · <strong>반짝임</strong> · <strong>비 + 보케</strong> · <strong>둘 다</strong> 중에서 고르고, 색상(프리셋 6색 또는 직접 선택), 속도, 밀도, 방향(하강·상승)을 조절합니다. 고른 오버레이는 9:16로 잘린 영상 위에 겹쳐 그려지고 내보내는 영상에도 들어갑니다. MV 모드와 같은 설정을 쓰기 때문에 MV에서 켜 둔 오버레이가 있으면 추출 화면에도 그대로 나타납니다.</p>
+    <p>결과물을 이미지로 쓸 때는 “🖼️ 현재 프레임 9:16 PNG”를 누릅니다. 멈춰 있는 프레임을 선택한 해상도(1080×1920 또는 720×1280)의 PNG로 저장하고 파일 이름은 “원본이름_9x16_thumb.png”입니다.</p>
+
+    <h2 id="sec-large">10. 대용량·HEVC .mov·무음·WebM 길이 — 막히는 영상 고치기</h2>
+    <p>영상을 넣다가 막히는 경우는 대개 네 가지입니다. 각각 화면에 뜨는 안내와 대처를 정리했습니다.</p>
+    <h3>500MiB(약 524MB)를 넘을 때</h3>
+    <p>파일 크기 한도는 500×1024×1024바이트, 약 524MB입니다. 넘으면 “파일이 너무 큽니다. 최대 500MiB (약 524MB) 이하 영상을 사용하세요.” 안내가 뜨고 첨부되지 않습니다. 4K 60초 영상은 코덱·비트레이트에 따라 500MiB를 넘기 쉽고, 긴 4K 원본도 마찬가지입니다. 이때는 ① 기기 기본 편집기나 영상 편집 앱에서 내보낼 60초 구간만 먼저 잘라내고 ② 필요하면 H.264 .mp4(1080p 이하)로 변환한 뒤 넣습니다. 이 도구는 한 번에 3분까지만 내보내니 원본 전체가 통째로 필요하지도 않습니다.</p>
+    <h3>iPhone HEVC(.mov)가 열리지 않을 때</h3>
+    <p>아이폰 기본 영상(HEVC·.mov)은 브라우저·기기에 따라 재생되지 않을 수 있습니다. 실제로 HEVC .mov를 넣었을 때 “이 영상은 브라우저에서 열 수 없어요 (오류 코드 4). iPhone HEVC(.mov) 영상은 브라우저 호환 문제로 재생되지 않을 수 있습니다. 아이폰 설정 → 카메라 → 포맷 → &quot;높은 호환성&quot;으로 바꿔 촬영하거나, PC에서 H.264 .mp4(또는 WebM)로 변환해 올려 주세요.”가 떴고, 파일 정보에는 “재생할 수 없는 코덱”이 붙었습니다. 안내대로 아이폰 <strong>설정 → 카메라 → 포맷 → 높은 호환성</strong>으로 바꿔 촬영하거나, PC에서 H.264 .mp4(또는 WebM)로 변환해 넣으세요. 영상을 서버로 보내지 않기 때문에 변환도 기기에서 직접 하셔야 합니다.</p>
+    <h3>소리가 없는 영상(무음)</h3>
+    <p>원본에 오디오 트랙이 없어도 내보내기는 됩니다. 다만 결과 파일에는 무음 오디오 트랙이 함께 들어갑니다. 소리 없는 3초 클립으로 시험했을 때 결과 파일은 H.264 영상 + Opus 오디오, 평균 음량 -91dB였습니다. 소리가 필요 없는 쇼츠라면 그대로 쓰면 되고, 음악을 붙일 생각이라면 편집 앱에서 추가하면 됩니다.</p>
+    <h3>WebM인데 길이를 읽지 못할 때</h3>
+    <p>브라우저에서 녹화한 WebM처럼 파일 안에 길이 정보가 없는 영상은 첨부 직후 “영상 길이를 측정하는 중…”으로 바뀌어 실제 길이를 재 봅니다. 길이를 읽지 못하면 “영상 길이(재생 시간)를 읽을 수 없어 구간을 정할 수 없습니다...” 안내가 뜨고 구간을 정할 수 없습니다. 이때도 H.264 .mp4(또는 WebM)로 변환해 다시 넣으면 됩니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 7. 막히는 상황 → 화면 안내 → 대처</caption>
+        <thead>
+          <tr>
+            <th scope="col">상황</th>
+            <th scope="col">화면 안내</th>
+            <th scope="col">대처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>500MiB 초과</strong></td>
+            <td>“파일이 너무 큽니다. 최대 500MiB (약 524MB) 이하 영상을 사용하세요.”</td>
+            <td>60초 구간만 먼저 잘라내거나 H.264·1080p로 변환</td>
+          </tr>
+          <tr>
+            <td><strong>HEVC .mov</strong></td>
+            <td>“이 영상은 브라우저에서 열 수 없어요 (오류 코드 4)…” · “재생할 수 없는 코덱”</td>
+            <td>아이폰 카메라 포맷을 ‘높은 호환성’으로, 또는 H.264 .mp4로 변환</td>
+          </tr>
+          <tr>
+            <td><strong>소리 없는 원본</strong></td>
+            <td>오류 없음</td>
+            <td>결과에 무음 오디오 트랙이 들어감</td>
+          </tr>
+          <tr>
+            <td><strong>길이 정보 없는 WebM</strong></td>
+            <td>“영상 길이(재생 시간)를 읽을 수 없어 구간을 정할 수 없습니다…”</td>
+            <td>H.264 .mp4로 변환해 다시 첨부</td>
+          </tr>
+          <tr>
+            <td><strong>60초 초과 구간</strong></td>
+            <td>“⚠ 권장 60초를 넘었습니다…”</td>
+            <td>60초 이하로 나눠 내보내기</td>
+          </tr>
+          <tr>
+            <td><strong>3분 초과 구간</strong></td>
+            <td>“한 번에 내보낼 수 있는 구간은 최대 3분입니다…”</td>
+            <td>구간을 나누기</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sec-next">11. 내보낸 뒤 — VISION CHECK·자막·음반 허브</h2>
+    <p>내보낸 클립은 올리기 전에 한 번 검수해 보면 좋습니다. 같은 사이트의 도구들이 앞뒤로 이어집니다.</p>
+    <ul class="tool-list">
+      <li><a href="../vision-check/">VISION CHECK — 영상 건강검진</a><span>검은 화면·정지 화면·흐림·무음·클리핑을 타임라인 마커로 짚어 주고 점수·요약 카드 PNG로 남깁니다. 사용법은 <a class="inline" href="./vision-check-guide.html">VISION CHECK 사용 가이드</a>에 있습니다.</span></li>
+      <li><a href="../subtitle-sync-editor/">자막 싱크 보정 &amp; 클리너</a><span>SRT·VTT 자막 싱크를 ±0.1초로 보정하고 자동자막 군더더기를 정리합니다. 9:16 MV 자막이 밀릴 때.</span></li>
+      <li><a href="../music/">공식 음반 허브</a><span>yunhaer.com/music/ — 곡·앨범·재생목록을 한곳에서 봅니다.</span></li>
+      <li><a href="../thumb-maker/">썸네일 제작기</a><span>1280×720 썸네일을 배경 사진·글자·프레임으로 만들고 PNG·WebP·JPG로 저장합니다.</span></li>
+      <li><a href="../ai-audio-mastering/">AI 음원 1분 로컬 마스터링</a><span>EQ·리미터로 음원을 다듬고 WAV로 저장합니다. 음량·클리핑을 먼저 손보고 싶을 때.</span></li>
+      <li><a href="./getting-started.html">yunhaer.com 무료 웹도구 200% 활용 가이드</a><span>상황별 도구 고르기와 작업 순서를 한 번에.</span></li>
+    </ul>
+
+    <h2 id="sec-limits">12. 한계와 체크리스트</h2>
+    <p>이 도구는 브라우저 안에서 실시간으로 녹화하는 참고용 클립 추출기입니다. 아래 한계를 알고 쓰면 헛걸음이 줄어듭니다.</p>
+    <ul>
+      <li><strong>실시간 녹화입니다.</strong> 구간 길이만큼 시간이 걸리고, 그동안 탭을 닫거나 백그라운드로 보내면 중단될 수 있습니다.</li>
+      <li><strong>확대로 생기는 흐림은 되돌릴 수 없습니다.</strong> 1080p 이하 가로 원본을 꽉 채우기로 키우면 원본보다 부드러워집니다.</li>
+      <li><strong>결과는 페이지 메모리에만 있습니다.</strong> 새로고침하거나 닫으면 사라지니 내보낸 파일은 바로 내려받아 보관하세요.</li>
+      <li><strong>한 번에 최대 3분, 60초 이하 권장</strong>입니다. 최소 구간은 0.2초입니다.</li>
+      <li><strong>브라우저·코덱에 따라 출력 형식이 달라집니다.</strong> 크롬·엣지 계열은 MP4(H.264 + Opus), 그 밖은 WebM(VP9·VP8 + Opus)이 될 수 있습니다.</li>
+      <li><strong>가사·카라오케 바는 이 탭에 없습니다.</strong> MV 탭의 9:16 결과에서 얹힙니다.</li>
+      <li><strong>저작권은 이용자 책임입니다.</strong> 타인의 영상(방송·드라마·타 채널 영상 등)을 무단으로 잘라 올리면 저작권 침해가 될 수 있습니다. 본인이 촬영했거나 이용 허락을 받은 영상에만 쓰세요.</li>
+      <li><strong>화면 문구와 수치는 업데이트로 바뀔 수 있습니다.</strong> 이 글은 2026-12-26 라이브 페이지(BEAT FRAME v3.0.1, 화면 표기 v3.0) 기준입니다.</li>
+    </ul>
+    <p>내보내기 전에 아래 체크리스트를 한 번 훑어보세요.</p>
+    <ul class="check">
+      <li>4K 가로 원본인가요? → 꽉 채우기 / 1080p 이하인가요? → 배경 블러</li>
+      <li>9:16으로 남는 가로 폭(31.6%) 안에 피사체가 들어오나요? → 크롭 X로 맞추기</li>
+      <li>구간이 60초 이하인가요? (최대 3분, 최소 0.2초)</li>
+      <li>500MiB 이하의 MP4(H.264)·WebM·MOV 파일인가요?</li>
+      <li>내보내는 동안 탭을 닫지 않았나요?</li>
+      <li>내려받은 파일을 열어 길이·해상도(1080×1920)를 확인했나요?</li>
+      <li>2줄 가사 + 카라오케 바라면 가사 Y가 78% 이하인가요?</li>
+      <li>업로드 전에 VISION CHECK로 검수해 봤나요?</li>
+    </ul>
+
+    <h2 id="sec-faq">13. 자주 묻는 질문 (FAQ)</h2>
+    <details class="faq">
+      <summary>Q. 가로 영상을 세로로 잘라도 화질이 괜찮나요?</summary>
+      <p>A. 원본 해상도에 따라 다릅니다. 4K(3840×2160) 가로 원본은 가운데 1215×2160을 떼어 1080×1920로 0.89배 축소하므로 화질 손실이 없습니다. 1080p 원본은 607.5×1080을 1.78배, 720p는 2.67배 확대하므로 흐려질 수 있습니다. 1080p 이하는 배경 블러를 쓰세요.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 꽉 채우기와 배경 블러 중 뭘 골라야 하나요?</summary>
+      <p>A. 4K 가로 원본·9:16 세로 원본은 꽉 채우기, 1080p 이하 가로 원본은 배경 블러를 권합니다. 배경 블러는 원본 16:9 띠를 확대하지 않고 가운데에 두고 위아래를 흐린 배경으로 채워 피사체가 잘리지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 9:16으로 자르면 가로가 얼마나 남나요?</summary>
+      <p>A. 16:9에서 세로를 꽉 채우면 가로의 31.6%만 남습니다(좌우 68.4%가 잘림). 1080p면 1920px 중 607.5px, 4K면 3840px 중 1215px입니다. 크롭 X(0~100)로 남길 위치를 고릅니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 60초가 넘는 구간도 내보낼 수 있나요?</summary>
+      <p>A. 네. 60초를 넘으면 경고가 표시되지만 한 번에 최대 3분(180.5초)까지 내보낼 수 있습니다. 3분을 넘으면 “한 번에 내보낼 수 있는 구간은 최대 3분입니다” 안내가 뜨고 시작되지 않습니다. 최소 구간은 0.2초입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. MP4로 저장되나요?</summary>
+      <p>A. 브라우저가 지원하는 코덱을 자동으로 고릅니다. MP4(H.264)를 지원하는 브라우저(크롬·엣지 최신 등)는 MP4, 지원하지 않으면 WebM(VP9·VP8 + Opus)으로 저장됩니다. 브라우저에 따라 MP4의 오디오가 AAC 대신 Opus로 들어갈 수 있어 일부 기기·편집 앱 호환이 다를 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 아이폰 HEVC(.mov) 영상이 열리지 않아요.</summary>
+      <p>A. 브라우저·기기에 따라 재생되지 않을 수 있습니다. 아이폰 설정 → 카메라 → 포맷 → “높은 호환성”으로 바꿔 촬영하거나 PC에서 H.264 .mp4(또는 WebM)로 변환해 넣으세요. 영상을 서버로 보내지 않으므로 변환도 기기에서 직접 하셔야 합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 500MiB가 넘는 영상은 넣을 수 없나요?</summary>
+      <p>A. “최대 500MiB (약 524MB)”까지입니다. 60초 구간만 먼저 잘라내거나 H.264·1080p로 변환한 뒤 넣으세요.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 쇼츠 추출 모드에서 가사도 얹히나요?</summary>
+      <p>A. 아니요. 이 탭은 잘린 영상(+파티클 오버레이)만 그립니다. 가사·카라오케 진행 바가 있는 9:16 영상은 🎵 음원 + 이미지 MV 탭에서 비율 9:16 쇼츠로 만드세요.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 카라오케 진행 바가 2줄 가사와 겹치지 않나요?</summary>
+      <p>A. v3.0.1에서는 줄 수를 반영해 바를 마지막 줄 아래로 내립니다(글자 크기 50 기준 2줄이면 기준선 아래 108.7px). 다만 가사 Y를 90%까지 내리면 바(1837px)와 다음 줄 미리보기(1885px)가 화면 맨 아래로 붙으니, Y 78%(하단 프리셋) 이하를 권합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 내보내는 동안 다른 모드로 바꿔도 되나요?</summary>
+      <p>A. 안 됩니다. 내보내는 동안 탭을 닫거나 백그라운드로 보내지 마세요. 모드 전환도 “쇼츠 내보내기 중에는 모드를 바꿀 수 없어요”로 막힙니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 원본 영상은 서버로 올라가나요?</summary>
+      <p>A. 아니요. 100% 브라우저 로컬에서 처리되고 업로드 0바이트입니다. 페이지를 닫으면 메모리에서 사라지니 내보낸 파일은 먼저 저장하세요.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">14. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-26</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 26일 기준으로 작성했습니다. <strong>본 글 작성자는 영상 제작·미디어·법률 분야의 전문가가 아닌 비전문가이며</strong>, yunhaer.com의 모든 도구와 글은 <strong>일반 정보·참고용</strong>입니다.</p>
+      <p>BEAT FRAME은 비전문가가 제작한 브라우저 로컬 처리 기반의 참고용 MV·쇼츠 제작 도구이며, 전문 영상 편집·인코딩 소프트웨어를 대체하지 않습니다. YouTube·Google과 무관하며 어떤 보증도 하지 않습니다. 브라우저 종류·버전과 코덱 지원 여부가 바뀌면 재생·녹화·내보내기 결과(형식·용량·소요 시간)가 달라질 수 있습니다. 이 글의 수치는 2026-12-26 라이브 페이지에서 직접 캡처·내보내기로 확인한 값입니다.</p>
+      <p>입력한 영상·음원의 저작권 확인과 결과물의 게시·상업적 이용 책임은 이용자 본인에게 있습니다. 타인의 영상(방송·드라마·타 채널 영상 등)을 무단으로 잘라 사용하지 마세요.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>도구의 기능·버튼 이름·수치·제한 사항은 2026년 12월 26일 현재 <a href="../audio-reactive-mv-studio/">BEAT FRAME 도구 페이지</a>와 내장 스크립트, 직접 캡처·내보내기 결과를 기준으로 정리했습니다. 아래 링크는 모두 정상 접속을 확인했습니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../audio-reactive-mv-studio/" rel="noopener">BEAT FRAME 도구</a>
+        <a href="../vision-check/" rel="noopener">VISION CHECK 도구</a>
+        <a href="./vision-check-guide.html">VISION CHECK 사용 가이드</a>
+        <a href="./">블로그</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://support.google.com/youtube/answer/10059070?hl=ko" rel="noopener" target="_blank">YouTube 고객센터 — YouTube Shorts 제작 시작하기</a>
+        <a href="https://support.google.com/youtube/answer/1722171?hl=ko" rel="noopener" target="_blank">YouTube 고객센터 — YouTube 권장 업로드 인코딩 설정</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder" rel="noopener" target="_blank">MDN — MediaRecorder</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream" rel="noopener" target="_blank">MDN — HTMLCanvasElement.captureStream()</a>
+        <a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API" rel="noopener" target="_blank">MDN — Web Audio API</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" rel="noopener" target="_blank">MDN — Canvas API</a>
+        <a href="https://www.w3.org/TR/mediacapture-streams/" rel="noopener" target="_blank">W3C — Media Capture and Streams</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="../audio-reactive-mv-studio/">BEAT FRAME 바로 가기 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
