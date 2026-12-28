@@ -15,7 +15,7 @@
 | 구독 좀비 & 커피값 미래 영수증 생성기 | https://yunhaer.com/sub-zombie-receipt/ |
 | 물린 주식 현실 자각 탈출 카드 | https://yunhaer.com/stock-reality-card/ |
 | 인생 선택 저울 — 전세 vs 월세 · 신차 vs 중고차 · 예금 vs 배당 ETF | https://yunhaer.com/life-choice-scale/ |
-| 계약서 독소조항 로컬 형광펜 스캐너 | https://yunhaer.com/contract-clause-scanner/ |
+| 계약서·약관 독소조항 X-ray(정밀 점검) — 5종 유형·109개 규칙·PDF/사진 로컬 판독·리포트 | https://yunhaer.com/contract-clause-scanner/ |
 | 경조사비 현실 판독기 & 봉투·카톡 문구 영수증 | https://yunhaer.com/event-money-receipt/ |
 | 감성 믹스 노이즈 뽀모도로 룸 | https://yunhaer.com/rain-pomodoro-room/ |
 | AI 음원 1분 로컬 마스터링 스튜디오 (7밴드 EQ·De-Harsh·리미터·WAV 저장·프롬프트) | https://yunhaer.com/ai-audio-mastering/ |
