@@ -173,7 +173,7 @@ h1{margin:0; font-size:clamp(1.9rem,4.4vw,2.6rem); font-weight:900; letter-spaci
 </li>
 </ul>
 <div class="search">
-<svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><input id="q" type="search" placeholder="제목·경로로 찾기 (예: PDF, 양도세, 쇼츠)" aria-label="사이트맵 검색" autocomplete="off"><button id="q-clear" type="button" hidden="hidden">지우기</button>
+<svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><input id="q" type="search" placeholder="제목·경로로 찾기 (예: PDF, 쇼츠, 부동산)" aria-label="사이트맵 검색" autocomplete="off"><button id="q-clear" type="button" hidden="hidden">지우기</button>
 </div>
 <p id="q-status" class="q-status" aria-live="polite"></p></section><nav class="chips" aria-label="분류 바로가기"><a class="chip g-main" href="#main"><span class="dot"></span>주요 페이지 <b>· 6</b></a><a class="chip g-music" href="#music"><span class="dot"></span>공식 음반 허브 <b>· 1</b></a><a class="chip g-blog" href="#blog"><span class="dot"></span>블로그 <b>· 25</b></a><a class="chip g-media" href="#media"><span class="dot"></span>영상·오디오·이미지 <b>· 8</b></a><a class="chip g-docs" href="#docs"><span class="dot"></span>문서·보안·생산성 <b>· 8</b></a><a class="chip g-money" href="#money"><span class="dot"></span>돈·세금·부동산 계산 <b>· 16</b></a><a class="chip g-life" href="#life"><span class="dot"></span>생활·놀이 <b>· 7</b></a></nav><div id="groups">
 <section class="group g-main" id="main"><div class="group-head">
@@ -311,15 +311,19 @@ h1{margin:0; font-size:clamp(1.9rem,4.4vw,2.6rem); font-weight:900; letter-spaci
   var clear = document.getElementById('q-clear');
   var status = document.getElementById('q-status');
   if (!q || !clear || !status) return;
-  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item')).map(function(li){
+    var g = li.closest('.group');
+    var h = g ? g.querySelector('h2') : null;
+    return { el: li, text: (li.textContent + ' ' + (h ? h.textContent : '')).toLowerCase() };
+  });
   var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
   function apply(){
     var v = q.value.trim().toLowerCase();
     clear.hidden = !v;
     var shown = 0;
-    items.forEach(function(li){
-      var ok = !v || li.textContent.toLowerCase().indexOf(v) !== -1;
-      li.hidden = !ok;
+    items.forEach(function(o){
+      var ok = !v || o.text.indexOf(v) !== -1;
+      o.el.hidden = !ok;
       if (ok) shown++;
     });
     groups.forEach(function(g){
