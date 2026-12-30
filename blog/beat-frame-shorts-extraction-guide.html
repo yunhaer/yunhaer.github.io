@@ -160,6 +160,15 @@
   .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
+  /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
+  .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
+  @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
+
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
   details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
@@ -241,6 +250,11 @@
     <h1>가로 영상을 9:16 쇼츠로 자르기 — BEAT FRAME 영상 → 쇼츠 추출 실전 가이드</h1>
     <p class="lead">가로로 찍거나 만든 16:9 영상에서 세로 9:16 쇼츠로 쓸 구간만 잘라내고 싶을 때, 결과 화질을 좌우하는 건 편집 기술보다 <strong>원본 해상도</strong>와 <strong>배치 방식</strong>입니다. 4K 가로 원본은 가운데를 떼어내도 해상도가 남지만, 1080p·720p 가로 원본을 꽉 채워 자르면 확대가 일어나 흐려질 수 있습니다. yunhaer.com의 무료 도구 <strong>BEAT FRAME(오디오 반응형 MV·쇼츠 스튜디오) v3.0.1</strong>에 붙은 <strong>📱 영상 → 9:16 쇼츠 추출</strong> 탭을 직접 열어 내보내기까지 해 보며 배치·크롭·구간·한도를 정리했습니다.</p>
   </header>
+
+  <div class="tool-cta">
+    <a class="cta-btn" href="../audio-reactive-mv-studio/">BEAT FRAME 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
 
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>

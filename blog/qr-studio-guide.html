@@ -153,6 +153,24 @@
   .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
+  /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
+  .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
+  @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
+
+  /* tool card link */
+  .tool-card{ display:flex; align-items:center; gap:12px; margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-card:hover{ border-color:var(--brand); text-decoration:none; }
+  .tool-card-body{ flex:1; min-width:0; }
+  .tool-card-kicker{ display:block; font-size:.94rem; font-weight:800; color:var(--text); letter-spacing:-.01em; }
+  .tool-card-url{ display:block; margin-top:2px; font-size:.82rem; font-weight:700; color:var(--brand); overflow-wrap:anywhere; }
+  .tool-card-desc{ display:block; margin-top:2px; font-size:.8rem; color:var(--muted); }
+  .tool-card-arrow{ flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--brand-soft); color:var(--brand); font-weight:850; font-size:1rem; }
+
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
   details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
@@ -234,6 +252,11 @@
     <h1>무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법</h1>
     <p class="lead">매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만들 수 있습니다. 링크·와이파이·명함 내용을 QR 안에 직접 담아 유효기간이 없고, 주소와 로고는 서버로 보내지 않고 브라우저 안에서만 그립니다.</p>
   </header>
+
+  <div class="tool-cta">
+    <a class="cta-btn" href="../qr-studio/">QR 코드 스튜디오 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
 
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>
@@ -346,9 +369,14 @@
       <li><strong>대비 확인하고 저장</strong> — 512·1024·2048px 중에 골라 PNG 또는 SVG로 받습니다.</li>
     </ol>
 
-    <div class="callout">
-      <p><strong>도구 주소:</strong> <a class="inline" href="../qr-studio/">https://yunhaer.com/qr-studio/</a> — 설치·회원가입 없이 브라우저에서 바로 열립니다.</p>
-    </div>
+    <a class="tool-card" href="../qr-studio/">
+      <span class="tool-card-body">
+        <span class="tool-card-kicker">QR 코드 스튜디오 바로 열기</span>
+        <span class="tool-card-url">https://yunhaer.com/qr-studio/</span>
+        <span class="tool-card-desc">설치·회원가입 없이 브라우저에서 바로 열립니다. 무료 · 서버 전송 0</span>
+      </span>
+      <span class="tool-card-arrow" aria-hidden="true">→</span>
+    </a>
 
     <figure class="hero">
       <img src="images/qr-studio-result-url.jpg" width="688" height="1366" alt="무료 QR 코드 만들기 화면 — yunhaer.com 주소를 오션 테마로 만든 링크 QR, 버전 2·25×25 모듈, 대비 5.17:1 양호 배지와 1024px PNG 저장 버튼" loading="lazy" decoding="async">

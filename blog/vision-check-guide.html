@@ -148,6 +148,15 @@
   .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
+  /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
+  .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
+  @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
+
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
   details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
@@ -229,6 +238,11 @@
     <h1>유튜브에 올리기 전, 검은 화면·멈춘 장면·무음 구간 — VISION CHECK 영상 검수 사용법</h1>
     <p class="lead">영상 편집을 끝내고 업로드 버튼만 남겨 두었을 때, 전체를 처음부터 다시 보며 검수하는 건 생각보다 시간이 많이 듭니다. 검은 화면이 몇 초 끼었는지, 어디가 뚝 멈췄는지, 소리가 빠진 구간이 있는지 일일이 찾아 헤매기보다, 의심 구간을 타임라인에 표시해 주는 도구가 있으면 편합니다. yunhaer.com의 무료 도구 <strong>VISION CHECK(영상 건강검진)</strong>가 MP4·WebM·MOV 영상을 서버에 올리지 않고 브라우저 안에서 그 검사를 합니다.</p>
   </header>
+
+  <div class="tool-cta">
+    <a class="cta-btn" href="../vision-check/">VISION CHECK 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
 
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>

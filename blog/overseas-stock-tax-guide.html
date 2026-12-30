@@ -156,10 +156,13 @@
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
   /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
   .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.9rem; line-height:1.5; box-shadow:var(--shadow); }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
   .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
   @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
 
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
@@ -234,6 +237,11 @@
     <h1>미국주식 양도소득세 22% 계산·절세 가이드 — 연 250만 원 공제부터 2026년 RIA까지</h1>
     <p class="lead">미국주식을 팔아 연간 250만 원을 넘는 차익을 내면 다음 해 5월에 양도소득세를 신고·납부해야 합니다. 해외주식(미국 등) 양도차익은 근로·사업·배당 등 다른 소득과 합산하지 않고, 같은 해 해외주식 및 과세대상 국내주식(대주주 양도분·소액주주 장외거래·비상장주식)과 손익통산한 뒤 국내·해외 합산 기본공제 250만 원을 뺀 과세표준에 20% + 지방소득세 2% = 22% 단일세율로 과세합니다. 이 글에서는 세금 계산 구조부터 연간 실현손익별 세금 비교표, 손익통산·연도 분산 매도의 전·후 비교, 2026년 한시 국내시장복귀계좌(RIA) 절세 요건, yunhaer.com 주식 계산기의 <strong>양도소득세</strong> 탭 사용 순서까지 2026년 12월 22일 기준으로 정리했습니다.</p>
   </header>
+
+  <div class="tool-cta">
+    <a class="cta-btn" href="https://yunhaer.com/stock-calc/#tax" rel="noopener">주식 계산기 양도소득세 탭 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
 
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>
@@ -498,6 +506,7 @@
 
   <nav class="back-row" aria-label="이전·다음 이동">
     <a href="./">← 블로그 목록으로</a>
+    <a href="https://yunhaer.com/stock-calc/#tax" rel="noopener">주식 계산기 양도소득세 탭 바로 가기 →</a>
     <a href="../">도구 모음으로 →</a>
   </nav>
 

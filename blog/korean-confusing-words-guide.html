@@ -183,10 +183,13 @@
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
   /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
   .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.9rem; line-height:1.5; box-shadow:var(--shadow); }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
   .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
   @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
 
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
@@ -277,6 +280,11 @@
     <p class="lead">자주 틀리는 맞춤법과 헷갈리는 우리말은 유형이 정해져 있습니다. 이 글에서는 직장인·일상에서 가장 자주 틀리는 맞춤법 10가지(안 돼·며칠·붙여넣기·헷갈리다·역할·금세·설렘·바람·웬만하면·어떡해)와 문맥을 봐야 하는 헷갈리는 말 10쌍(다르다/틀리다부터 결재/결제, 로서/로써, 든/던까지), 은근히 많이 틀리는 기초 띄어쓰기 7원칙을 <strong>국립국어원 한글 맞춤법·표준국어대사전 최신 기준</strong>으로 2026년 12월 22일 기준으로 정리했습니다. 브라우저에서 설치 없이 쓰는 무료 <strong>우리말 톡톡 교정기</strong>의 문장 교정·헷갈림 사전 활용법과 솔직한 한계까지 한 번에 확인하세요.</p>
   </header>
 
+  <div class="tool-cta">
+    <a class="cta-btn" href="../korean-fix-studio/">우리말 톡톡 교정기 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
+
   <figure class="hero">
     <img src="images/korean-confusing-words-guide.png" alt="펼친 공책 위에 놓인 돋보기와 빨간·파랑 연필, 청록 형광펜, 붙임 메모가 놓인 책상 일러스트" width="1344" height="756" decoding="async">
     <figcaption>맞춤법은 ‘소리·형태·준말’ 세 갈래로, 헷갈리는 말은 ‘문맥’으로 구분하면 훨씬 쉬워집니다.</figcaption>
@@ -285,7 +293,7 @@
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>
     <ol>
-      <li><a href="#summary">3줄 핵심 요약과 바로 가기</a></li>
+      <li><a href="#summary">3줄 핵심 요약</a></li>
       <li><a href="#sec-1">자주 틀리는 맞춤법 Top 10</a></li>
       <li><a href="#sec-2">문맥을 봐야 하는 헷갈리는 말 10쌍 비교표</a></li>
       <li><a href="#sec-3">은근히 많이 틀리는 기초 띄어쓰기 7원칙</a></li>
@@ -304,9 +312,6 @@
         <li>다르다/틀리다, 결재/결제, 로서/로써처럼 소리가 비슷해도 뜻이 다른 말 10쌍은 <strong>문맥</strong>으로 고릅니다. 표의 쓰임·예문과 1줄 암기 팁으로 정리했습니다.</li>
         <li>띄어쓰기는 <strong>할 수 있다·것 같다·할 때·수밖에·만큼/대로/뿐·안 된·한 번/한번</strong> 7가지만 기억해도 반복 실수가 크게 줄고, <a class="inline" href="../korean-fix-studio/">우리말 톡톡 교정기</a>로 브라우저에서 바로 점검할 수 있습니다.</li>
       </ol>
-      <div class="cta-row">
-        <a class="cta-btn" href="../korean-fix-studio/">우리말 톡톡 교정기 바로 열기 →</a>
-      </div>
     </section>
 
     <h2 id="sec-1">1. 직장인·일상에서 제일 자주 틀리는 맞춤법 Top 10</h2>
@@ -526,6 +531,7 @@
 
   <nav class="back-row" aria-label="이전·다음 이동">
     <a href="./">← 블로그 목록으로</a>
+    <a href="../korean-fix-studio/">우리말 톡톡 교정기 바로 가기 →</a>
     <a href="../">도구 모음으로 →</a>
   </nav>
 

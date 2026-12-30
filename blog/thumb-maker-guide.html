@@ -155,6 +155,24 @@
   .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
   .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
 
+  /* CTA */
+  .tool-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-cta .cta-note{ font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .cta-row{ margin:16px 0 6px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cta-btn{ display:inline-block; padding:12px 18px; border-radius:12px; background:var(--brand); color:#fff !important; font-weight:800; font-size:.92rem; line-height:1.5; letter-spacing:-.01em; box-shadow:var(--shadow); }
+  .cta-btn:hover{ filter:brightness(1.06); text-decoration:none; }
+  @media (prefers-color-scheme: dark){ .cta-btn{ color:#081020 !important; } }
+  @media (max-width:560px){ .tool-cta{ padding:12px 14px; } .tool-cta .cta-btn{ flex:1 1 100%; text-align:center; } }
+
+  /* tool card link */
+  .tool-card{ display:flex; align-items:center; gap:12px; margin:16px 0; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .tool-card:hover{ border-color:var(--brand); text-decoration:none; }
+  .tool-card-body{ flex:1; min-width:0; }
+  .tool-card-kicker{ display:block; font-size:.94rem; font-weight:800; color:var(--text); letter-spacing:-.01em; }
+  .tool-card-url{ display:block; margin-top:2px; font-size:.82rem; font-weight:700; color:var(--brand); overflow-wrap:anywhere; }
+  .tool-card-desc{ display:block; margin-top:2px; font-size:.8rem; color:var(--muted); }
+  .tool-card-arrow{ flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--brand-soft); color:var(--brand); font-weight:850; font-size:1rem; }
+
   /* faq */
   details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
   details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
@@ -236,6 +254,11 @@
     <h1>유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법</h1>
     <p class="lead">유튜브에 영상을 올리기 전, 썸네일 하나 때문에 포토샵을 켜셨나요? 1280×720 크기를 맞추고, 폰트를 찾고, 외곽선을 넣느라 시간이 금방 갑니다. yunhaer.com의 <strong>썸네일 제작기</strong>는 사이즈 프리셋을 고르고 글자만 바꾸면 끝나는 무료 도구입니다. 사진과 글자는 서버로 전송되지 않고 기기 안에서만 합성됩니다.</p>
   </header>
+
+  <div class="tool-cta">
+    <a class="cta-btn" href="../thumb-maker/">썸네일 제작기 바로 열기 →</a>
+    <span class="cta-note">무료 · 설치 없음 · 서버 전송 0</span>
+  </div>
 
   <nav class="toc" aria-label="목차">
     <strong>이 글에서 다루는 내용</strong>
@@ -388,9 +411,14 @@
       <li><strong>저장 형식 골라 내려받기</strong> — 저장 탭에서 PNG·WebP·JPG를 골라 내려받습니다.</li>
     </ol>
 
-    <div class="callout">
-      <p><strong>도구 주소:</strong> <a class="inline" href="../thumb-maker/">https://yunhaer.com/thumb-maker/</a> — 설치·회원가입 없이 브라우저에서 바로 열립니다.</p>
-    </div>
+    <a class="tool-card" href="../thumb-maker/">
+      <span class="tool-card-body">
+        <span class="tool-card-kicker">썸네일 제작기 바로 열기</span>
+        <span class="tool-card-url">https://yunhaer.com/thumb-maker/</span>
+        <span class="tool-card-desc">설치·회원가입 없이 브라우저에서 바로 열립니다. 무료 · 서버 전송 0</span>
+      </span>
+      <span class="tool-card-arrow" aria-hidden="true">→</span>
+    </a>
 
     <figure class="hero">
       <img src="images/thumb-maker-edit-canvas.jpg" width="716" height="779" alt="썸네일 제작기에서 유튜브 16:9 1280×720 프리셋을 고르고 IT 테크 템플릿에 썸네일 10초 완성 제목과 부제 배지를 얹은 편집 화면" loading="lazy" decoding="async">
