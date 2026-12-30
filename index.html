@@ -28,12 +28,43 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "YUNHAER 무료 웹도구",
-  "url": "https://yunhaer.com/",
-  "inLanguage": "ko-KR",
-  "description": "주식·부동산·세금·급여·사업 계산과 구독 좀비 미래 영수증·물린 주식 현실 자각 카드·인생 선택 저울, 계약서 독소조항 스캐너·경조사비 판독기·빗소리 뽀모도로 룸, 무업로드 오디오 반응형 가사 MV·쇼츠 스튜디오, 증거 PDF 패키지 스튜디오(호증 번호·모자이크·SHA-256 무결성 해시), 맞춤법·기초 띄어쓰기·헷갈리는 말 사전 45쌍을 오프라인 규칙으로 교정하는 우리말 톡톡 교정기, 진짜 삭제 PDF 먹칠·메타데이터 소거 & 포렌식 검증기, 유튜브 업로드 전 영상 건강검진 VISION CHECK, 이미지·PDF 변환을 회원가입 없이 브라우저에서 쓰는 무료 웹도구 모음",
-  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yunhaer.com/#website",
+      "name": "YUNHAER 무료 웹도구",
+      "url": "https://yunhaer.com/",
+      "inLanguage": "ko-KR",
+      "description": "주식·부동산·세금·급여·사업 계산과 구독 좀비 미래 영수증·물린 주식 현실 자각 카드·인생 선택 저울, 계약서 독소조항 스캐너·경조사비 판독기·빗소리 뽀모도로 룸, 무업로드 오디오 반응형 가사 MV·쇼츠 스튜디오, 증거 PDF 패키지 스튜디오(호증 번호·모자이크·SHA-256 무결성 해시), 맞춤법·기초 띄어쓰기·헷갈리는 말 사전 45쌍을 오프라인 규칙으로 교정하는 우리말 톡톡 교정기, 진짜 삭제 PDF 먹칠·메타데이터 소거 & 포렌식 검증기, 유튜브 업로드 전 영상 건강검진 VISION CHECK, 이미지·PDF 변환을 회원가입 없이 브라우저에서 쓰는 무료 웹도구 모음",
+      "publisher": { "@id": "https://yunhaer.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://yunhaer.com/#organization",
+      "name": "YUNHAER",
+      "alternateName": "윤해르",
+      "url": "https://yunhaer.com/",
+      "logo": { "@type": "ImageObject", "url": "https://yunhaer.com/og-image.png" },
+      "email": "contact@yunhaer.com",
+      "sameAs": ["https://www.youtube.com/@yunhaer", "https://blog.yunhaer.com/", "https://blog.naver.com/yunhaer", "https://github.com/yunhaer"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://yunhaer.com/#person",
+      "name": "윤해르",
+      "alternateName": "YUNHAER",
+      "url": "https://yunhaer.com/",
+      "sameAs": ["https://www.youtube.com/@yunhaer", "https://blog.yunhaer.com/", "https://blog.naver.com/yunhaer", "https://github.com/yunhaer"]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://yunhaer.com/#musicgroup",
+      "name": "윤해르",
+      "alternateName": "YUNHAER",
+      "url": "https://www.youtube.com/@yunhaer",
+      "sameAs": ["https://www.youtube.com/@yunhaer", "https://blog.yunhaer.com/", "https://blog.naver.com/yunhaer", "https://github.com/yunhaer"]
+    }
+  ]
 }
 </script>
 <script>try{var t=localStorage.getItem('yunhaer_hub_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -966,6 +997,14 @@
         <p>음악과 생활 글을 짧게 전하는 티스토리 브리지 블로그.</p>
         <a class="media-go" href="https://blog.yunhaer.com/" target="_blank" rel="noopener">티스토리 가기 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
       </div>
+      <div class="media-card">
+        <div class="media-head">
+          <span class="media-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg></span>
+          <div><h3>네이버 블로그</h3><p>blog.naver.com/yunhaer — 음악·웹도구 소식</p></div>
+        </div>
+        <p>음악·앨범 소식과 무료 웹도구 안내를 전하는 네이버 공식 블로그.</p>
+        <a class="media-go" href="https://blog.naver.com/yunhaer" target="_blank" rel="noopener">네이버 블로그 가기 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -986,7 +1025,7 @@
   <div class="wrap">
     <div class="lines">
       <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
-      <span><a href="./blog/">블로그</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./sitemap.html">사이트맵</a></span>
+      <span><a href="./blog/">블로그</a> · <a href="https://blog.naver.com/yunhaer" target="_blank" rel="noopener">네이버 블로그</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./sitemap.html">사이트맵</a></span>
     </div>
     <nav class="policy" aria-label="소개·약관·정책·문의">
 <a href="./about.html">소개</a> ·

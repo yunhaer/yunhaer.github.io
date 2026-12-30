@@ -31,20 +31,28 @@
       "name": "음반 | 윤해르 (YUNHAER)",
       "description": "윤해르(YUNHAER) 공식 음반 허브 — 2집 『무심(無心) — 마음이 머무는 자리』와 1집 『밤을 건너는 노래들』, 기타 공개곡.",
       "inLanguage": "ko-KR",
-      "isPartOf": { "@type": "WebSite", "name": "YUNHAER", "url": "https://yunhaer.com/" }
+      "isPartOf": { "@type": "WebSite", "@id": "https://yunhaer.com/#website", "name": "YUNHAER", "url": "https://yunhaer.com/" }
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://yunhaer.com/#musicgroup",
+      "name": "윤해르",
+      "alternateName": "YUNHAER",
+      "url": "https://www.youtube.com/@yunhaer",
+      "sameAs": ["https://www.youtube.com/@yunhaer", "https://blog.yunhaer.com/", "https://blog.naver.com/yunhaer", "https://github.com/yunhaer"]
     },
     {
       "@type": "MusicAlbum",
       "name": "무심(無心) — 마음이 머무는 자리",
       "numTracks": 10,
-      "byArtist": { "@type": "MusicGroup", "name": "윤해르", "url": "https://www.youtube.com/@yunhaer" },
+      "byArtist": { "@id": "https://yunhaer.com/#musicgroup" },
       "url": "https://youtu.be/xaSDPpJAIK0"
     },
     {
       "@type": "MusicAlbum",
       "name": "밤을 건너는 노래들",
       "numTracks": 10,
-      "byArtist": { "@type": "MusicGroup", "name": "윤해르", "url": "https://www.youtube.com/@yunhaer" },
+      "byArtist": { "@id": "https://yunhaer.com/#musicgroup" },
       "url": "https://youtu.be/9WkzcTVpe4g"
     }
   ]
@@ -577,6 +585,7 @@
         <div class="contact-links">
           <a href="https://yunhaer.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>웹도구 <span>yunhaer.com</span></a>
           <a href="https://blog.yunhaer.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>블로그 <span>blog.yunhaer.com</span></a>
+          <a href="https://blog.naver.com/yunhaer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>네이버 블로그 <span>blog.naver.com/yunhaer</span></a>
           <a href="https://www.youtube.com/@yunhaer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg>유튜브 <span>@yunhaer</span></a>
         </div>
       </div>
@@ -588,7 +597,7 @@
   <div class="wrap">
     <div class="lines">
       <span>© 2026 윤해르 (YUNHAER) · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
-      <span><a href="https://yunhaer.com/">yunhaer.com</a> · <a href="https://blog.yunhaer.com/">blog.yunhaer.com</a> · <a href="https://www.youtube.com/@yunhaer" target="_blank" rel="noopener">@yunhaer</a></span>
+      <span><a href="https://yunhaer.com/">yunhaer.com</a> · <a href="https://blog.yunhaer.com/">blog.yunhaer.com</a> · <a href="https://blog.naver.com/yunhaer" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@yunhaer" target="_blank" rel="noopener">@yunhaer</a></span>
     </div>
   </div>
 </footer>
