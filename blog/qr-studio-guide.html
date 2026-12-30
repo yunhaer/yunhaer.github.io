@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법 | YUNHAER 블로그</title>
+<meta name="description" content="매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만드는 도구 QR 코드 스튜디오. 링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트 지원, 대비 점검, PNG·SVG 저장과 실측값을 2026년 12월 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/qr-studio-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법">
+<meta property="og:description" content="매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만드는 도구 QR 코드 스튜디오. 링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트 지원, 대비 점검, PNG·SVG 저장과 실측값을 2026년 12월 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/qr-studio-guide.html">
+<meta property="og:image" content="https://yunhaer.com/blog/images/qr-studio-cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:section" content="웹도구 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법">
+<meta name="twitter:description" content="매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만드는 도구 QR 코드 스튜디오. 링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트 지원, 대비 점검, PNG·SVG 저장과 실측값을 2026년 12월 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/blog/images/qr-studio-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법",
+  "description": "매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만드는 도구 QR 코드 스튜디오. 링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트 지원, 대비 점검, PNG·SVG 저장과 실측값을 2026년 12월 기준으로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "articleSection": "웹도구 가이드",
+  "image": [
+    "https://yunhaer.com/blog/images/qr-studio-cover.jpg",
+    "https://yunhaer.com/blog/images/qr-studio-result-url.jpg",
+    "https://yunhaer.com/blog/images/qr-studio-wifi.jpg",
+    "https://yunhaer.com/blog/images/qr-studio-vcard-logo.jpg"
+  ],
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/qr-studio-guide.html",
+  "url": "https://yunhaer.com/blog/qr-studio-guide.html"
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero image */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; }
+  .summary li strong{ color:var(--text); }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.ok{ color:var(--accent); font-weight:800; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  table.data td.warn{ color:var(--warn); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+
+  /* tool list */
+  .tool-list{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .tool-list li{ margin:0; padding:11px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.86rem; line-height:1.65; }
+  .tool-list li a{ color:var(--brand); font-weight:750; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 30%, transparent); text-underline-offset:3px; }
+  .tool-list li span{ display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .tool-list{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4800351308415191">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800351308415191" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">웹도구 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">웹도구 가이드</span>
+      <time datetime="2026-12-30">2026. 12. 30.</time>
+      <span>기준일 2026-12-30</span>
+      <span>약 7분</span>
+    </div>
+    <h1>무료 QR 코드 만들기 — 와이파이·명함·로고 커스텀 QR, QR 코드 스튜디오 사용법</h1>
+    <p class="lead">매장 와이파이·모바일 명함·메뉴 링크를 설치 없이 무료로 QR 코드로 만들 수 있습니다. 링크·와이파이·명함 내용을 QR 안에 직접 담아 유효기간이 없고, 주소와 로고는 서버로 보내지 않고 브라우저 안에서만 그립니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-why">왜 무료 QR 코드 사이트는 조건이 붙나 — 이 도구가 다른 점</a></li>
+      <li><a href="#sec-what">이 도구로 되는 것, 안 되는 것 — 서버 전송 없음</a></li>
+      <li><a href="#sec-steps">단계별 사용법 — 고르고, 다듬고, 저장한다</a></li>
+      <li><a href="#sec-types">어떤 QR을 만들 수 있나요? — 다섯 가지 종류</a></li>
+      <li><a href="#sec-contrast">예쁜데 안 찍히는 QR을 막는 대비 점검</a></li>
+      <li><a href="#sec-test">직접 만들고 다시 읽어 봤습니다 — 실측</a></li>
+      <li><a href="#sec-print">인쇄 전에 꼭 알아 두세요</a></li>
+      <li><a href="#sec-check">체크포인트와 한계</a></li>
+      <li><a href="#sec-related">같이 쓰면 좋은 도구</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <section class="summary" aria-label="핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li><strong>QR 코드 스튜디오</strong>는 링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트를 QR 코드로 만들고, 도트·코너 눈·테마·가운데 로고·하단 문구 프레임으로 꾸며 <strong>PNG 512·1024·2048px 또는 SVG</strong>로 저장하는 <strong>무료 웹도구</strong>입니다. 주소와 로고는 서버로 보내지 않고 브라우저 안에서만 그립니다.</li>
+        <li>내용을 QR 안에 직접 담기 때문에 QR 자체에 유효기간이 없고, 회원가입·설치·워터마크가 없습니다. 전경·배경 대비를 WCAG 방식으로 계산해 good·ok·warn·bad 네 단계 배지와 경고로 알려 주고, 로고를 넣으면 오류 복원 등급을 자동으로 H(약 30%)로 올립니다.</li>
+        <li>2026년 12월 직접 링크·와이파이·명함 QR을 만들어 1024px PNG로 저장하고 디코더(jsQR)로 다시 읽어 보니 원래 주소·WIFI 문자열·vCard가 그대로 복원됐습니다. 파일은 315,868바이트·319,658바이트·475,328바이트, SVG는 17,952바이트였습니다.</li>
+      </ol>
+    </section>
+
+    <h2 id="sec-why">1. 왜 무료 QR 코드 사이트는 조건이 붙나 — 이 도구가 다른 점</h2>
+    <p>QR 코드를 만들려고 무료 사이트를 찾으면 대개 회원가입을 요구합니다. 무료 요금제에는 유효기간이나 워터마크가 붙는 경우도 많습니다. 이 도구는 그런 조건 없이 브라우저에서 바로 QR을 만드는 무료 도구입니다.</p>
+    <p><a class="inline" href="../qr-studio/">QR 코드 스튜디오</a>는 링크, 와이파이, 명함(vCard 3.0), 전화·문자·메일, 텍스트 다섯 가지를 지원합니다. 매장 게스트 와이파이 안내, 종이 명함 대신 쓰는 모바일 명함, 메뉴판·전단지 링크에 쓰기 좋습니다.</p>
+    <p>도트 모양과 코너 눈, 빠른 테마에 가운데 로고와 하단 문구 프레임까지 얹을 수 있습니다. 인쇄용이면 벡터 SVG, 화면·SNS용이면 PNG 1024px가 무난합니다. 회원가입과 설치가 없고, 결과물에 워터마크도 들어가지 않습니다.</p>
+
+    <figure class="hero">
+      <img src="images/qr-studio-cover.jpg" width="1600" height="900" alt="매장 와이파이·명함·링크를 로고와 색으로 꾸며 만드는 무료 커스텀 QR 코드 스튜디오 대표 이미지" decoding="async">
+      <figcaption>QR 코드 스튜디오 대표 이미지. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-what">2. 이 도구로 되는 것, 안 되는 것 — 서버 전송 없음</h2>
+    <p>입력한 QR 내용과 로고 이미지는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 서버로 보내는 API가 아예 없습니다. 먼저 도구 화면에서 확인한 기본값부터 정리했습니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 브라우저 처리·지원 형식 한눈표 (2026년 12월 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>지원 형식</strong></td>
+            <td>링크·와이파이·명함(vCard 3.0)·전화·문자·메일·텍스트 입력 · PNG 512·1024·2048px · SVG 저장</td>
+          </tr>
+          <tr>
+            <td><strong>파일 크기</strong></td>
+            <td>로고 이미지 3MB 이하 · 내용 길이에 따라 QR 버전 자동</td>
+          </tr>
+          <tr>
+            <td><strong>처리 위치</strong></td>
+            <td>브라우저 안에서만 그리기</td>
+          </tr>
+          <tr>
+            <td><strong>서버 전송</strong></td>
+            <td>없음 — 서버로 보내는 API 자체가 없음</td>
+          </tr>
+          <tr>
+            <td><strong>가입·설치</strong></td>
+            <td>회원가입 없음 · 설치 없음 · 워터마크 없음</td>
+          </tr>
+          <tr>
+            <td><strong>요금</strong></td>
+            <td>무료</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>되는 것</h3>
+    <ul>
+      <li><strong>다섯 갈래 입력</strong> — 링크(URL, UTM 세 가지: utm_source·utm_medium·utm_campaign), 와이파이, 명함(vCard 3.0), 전화·문자·메일(tel:·SMSTO:·mailto:), 텍스트.</li>
+      <li><strong>꾸미기</strong> — 도트 네 가지(사각·둥근 사각·원형·다이아), 코너 눈 네 가지(사각·둥근·원형·리프), 테마 일곱 가지(잉크·클래식·오션·포레스트·선셋·그레이프·네온), 그라데이션(선형·원형·각도).</li>
+      <li><strong>가운데 배지</strong> — 없음, 이니셜·이모지 1~4자, 이미지 배지(PNG·JPG·SVG·WebP, 3MB 이하).</li>
+      <li><strong>하단 문구 프레임</strong> — 문구·문구 색·카드 테두리. 바깥 여백 4모듈, 투명 배경도 지원합니다.</li>
+      <li><strong>오류 복원 등급</strong> — L·M·Q·H 중에 고르고, 로고를 넣으면 자동으로 H(약 30%)로 올려 그 사실을 알려 줍니다.</li>
+      <li><strong>대비 점검</strong> — 전경·배경 대비비를 WCAG 방식으로 계산해 good·ok·warn·bad 네 단계 배지로 보여 주고, 반전 QR·여백 4모듈 미만·로고 26% 초과·고밀도 QR에 원형 도트 같은 경우를 경고합니다.</li>
+      <li><strong>저장</strong> — PNG 512·1024·2048px(모듈이 정수 픽셀로 떨어지게 계산), SVG 벡터. 1024px 기준 모듈 22px처럼 실제 저장 크기도 화면에 표시됩니다.</li>
+      <li><strong>설정 기억</strong> — 마지막으로 쓴 설정만 브라우저 localStorage에 남습니다.</li>
+    </ul>
+
+    <h3>안 되는 것</h3>
+    <ul>
+      <li><strong>서버 전송·계정</strong> — 입력한 QR 내용과 로고를 서버로 보내는 기능이 없습니다. 로고는 FileReader로 브라우저 메모리에서만 사용합니다.</li>
+      <li><strong>도구 안의 자동 스캔 테스트</strong> — 없습니다. 대비 배지와 경고로 미리 걸러 주지만, 인쇄 전에는 휴대폰 카메라로 한 번 직접 찍어 확인하시기 바랍니다.</li>
+      <li><strong>만든 뒤 내용 바꾸기</strong> — 내용을 QR 안에 직접 담는 정적 QR이라, 나중에 목적지 주소를 바꿀 수 없습니다. 주소가 바뀌면 새로 만들어 다시 인쇄해야 합니다.</li>
+      <li><strong>로고·상표 사용 권한 보증</strong> — 로고·상표 이미지의 사용 권한은 직접 확인해야 하고, QR이 가리키는 내용의 책임은 게시자에게 있습니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>먼저 알아 둘 점:</strong> 마지막으로 쓴 설정만 브라우저 localStorage(<code>qr-studio.state.v1</code>)에 저장됩니다. 초기화 버튼을 누르고 새로고침하면 지워집니다. QR 생성 라이브러리(qrcode-generator, MIT)는 페이지에 내장되어 있어 외부 스크립트를 불러오지 않습니다.</p>
+    </div>
+
+    <h2 id="sec-steps">3. 단계별 사용법 — 고르고, 다듬고, 저장한다</h2>
+    <p>화면은 유형 선택과 내용 입력 → 꾸미기 → 대비 확인과 저장 순서로 이어집니다. 칸을 채우는 대로 QR이 바로 그려지니, 먼저 하나 만들어 놓고 꾸미는 쪽이 빠릅니다.</p>
+    <ol class="steps">
+      <li><strong>유형 고르고 내용 입력</strong> — 유형을 고르고 칸을 채우면 바로 QR이 그려지고, 잘못된 주소는 이유를 알려 줍니다.</li>
+      <li><strong>모양·색·로고 다듬기</strong> — 도트·눈 모양·테마·로고를 바꿉니다. 대비 배지가 초록이면 스캔이 잘 됩니다.</li>
+      <li><strong>대비 확인하고 저장</strong> — 512·1024·2048px 중에 골라 PNG 또는 SVG로 받습니다.</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>도구 주소:</strong> <a class="inline" href="../qr-studio/">https://yunhaer.com/qr-studio/</a> — 설치·회원가입 없이 브라우저에서 바로 열립니다.</p>
+    </div>
+
+    <figure class="hero">
+      <img src="images/qr-studio-result-url.jpg" width="688" height="1366" alt="무료 QR 코드 만들기 화면 — yunhaer.com 주소를 오션 테마로 만든 링크 QR, 버전 2·25×25 모듈, 대비 5.17:1 양호 배지와 1024px PNG 저장 버튼" loading="lazy" decoding="async">
+      <figcaption>링크 QR — yunhaer.com 주소, 오션 테마, 버전 2·25×25 모듈, 대비 5.17:1 ‘양호’. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-types">4. 어떤 QR을 만들 수 있나요? — 다섯 가지 종류</h2>
+    <p>종류마다 담기는 내용과 쓰기 좋은 곳이 다릅니다. 링크는 주소가 https로 시작하지 않으면 자동으로 보정해 줍니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. QR 종류별 담기는 내용 (2026년 12월 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">종류</th>
+            <th scope="col">담기는 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>링크</strong></td>
+            <td>웹 주소(https). UTM(utm_source·utm_medium·utm_campaign)을 붙여 유입 경로를 나눌 수 있습니다</td>
+          </tr>
+          <tr>
+            <td><strong>와이파이</strong></td>
+            <td>WIFI:T:WPA;S:이름;P:비밀번호;; 표준 문자열. WPA/WPA2/WPA3·WEP·개방형·숨김 SSID 지원</td>
+          </tr>
+          <tr>
+            <td><strong>명함</strong></td>
+            <td>vCard 3.0 — 이름·전화·이메일·회사·직함·웹사이트</td>
+          </tr>
+          <tr>
+            <td><strong>전화·문자</strong></td>
+            <td>tel: · SMSTO: · mailto: — 문자 내용·메일 제목을 미리 채워 둘 수 있습니다</td>
+          </tr>
+          <tr>
+            <td><strong>텍스트</strong></td>
+            <td>일반 문자열. 줄바꿈도 그대로 담깁니다</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="hero">
+      <img src="images/qr-studio-wifi.jpg" width="688" height="1366" alt="와이파이 QR 코드 만들기 화면 — Yunhaer_Cafe를 포레스트 테마·FREE Wi-Fi 프레임으로 만든 QR과 WIFI:T:WPA;S:Yunhaer_Cafe;P:guest2026;; 담김 문자열" loading="lazy" decoding="async">
+      <figcaption>와이파이 QR — Yunhaer_Cafe, FREE Wi-Fi 프레임, 담기는 내용에 WIFI 문자열이 그대로 보입니다. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-contrast">5. 예쁜데 안 찍히는 QR을 막는 대비 점검</h2>
+    <p>색을 예쁘게 입히고 로고를 넣으면 모양은 좋아지지만, 대비가 낮으면 스캐너가 읽지 못할 수 있습니다. 전경색과 배경색의 대비비를 WCAG 방식으로 계산해 보여 줍니다. 결과는 good·ok·warn·bad 네 단계 배지로 표시됩니다.</p>
+    <p>직접 확인해 보니 <a class="inline" href="https://yunhaer.com/" target="_blank" rel="noopener">yunhaer.com</a> 링크 QR은 오션 테마에서 대비 5.17:1로 ‘양호’가 떴습니다. 반대로 배경을 어두운 색으로 바꾸자 대비 1.97:1 ‘위험’으로 바뀌었습니다. 반전 QR·낮은 대비·문구 색 경고 세 줄이 바로 올라왔습니다.</p>
+    <p>로고를 넣으면 오류 복원 등급을 자동으로 H(약 30%)로 올리고 그 사실을 알려 줍니다. 반전 QR, 여백 4모듈 미만, 로고 26% 초과, 고밀도 QR에 원형 도트 같은 경우도 각각 경고합니다.</p>
+    <p>저장할 때는 모듈이 정수 픽셀로 떨어지게 계산해 가장자리가 흐려지지 않습니다. 1024px 기준 모듈 22px처럼 실제 저장 크기도 화면에 함께 표시됩니다.</p>
+
+    <figure class="hero">
+      <img src="images/qr-studio-vcard-logo.jpg" width="688" height="1366" alt="명함 QR 코드 만들기 화면 — vCard 3.0으로 만든 QR 가운데 YH 이니셜 배지와 명함 교환 프레임, 버전 14·73×73 모듈 H등급 표시" loading="lazy" decoding="async">
+      <figcaption>명함 QR — YH 이니셜 배지와 ‘명함 교환’ 프레임, 항목 6칸이면 버전 14·73×73 모듈 H등급입니다. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-test">6. 직접 만들고 다시 읽어 봤습니다 — 실측</h2>
+    <p>샘플 내용으로 링크·와이파이·명함 QR을 각각 만들어 1024px PNG로 저장했습니다. 링크 QR은 오션 테마·버전 2·25×25 모듈 M등급, 대비 5.17:1 ‘양호’, 파일 크기 315,868바이트였습니다.</p>
+    <p>와이파이 QR은 Yunhaer_Cafe·포레스트 테마·FREE Wi-Fi 프레임으로 만들었습니다. 버전 3·29×29 모듈 M등급, 대비 5.21:1 ‘양호’, 319,658바이트였습니다. 명함 QR은 항목 6칸에 YH 이니셜 배지와 명함 교환 프레임을 얹었고, 버전 14·73×73 모듈 H등급, 대비 6.48:1 ‘양호’, 475,328바이트였습니다.</p>
+    <p>같은 링크 QR을 SVG로도 저장해 보니 17,952바이트짜리 벡터 파일이 나왔습니다. 세 PNG 파일을 QR 디코더(jsQR)로 다시 읽어 봤더니 원래 주소·WIFI 문자열·vCard가 그대로 복원됐습니다.</p>
+    <p>배경을 짙은 남색 계열로 바꾸자 대비 1.97:1 ‘위험’ 배지와 경고 세 줄이 떴습니다. 페이지를 열고 만들고 저장하는 동안 외부 요청은 0건, 콘솔 오류도 0건이었습니다. 마지막으로 쓴 설정만 브라우저 localStorage에 남고, 초기화 버튼을 누르고 새로고침하면 지워집니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. 샘플 QR 세 가지 실측 결과 (2026-12-19 직접 실행 · 1024px PNG)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">링크 QR</th>
+            <th scope="col">와이파이 QR</th>
+            <th scope="col">명함 QR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>테마</strong></td>
+            <td>오션</td>
+            <td>포레스트</td>
+            <td>그레이프</td>
+          </tr>
+          <tr>
+            <td><strong>구성</strong></td>
+            <td>https://yunhaer.com/</td>
+            <td>둥근 도트·사각 눈·FREE Wi-Fi 프레임</td>
+            <td>YH 이니셜 배지·명함 교환 프레임</td>
+          </tr>
+          <tr>
+            <td><strong>버전·모듈</strong></td>
+            <td>버전 2 · 25×25 모듈 M</td>
+            <td>버전 3 · 29×29 모듈 M</td>
+            <td>버전 14 · 73×73 모듈 H</td>
+          </tr>
+          <tr>
+            <td><strong>대비</strong></td>
+            <td>5.17:1 ‘양호’</td>
+            <td>5.21:1 ‘양호’</td>
+            <td>6.48:1 ‘양호’</td>
+          </tr>
+          <tr>
+            <td><strong>파일 크기</strong></td>
+            <td>315,868바이트</td>
+            <td>319,658바이트</td>
+            <td>475,328바이트</td>
+          </tr>
+          <tr>
+            <td><strong>다시 읽기(jsQR)</strong></td>
+            <td>https://yunhaer.com/ 일치</td>
+            <td>WIFI 문자열 일치</td>
+            <td>vCard 일치</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 명함 QR의 이름·전화·이메일·회사·직함·웹사이트 6칸은 모두 샘플 값이며 실제 개인정보가 아닙니다. 같은 링크 QR의 SVG 저장 파일은 17,952바이트였습니다.</p>
+
+    <h2 id="sec-print">7. 인쇄 전에 꼭 알아 두세요</h2>
+    <p><strong>와이파이 QR에는 비밀번호가 그대로 들어 있습니다.</strong> 보는 사람은 누구나 읽을 수 있으니 매장·사무실의 게스트용으로만 쓰고, 주기적으로 비밀번호를 바꾸세요.</p>
+    <p>QR에 담은 주소가 나중에 바뀌면 이미 인쇄한 QR은 열리지 않습니다. 인쇄 전에 주소가 오래 유지될 것인지 확인하세요.</p>
+    <p>인쇄 크기는 명함·스티커 2×2cm 이상, 테이블 스탠드 4×4cm, 유리문·포스터 8×8cm 이상이 안전합니다. 2m 거리에서 찍는 현수막·배너는 20×20cm 이상으로 크게 만드세요.</p>
+    <p>로고는 전체의 20~25%를 권장하고, 인쇄물은 SVG나 2048px PNG를 쓰세요. 로고·상표 이미지의 사용 권한은 직접 확인해야 하고, QR이 가리키는 내용의 책임은 게시자에게 있습니다.</p>
+
+    <h2 id="sec-check">8. 체크포인트와 한계</h2>
+    <p>인쇄하거나 게시하기 전에 아래 다섯 가지만 훑어보세요.</p>
+    <ul class="check">
+      <li>매장 와이파이 QR은 게스트용 SSID와 비밀번호로 따로 만들고, 정기적으로 비밀번호를 바꾸세요.</li>
+      <li>링크 QR에 UTM을 붙여 두면 어디서 스캔했는지 분석 도구에서 확인할 수 있습니다.</li>
+      <li>인쇄 전에 대비 배지가 ‘양호’ 이상인지 보고, 휴대폰 카메라로 한 번은 직접 찍어 확인하세요.</li>
+      <li>항목이 많은 명함 QR은 모듈 수가 확 늘어납니다. 73×73 모듈이면 인쇄 크기를 더 키우세요.</li>
+      <li>큰 인쇄물은 PNG보다 SVG를 쓰면 아무리 확대해도 모서리가 깨지지 않습니다.</li>
+    </ul>
+    <p>이 도구는 브라우저에서 바로 쓰는 참고용 무료 도구입니다. 아래 한계를 알고 쓰면 헷갈리는 일이 줄어듭니다.</p>
+    <ul>
+      <li><strong>스캔 성공을 자동으로 보장하지 않습니다.</strong> 대비 배지와 경고로 미리 걸러 주지만, 인쇄 전 휴대폰 카메라로 직접 확인하세요.</li>
+      <li><strong>브라우저·인쇄 환경에 따라 실제 스캔 결과가 달라질 수 있습니다.</strong> 도구 업데이트로 지원 형식과 결과가 바뀔 수도 있습니다.</li>
+      <li><strong>만든 QR의 내용은 나중에 바꿀 수 없습니다.</strong> 주소가 바뀌면 새로 만들어 다시 인쇄해야 합니다.</li>
+      <li><strong>결과물의 최종 확인과 사용 책임은 이용자 본인에게 있습니다.</strong></li>
+    </ul>
+
+    <h2 id="sec-related">9. 같이 쓰면 좋은 도구</h2>
+    <ul class="tool-list">
+      <li><a href="../thumb-maker/">유튜브·블로그 썸네일 제작기</a><span>QR에 넣을 로고·매장 사진을 썸네일로 다듬을 때. <a class="inline" href="./thumb-maker-guide.html">썸네일 제작기 가이드</a>에 정리했습니다.</span></li>
+      <li><a href="../image-tools/">이미지 용량 압축·리사이즈·포맷 변환기</a><span>로고 이미지를 3MB 이하로 줄이거나 투명 PNG로 바꿀 때.</span></li>
+      <li><a href="../ai-upscaler/">AI 화질 업스케일러</a><span>작은 로고가 흐릴 때 2배로 키워 쓰는 도구.</span></li>
+      <li><a href="../pdf-tools/">PDF 보안 도구</a><span>합치기·분할·압축·PDF→이미지 변환. QR이 들어간 전단지 PDF를 다듬을 때.</span></li>
+      <li><a href="./getting-started.html">무료 웹도구 처음 쓰기</a><span>yunhaer.com 도구를 처음 쓰는 분을 위한 안내.</span></li>
+    </ul>
+
+    <h2 id="sec-faq">10. 자주 묻는 질문 (FAQ)</h2>
+    <details class="faq">
+      <summary>Q. QR 코드에 유효기간이 있나요?</summary>
+      <p>없습니다. 내용을 QR 안에 직접 담기 때문에 만든 서버가 사라져도 계속 읽힙니다. 다만 담은 목적지 주소가 바뀌면 열리지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 회원가입이나 워터마크가 있나요?</summary>
+      <p>없습니다. 페이지를 열면 바로 만들 수 있고, 결과물에 워터마크가 들어가지 않습니다. 광고는 붙을 수 있지만 기능은 무료입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 와이파이 QR은 어떻게 동작하나요?</summary>
+      <p>QR 안에 WIFI:T:WPA;S:이름;P:비밀번호;; 형식의 표준 문자열이 들어갑니다. 아이폰·안드로이드 기본 카메라로 찍으면 바로 연결 안내가 뜹니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 가운데에 로고를 넣어도 스캔되나요?</summary>
+      <p>됩니다. 로고를 넣으면 오류 복원 등급을 H(약 30%)로 올려 줍니다. 로고는 전체의 20~25% 크기를 권하고, 가려지는 칸은 비워 둡니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. PNG와 SVG 중 무엇으로 저장해야 하나요?</summary>
+      <p>인쇄·현수막·명함처럼 크게 쓸 때는 SVG가 안전합니다. 화면·SNS용은 PNG 1024px면 충분하고, 큰 출력은 2048px를 고르세요.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 만든 QR이 실제로 읽히는지 확인할 수 있나요?</summary>
+      <p>도구 안에 자동 스캔 버튼이 따로 있지는 않습니다. 대신 이 글을 쓰면서 링크·와이파이·명함 QR을 1024px PNG로 저장해 다시 디코더로 읽어 확인했고, 주소와 WIFI 문자열, vCard가 원래 내용 그대로 복원됐습니다. 인쇄 전에는 휴대폰 카메라로 한 번 직접 찍어 확인하시기 바랍니다.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">11. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-30</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 30일 기준으로 작성했습니다. <strong>본 글 작성자는 관련 분야 전문가가 아니며</strong>, yunhaer.com의 모든 도구와 글은 <strong>일반 정보·참고용</strong>입니다.</p>
+      <p>QR 코드 스튜디오는 입력한 내용을 브라우저 안에서 QR 코드 이미지로 그려 주는 <strong>비전문가 참고용 무료 도구</strong>입니다. 도구 업데이트로 지원 형식과 결과가 달라질 수 있고, 브라우저·인쇄 환경에 따라 실제 스캔 결과가 달라질 수 있습니다.</p>
+      <p>결과물은 참고용이며, <strong>원본 파일은 반드시 별도로 보관</strong>하시기 바랍니다. 로고·상표 이미지의 사용 권한과 QR이 가리키는 내용의 책임, <strong>최종 확인과 사용에 대한 책임은 이용자 본인</strong>에게 있습니다. 인쇄 전에는 휴대폰 카메라로 한 번 직접 찍어 확인하시기 바랍니다.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>도구의 지원 종류·옵션·대비 수치·실측값은 2026년 12월 19일 현재 <a href="../qr-studio/">QR 코드 스튜디오 도구 페이지</a>에서 직접 실행해 확인한 값과 2026년 12월 30일 다시 대조한 내용을 기준으로 정리했습니다. 아래 공식 출처 링크는 모두 정상 접속을 확인했습니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../qr-studio/" rel="noopener">QR 코드 스튜디오 도구</a>
+        <a href="../qr-studio/privacy.html" rel="noopener">QR 코드 스튜디오 개인정보처리방침</a>
+        <a href="./">블로그</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://www.qrcode.com/en/about/standards.html" rel="noopener" target="_blank">DENSO WAVE — QR Code 국제 규격(ISO/IEC 18004) 안내</a>
+        <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="noopener" target="_blank">qrcode-generator (GitHub, MIT)</a>
+        <a href="https://developer.mozilla.org/ko/docs/Web/API/Canvas_API" rel="noopener" target="_blank">MDN Web Docs — Canvas API</a>
+        <a href="https://developer.mozilla.org/ko/docs/Web/API/File_API" rel="noopener" target="_blank">MDN Web Docs — File API</a>
+        <a href="https://www.w3.org/TR/WCAG21/" rel="noopener" target="_blank">W3C — WCAG 2.1</a>
+        <a href="https://www.privacy.go.kr/" rel="noopener" target="_blank">개인정보 포털</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="../qr-studio/">QR 코드 스튜디오 바로 가기 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.html">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

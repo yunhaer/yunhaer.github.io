@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법 | YUNHAER 블로그</title>
+<meta name="description" content="유튜브·블로그 썸네일을 서버 업로드 없이 브라우저에서 만드는 무료 도구 썸네일 제작기. 1280×720·쇼츠 9:16 프리셋, 템플릿·배경·글자 옵션, 저장 용량 실측과 읽히는 썸네일 규칙을 2026년 12월 기준으로 정리했습니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://yunhaer.com/blog/thumb-maker-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d4ed8'/%3E%3Cpath d='M18 45V27l14-9 14 9v18' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M26 45V34h12v11' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YUNHAER 웹도구">
+<meta property="og:title" content="유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법">
+<meta property="og:description" content="유튜브·블로그 썸네일을 서버 업로드 없이 브라우저에서 만드는 무료 도구 썸네일 제작기. 1280×720·쇼츠 9:16 프리셋, 템플릿·배경·글자 옵션, 저장 용량 실측과 읽히는 썸네일 규칙을 2026년 12월 기준으로 정리했습니다.">
+<meta property="og:url" content="https://yunhaer.com/blog/thumb-maker-guide.html">
+<meta property="og:image" content="https://yunhaer.com/blog/images/thumb-maker-cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:section" content="웹도구 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법">
+<meta name="twitter:description" content="유튜브·블로그 썸네일을 서버 업로드 없이 브라우저에서 만드는 무료 도구 썸네일 제작기. 1280×720·쇼츠 9:16 프리셋, 템플릿·배경·글자 옵션, 저장 용량 실측과 읽히는 썸네일 규칙을 2026년 12월 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://yunhaer.com/blog/images/thumb-maker-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법",
+  "description": "유튜브·블로그 썸네일을 서버 업로드 없이 브라우저에서 만드는 무료 도구 썸네일 제작기. 1280×720·쇼츠 9:16 프리셋, 템플릿·배경·글자 옵션, 저장 용량 실측과 읽히는 썸네일 규칙을 2026년 12월 기준으로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "articleSection": "웹도구 가이드",
+  "image": [
+    "https://yunhaer.com/blog/images/thumb-maker-cover.jpg",
+    "https://yunhaer.com/blog/images/thumb-maker-edit-canvas.jpg",
+    "https://yunhaer.com/blog/images/thumb-maker-template-panel.jpg",
+    "https://yunhaer.com/blog/images/thumb-maker-save-panel.jpg",
+    "https://yunhaer.com/blog/images/thumb-maker-shorts-canvas.jpg",
+    "https://yunhaer.com/blog/images/thumb-maker-photo-canvas.jpg"
+  ],
+  "author": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" },
+  "mainEntityOfPage": "https://yunhaer.com/blog/thumb-maker-guide.html",
+  "url": "https://yunhaer.com/blog/thumb-maker-guide.html"
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f7f8fb; --bg-soft:#eef1f7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#65718c;
+    --border:#e2e7f0; --brand:#1d4ed8; --brand-soft:#e8eeff; --accent:#0f766e; --warn:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c15; --bg-soft:#0d1320; --card:#111827; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#212a3d; --brand:#8fb0ff; --brand-soft:#16203a; --accent:#5eead4; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.site{ position:sticky; top:0; z-index:20; background:var(--bg); background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.site .inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; height:60px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.02em; font-size:1rem; }
+  .brand .mark{ display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--brand); color:#fff; font-size:.78rem; font-weight:900; letter-spacing:0; }
+  .brand small{ display:block; font-size:.7rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+  header.site nav{ display:flex; align-items:center; gap:14px; font-size:.83rem; color:var(--soft); }
+  header.site nav a:hover{ color:var(--brand); }
+
+  /* crumbs + post head */
+  .crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:26px 0 0; font-size:.79rem; color:var(--muted); }
+  .crumbs a:hover{ color:var(--brand); }
+  .crumbs .sep{ opacity:.55; }
+  .post-head{ padding:14px 0 8px; }
+  .meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.8rem; color:var(--muted); }
+  .cat{ font-size:.73rem; font-weight:800; border-radius:7px; padding:3px 9px; color:var(--brand); background:var(--brand-soft); }
+  .cat-note{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+  h1{ margin:12px 0 14px; font-size:clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height:1.34; letter-spacing:-.035em; font-weight:850; word-break:keep-all; overflow-wrap:anywhere; }
+  .lead{ margin:0; font-size:1rem; color:var(--soft); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+  .nowrap{ white-space:nowrap; }
+  .toc{ margin:22px 0 6px; padding:16px 20px 14px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .toc strong{ display:block; font-size:.84rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .toc ol{ margin:0; padding-left:1.25em; columns:2; column-gap:26px; font-size:.85rem; color:var(--soft); line-height:1.9; }
+  .toc li{ break-inside:avoid; word-break:keep-all; }
+  .toc a:hover{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+
+  /* hero image */
+  figure.hero{ margin:18px 0 6px; }
+  figure.hero img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); background:var(--bg-soft); }
+  figure.hero figcaption{ margin-top:7px; font-size:.78rem; color:var(--muted); line-height:1.6; text-align:center; }
+
+  /* prose */
+  .prose{ padding-bottom:8px; }
+  .prose h2{ margin:44px 0 12px; padding-top:26px; border-top:1px solid var(--border); font-size:1.28rem; line-height:1.4; letter-spacing:-.03em; font-weight:850; }
+  .prose h3{ margin:26px 0 8px; font-size:1.04rem; letter-spacing:-.02em; font-weight:800; }
+  .prose p{ margin:10px 0; font-size:.94rem; color:var(--soft); line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose strong{ color:var(--text); }
+  .prose a.inline{ color:var(--brand); font-weight:650; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 35%, transparent); text-underline-offset:3px; }
+  .prose a.inline:hover{ text-decoration-color:var(--brand); }
+  .prose ul, .prose ol{ padding-left:1.3em; margin:10px 0; }
+  .prose li{ font-size:.94rem; color:var(--soft); line-height:1.85; margin:4px 0; word-break:keep-all; overflow-wrap:anywhere; }
+  .prose li::marker{ color:var(--brand); font-weight:700; }
+  .prose code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:1px 5px; color:var(--text); overflow-wrap:anywhere; }
+
+  /* summary box */
+  .summary{ margin:16px 0 4px; padding:16px 18px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--brand); box-shadow:var(--shadow); }
+  .summary .tag{ display:inline-block; margin-bottom:4px; font-size:.74rem; font-weight:800; letter-spacing:.02em; color:var(--brand); background:var(--brand-soft); border-radius:7px; padding:2px 9px; }
+  .summary ol{ margin:6px 0 0; padding-left:1.25em; }
+  .summary li{ font-size:.9rem; color:var(--soft); line-height:1.8; margin:5px 0; }
+  .summary li strong{ color:var(--text); }
+
+  /* callout */
+  .callout{ margin:16px 0; padding:14px 16px 14px 18px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:3px solid var(--brand); }
+  .callout p{ margin:0; font-size:.88rem; color:var(--soft); }
+  .callout p + p{ margin-top:6px; }
+  .callout.warn{ border-left-color:var(--warn); }
+  .callout.warn p strong{ color:var(--warn); }
+
+  /* responsive tables */
+  .table-wrap{ margin:14px 0 6px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.data{ width:100%; min-width:640px; border-collapse:collapse; font-size:.83rem; }
+  table.data caption{ caption-side:top; text-align:left; padding:12px 14px 6px; font-size:.8rem; font-weight:750; color:var(--text); line-height:1.6; }
+  table.data th, table.data td{ padding:9px 12px; border-top:1px solid var(--border); text-align:left; vertical-align:top; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; color:var(--soft); line-height:1.65; }
+  table.data thead th{ background:var(--bg-soft); color:var(--text); font-weight:800; font-size:.79rem; }
+  table.data tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  table.data td strong{ color:var(--text); }
+  table.data td:first-child{ min-width:112px; }
+  table.data td.ok{ color:var(--accent); font-weight:800; }
+  table.data td.hl{ color:var(--brand); font-weight:800; }
+  table.data td.warn{ color:var(--warn); font-weight:800; }
+  .table-note{ margin:6px 0 0; font-size:.79rem !important; color:var(--muted) !important; line-height:1.75 !important; }
+
+  /* steps */
+  .steps{ list-style:none; padding:0; margin:12px 0 4px; counter-reset:step; display:grid; gap:8px; }
+  .steps li{ counter-increment:step; position:relative; margin:0; padding:12px 14px 12px 46px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.75; }
+  .steps li::before{ content:counter(step); position:absolute; left:12px; top:12px; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); font-size:.78rem; font-weight:850; }
+
+  /* checklist */
+  .check{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; }
+  .check li{ position:relative; margin:0; padding:11px 14px 11px 40px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.9rem; line-height:1.7; }
+  .check li::before{ content:"✓"; position:absolute; left:14px; top:11px; color:var(--accent); font-weight:900; }
+
+  /* faq */
+  details.faq{ margin:8px 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 16px; }
+  details.faq summary{ cursor:pointer; list-style-position:outside; padding:13px 0; font-size:.92rem; font-weight:750; letter-spacing:-.01em; word-break:keep-all; }
+  details.faq summary:hover{ color:var(--brand); }
+  details.faq[open]{ padding-bottom:12px; }
+  details.faq p{ margin:0 0 4px; font-size:.89rem; word-break:keep-all; }
+
+  /* boxes */
+  .box{ margin:18px 0; padding:18px 20px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--border); }
+  .box h2{ margin:0 0 8px; padding:0; border:0; font-size:.98rem; letter-spacing:-.02em; font-weight:800; }
+  .box p{ margin:6px 0; font-size:.85rem; line-height:1.8; word-break:keep-all; }
+  .box .updated{ display:inline-block; margin-bottom:6px; font-size:.76rem; font-weight:750; color:var(--accent); }
+  .box a{ color:var(--brand); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  .box a:hover{ text-decoration-color:var(--brand); }
+  .sources{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:.83rem; }
+  .sources a{ overflow-wrap:anywhere; }
+
+  /* back row */
+  .back-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:30px 0 0; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border); }
+  .back-row a{ font-size:.86rem; font-weight:750; color:var(--brand); }
+  .back-row a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* footer */
+  footer.site{ margin-top:38px; border-top:1px solid var(--border); padding:24px 0 46px; font-size:.8rem; color:var(--muted); }
+  footer.site .lines{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  footer.site a{ color:var(--soft); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px; }
+  footer.site a:hover{ color:var(--brand); }
+  footer.site nav.policy{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:8px; line-height:2; font-weight:600; }
+
+
+  /* tool list */
+  .tool-list{ list-style:none; padding:0; margin:12px 0 4px; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .tool-list li{ margin:0; padding:11px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:.86rem; line-height:1.65; }
+  .tool-list li a{ color:var(--brand); font-weight:750; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--brand) 30%, transparent); text-underline-offset:3px; }
+  .tool-list li span{ display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+
+  @media (max-width:560px){
+    header.site nav{ gap:10px; font-size:.78rem; }
+    header.site nav a.opt{ display:none; }
+    .toc ol{ columns:1; }
+    .prose h2{ margin-top:36px; }
+    table.data{ font-size:.78rem; min-width:600px; }
+    table.data th, table.data td{ padding:8px 10px; }
+    .tool-list{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4800351308415191">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800351308415191" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">YH</span><span>YUNHAER<small>무료 웹도구 모음</small></span></a>
+    <nav aria-label="블로그 메뉴">
+      <a href="../">도구 모음</a>
+      <a href="./">블로그</a>
+      <a href="../privacy.html" class="opt">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../">YUNHAER 웹도구</a><span class="sep" aria-hidden="true">›</span>
+    <a href="./">블로그</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">웹도구 가이드</span>
+  </nav>
+
+  <header class="post-head">
+    <div class="meta">
+      <span class="cat cat-guide">웹도구 가이드</span>
+      <time datetime="2026-12-30">2026. 12. 30.</time>
+      <span>기준일 2026-12-30</span>
+      <span>약 8분</span>
+    </div>
+    <h1>유튜브 썸네일 만들기 무료 — 1280×720부터 쇼츠 9:16까지, 썸네일 제작기 사용법</h1>
+    <p class="lead">유튜브에 영상을 올리기 전, 썸네일 하나 때문에 포토샵을 켜셨나요? 1280×720 크기를 맞추고, 폰트를 찾고, 외곽선을 넣느라 시간이 금방 갑니다. yunhaer.com의 <strong>썸네일 제작기</strong>는 사이즈 프리셋을 고르고 글자만 바꾸면 끝나는 무료 도구입니다. 사진과 글자는 서버로 전송되지 않고 기기 안에서만 합성됩니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>이 글에서 다루는 내용</strong>
+    <ol>
+      <li><a href="#sec-why">왜 썸네일 하나 때문에 포토샵을 켜게 되나 — 다섯 가지 프리셋</a></li>
+      <li><a href="#sec-what">이 도구로 되는 것, 안 되는 것 — 서버 전송 0건</a></li>
+      <li><a href="#sec-steps">단계별 사용법 — 고르고, 얹고, 내려받는다</a></li>
+      <li><a href="#sec-options">템플릿·배경·글자 옵션 자세히</a></li>
+      <li><a href="#sec-test">직접 만들어 보고 용량까지 재봤습니다</a></li>
+      <li><a href="#sec-rules">읽히는 썸네일을 만드는 규칙과 저장 형식</a></li>
+      <li><a href="#sec-privacy">개인정보 보호와 꼭 알아 둘 점</a></li>
+      <li><a href="#sec-check">체크포인트와 한계</a></li>
+      <li><a href="#sec-related">같이 쓰면 좋은 도구</a></li>
+      <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#sec-disclaimer">면책·법적 고지와 공식 출처</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <section class="summary" aria-label="핵심 요약">
+      <span class="tag">3줄 핵심 요약</span>
+      <ol>
+        <li><strong>썸네일 제작기</strong>는 유튜브 16:9(1280×720)부터 쇼츠·릴스 9:16, 블로그 1:1, 카드뉴스 4:5, OG 배너까지 다섯 가지 사이즈 프리셋과 템플릿·배경·글자 레이어(최대 6개)로 썸네일을 만드는 <strong>무료 웹도구</strong>입니다. 사진과 글자는 서버로 보내지 않고 브라우저 Canvas 안에서만 합성합니다.</li>
+        <li>스타일 템플릿 여섯 가지와 그라데이션·패턴 배경 열두 가지, 단색, 내 사진을 고를 수 있고, 글자 크기 8~400px·외곽선 0~40·회전 -30~30°·사진 확대 100~300%·실행 취소 40단계까지 조절합니다. 회원가입·설치·워터마크가 없습니다.</li>
+        <li>2026년 12월 직접 만들어 실측한 결과, 유튜브 16:9 <strong>WebP 45,370바이트(44KB)</strong>·PNG 1,022,393바이트(998KB)·JPG 품질 92% 107,430바이트(105KB), 쇼츠 9:16 JPG 177,391바이트(173KB)였고, 내보낸 파일의 EXIF 항목은 0개였습니다.</li>
+      </ol>
+    </section>
+
+    <h2 id="sec-why">1. 왜 썸네일 하나 때문에 포토샵을 켜게 되나 — 다섯 가지 프리셋</h2>
+    <p>영상을 다 만들어 놓고도 업로드 직전에 썸네일에서 막히는 경우가 많습니다. 1280×720 크기를 맞추고, 눈에 띄는 폰트를 찾고, 외곽선과 그림자를 얹다 보면 작은 이미지 하나에 시간이 금방 갑니다. 그렇다고 매번 디자인 프로그램을 켜기도 번거롭습니다.</p>
+    <p><a class="inline" href="../thumb-maker/">썸네일 제작기</a>는 그 과정을 브라우저 안에서 끝내는 무료 도구입니다. 위쪽 칩에서 크기를 고르고, 템플릿을 누르고, 글자만 바꿔 넣으면 바로 저장할 수 있습니다. 회원가입도 설치도 필요 없고, 결과물에 워터마크가 붙지 않습니다.</p>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-cover.jpg" width="1600" height="900" alt="유튜브·블로그 썸네일 제작기 무료 1280×720 대표 이미지" decoding="async">
+      <figcaption>썸네일 제작기 대표 이미지. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 1. 사이즈 프리셋 다섯 가지 (2026년 12월 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">프리셋</th>
+            <th scope="col">크기</th>
+            <th scope="col">주로 쓰는 곳</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>유튜브 16:9</strong></td>
+            <td>1280×720</td>
+            <td>유튜브 본편 썸네일 표준</td>
+          </tr>
+          <tr>
+            <td><strong>쇼츠·릴스 9:16</strong></td>
+            <td>1080×1920</td>
+            <td>쇼츠·릴스·세로형 카드</td>
+          </tr>
+          <tr>
+            <td><strong>블로그 1:1</strong></td>
+            <td>1000×1000</td>
+            <td>블로그 대표이미지·정사각 카드</td>
+          </tr>
+          <tr>
+            <td><strong>카드뉴스 4:5</strong></td>
+            <td>1080×1350</td>
+            <td>카드뉴스·피드 이미지</td>
+          </tr>
+          <tr>
+            <td><strong>OG 배너</strong></td>
+            <td>1200×630</td>
+            <td>링크 미리보기(OG) 이미지</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 프리셋을 바꾸면 캔버스 비율과 글자 배치가 그 비율에 맞춰 다시 잡힙니다. 쇼츠 9:16으로 바꾸면 제목이 두 줄로 재배치됩니다.</p>
+
+    <h2 id="sec-what">2. 이 도구로 되는 것, 안 되는 것 — 서버 전송 0건</h2>
+    <p>페이지를 열 때 외부 요청이 0건이고, 사진과 글자는 브라우저 Canvas 안에서만 합성됩니다. 만든 이미지는 저장 버튼을 누를 때에만 기기로 내려받습니다. 먼저 도구 화면에서 확인한 기본값부터 정리했습니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 2. 브라우저 처리·지원 형식 한눈표 (2026년 12월 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>지원 형식</strong></td>
+            <td>배경 사진 JPG·PNG·WebP 입력 · 결과 PNG·WebP·JPG 저장 · 프로젝트 JSON</td>
+          </tr>
+          <tr>
+            <td><strong>파일 크기</strong></td>
+            <td>사진 최대 30MB · 글자 80자 · 글자 레이어 최대 6개</td>
+          </tr>
+          <tr>
+            <td><strong>처리 위치</strong></td>
+            <td>브라우저 Canvas 안에서만 합성</td>
+          </tr>
+          <tr>
+            <td><strong>서버 전송</strong></td>
+            <td>없음 — 페이지 열기부터 저장까지 외부 요청 0건(웹폰트 직접 선택 시 제외)</td>
+          </tr>
+          <tr>
+            <td><strong>가입·설치</strong></td>
+            <td>회원가입 없음 · 설치 없음</td>
+          </tr>
+          <tr>
+            <td><strong>요금</strong></td>
+            <td>무료 — 워터마크 없음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>되는 것</h3>
+    <ul>
+      <li><strong>사이즈 프리셋 다섯 가지</strong> — 유튜브 16:9, 쇼츠·릴스 9:16, 블로그 1:1, 카드뉴스 4:5, OG 배너.</li>
+      <li><strong>스타일 템플릿 여섯 가지</strong> — 어그로·주식, 브이로그·감성, IT·테크, 정보·강의, 뉴스·속보, 블로그 표지. 템플릿은 색·글꼴·외곽선·배치만 바꾸고, 직접 쓴 글자는 지우지 않습니다.</li>
+      <li><strong>배경</strong> — 밤·노을·크림슨·골드·민트·바이올렛 등 그라데이션·패턴 배경 열두 가지와 단색, 내 사진.</li>
+      <li><strong>글자 레이어</strong> — 제목·부제·배지 레이어를 최대 6개까지 얹고 캔버스에서 직접 끌어 옮깁니다. 글자 80자, 크기 8~400px, 자간 -20~40, 외곽선 0~40, 회전 -30~30°.</li>
+      <li><strong>글자 효과</strong> — 그림자·형광펜·박스 강조·프레임, 빠른 배지 여섯 가지, 글꼴 일곱 가지(시스템 글꼴 네 가지 + 웹폰트 검은고딕·나눔고딕·주아).</li>
+      <li><strong>사진 다루기</strong> — 확대 100~300%, 어둡게·블러·비네팅·흑백을 슬라이더로 조절하고, '사진 위 글자 읽기 쉽게'를 누르면 글자색·외곽선·그림자를 자동으로 맞춰 줍니다.</li>
+      <li><strong>유튜브 안전 영역 가이드</strong> — 사방 5% 여백과 가림 영역(오른쪽 위 '나중에 보기', 오른쪽 아래 '재생시간')을 보여 줍니다. 가이드선은 저장 이미지에 들어가지 않습니다.</li>
+      <li><strong>저장과 이어하기</strong> — PNG·WebP·JPG 내려받기, 프로젝트 JSON 내보내기·불러오기, 실행 취소 40단계.</li>
+    </ul>
+
+    <h3>안 되는 것</h3>
+    <ul>
+      <li><strong>서버 전송·계정 저장</strong> — 사진과 글자, 편집 설정을 서버로 보내는 기능이 없습니다. 웹폰트(검은고딕·나눔고딕·주아)를 직접 고를 때만 Google Fonts에서 글꼴 파일을 내려받고, 사진·입력한 글자·설정은 전송되지 않습니다.</li>
+      <li><strong>자동 저장</strong> — 작업 내용은 브라우저 메모리에만 있고 저장소(localStorage·IndexedDB)를 쓰지 않아 새로고침하면 사라집니다. 이어서 편집하려면 저장 탭에서 프로젝트 JSON을 먼저 내려받아야 합니다.</li>
+      <li><strong>오프라인 웹폰트</strong> — 웹폰트는 인터넷에서 내려받으므로, 내려받지 못하면 3.5초 안에 시스템 글꼴로 대체됩니다.</li>
+      <li><strong>결과물의 사용 권한 보증</strong> — 올린 사진과 선택한 글꼴의 사용 권한은 직접 확인해야 하고, 결과물을 게시한 뒤의 책임은 게시자에게 있습니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>먼저 알아 둘 점:</strong> 작업 내용은 자동으로 저장되지 않습니다. 브라우저 메모리에만 있어 새로고침하면 사라지니, 이어서 편집할 생각이면 저장 탭에서 <strong>프로젝트 JSON</strong>을 먼저 내려받아 두세요. 결과 이미지는 캔버스에 새로 그려져 원본 사진의 EXIF·GPS 메타데이터가 빠집니다.</p>
+    </div>
+
+    <h2 id="sec-steps">3. 단계별 사용법 — 고르고, 얹고, 내려받는다</h2>
+    <p>화면은 크게 프리셋·템플릿 → 배경 → 텍스트 → 저장 순서로 이어집니다. 처음 써 보는 분은 템플릿을 먼저 고르고 글자만 바꾸는 쪽이 빠릅니다.</p>
+    <ol class="steps">
+      <li><strong>사이즈 프리셋과 템플릿 고르기</strong> — 위쪽 칩에서 크기를 고르고, 템플릿을 눌러 색·글꼴·배치를 바꿉니다.</li>
+      <li><strong>배경 사진과 글자 얹기</strong> — 배경 탭에서 배경·사진을 고르고, 텍스트 탭에서 글자를 고쳐 끌어 옮깁니다.</li>
+      <li><strong>저장 형식 골라 내려받기</strong> — 저장 탭에서 PNG·WebP·JPG를 골라 내려받습니다.</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>도구 주소:</strong> <a class="inline" href="../thumb-maker/">https://yunhaer.com/thumb-maker/</a> — 설치·회원가입 없이 브라우저에서 바로 열립니다.</p>
+    </div>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-edit-canvas.jpg" width="716" height="779" alt="썸네일 제작기에서 유튜브 16:9 1280×720 프리셋을 고르고 IT 테크 템플릿에 썸네일 10초 완성 제목과 부제 배지를 얹은 편집 화면" loading="lazy" decoding="async">
+      <figcaption>유튜브 16:9 프리셋에서 IT·테크 템플릿에 제목·부제·배지를 얹은 편집 화면 — 1280×720. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-options">4. 템플릿·배경·글자 옵션 자세히</h2>
+    <p>템플릿은 어그로·주식, 브이로그·감성, IT·테크, 정보·강의, 뉴스·속보, 블로그 표지 여섯 가지입니다. 템플릿을 골라도 직접 쓴 글자는 지우지 않고, 예시 문구가 남은 칸만 새 예시로 바뀝니다.</p>
+    <p>글자 레이어는 최대 6개이고, 글자 크기는 8~400px까지 조절합니다. 자간·행간·회전(-30~30°), 외곽선(0~40), 그림자·형광펜·박스 강조를 지원합니다.</p>
+    <p>배경은 밤·노을·크림슨·골드·민트·바이올렛 등 그라데이션·패턴 열두 가지와 단색, 내 사진입니다. 사진은 확대 100~300%, 어둡게·블러·비네팅·흑백을 슬라이더로 조절하고, '사진 위 글자 읽기 쉽게'를 누르면 글자색·외곽선·그림자를 자동으로 맞춰 줍니다.</p>
+    <p>안전 영역 가이드는 사방 5% 여백과 가림 영역을 보여 줍니다. 오른쪽 위 '나중에 보기'와 오른쪽 아래 '재생시간' 자리이고, 저장 이미지에는 빠집니다. 실행 취소는 40단계까지 되고, 프로젝트 JSON으로 다른 기기에서 이어서 편집합니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 3. 조절할 수 있는 값 (2026-12-19 실측)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">범위·값</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>글자 레이어</strong></td>
+            <td>최대 6개 (7번째 추가 시 “글자 레이어는 최대 6개까지 만들 수 있습니다” 안내)</td>
+          </tr>
+          <tr>
+            <td><strong>글자 수</strong></td>
+            <td>레이어당 최대 80자</td>
+          </tr>
+          <tr>
+            <td><strong>글자 크기</strong></td>
+            <td>8~400px</td>
+          </tr>
+          <tr>
+            <td><strong>자간</strong></td>
+            <td>-20~40</td>
+          </tr>
+          <tr>
+            <td><strong>외곽선</strong></td>
+            <td>0~40</td>
+          </tr>
+          <tr>
+            <td><strong>회전</strong></td>
+            <td>-30~30°</td>
+          </tr>
+          <tr>
+            <td><strong>사진 확대</strong></td>
+            <td>100~300%</td>
+          </tr>
+          <tr>
+            <td><strong>사진 파일</strong></td>
+            <td>최대 30MB</td>
+          </tr>
+          <tr>
+            <td><strong>실행 취소</strong></td>
+            <td>40단계</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-template-panel.jpg" width="716" height="1200" alt="썸네일 제작기 템플릿 탭에서 어그로 주식, 브이로그 감성, IT 테크, 정보 강의, 뉴스 속보, 블로그 표지 템플릿 중 IT 테크를 선택한 화면" loading="lazy" decoding="async">
+      <figcaption>스타일 템플릿 패널 — IT·테크를 고르면 배경·글꼴·외곽선·배치가 한 번에 바뀝니다. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-test">5. 직접 만들어 보고 용량까지 재봤습니다</h2>
+    <p>개인정보와 브랜드가 없는 샘플 사진으로 유튜브 16:9 썸네일을 직접 만들었습니다. IT·테크 템플릿에 제목 칸에 '썸네일 10초 완성'(10/80자)을, 부제에 '로그인·워터마크 없음', 배지에 '100% 무료'를 넣었습니다.</p>
+    <p>WebP로 저장한 결과는 1280×720, 45,370바이트(44KB)였습니다. 같은 디자인을 PNG로 저장하니 1,022,393바이트(998KB), JPG 품질 92%로 저장하면 107,430바이트(105KB)였습니다. 저장 탭의 예상 용량 표시는 PNG 약 765KB, JPG 약 93KB로 추정치라 실제 파일과 조금 달랐습니다.</p>
+    <p>쇼츠·릴스 9:16(1080×1920) 프리셋으로 바꾸자 제목이 두 줄로 재배치됐습니다. 그때 저장한 JPG는 177,391바이트(173KB)였습니다. 2000×1500 샘플 사진을 배경으로 올리자 'sample_bg.jpg · 2000×1500' 안내가 떴고, 자동 보정과 안전 영역 가이드를 켜니 재생시간 가림 영역이 점선으로 표시됐습니다.</p>
+    <p>내보낸 WebP·PNG·JPG 파일을 열어 보니 EXIF 항목이 0개였습니다. 프로젝트 JSON은 사진을 포함해 1.6MB였고, 불러오면 배치와 글자가 그대로 복원됩니다. 페이지를 열고 업로드·저장·사진 배경·JSON 내보내기까지 외부 요청은 0건, 비GET 요청 0건, 콘솔 오류 0건이었습니다.</p>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 4. 샘플 썸네일 실측 결과 (2026-12-19 직접 실행)</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">결과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>샘플 문구</strong></td>
+            <td>제목 '썸네일 10초 완성'(10/80자) · 부제 '로그인·워터마크 없음' · 배지 '100% 무료'</td>
+          </tr>
+          <tr>
+            <td><strong>유튜브 16:9 WebP</strong></td>
+            <td>1280×720 · 45,370바이트(44KB)</td>
+          </tr>
+          <tr>
+            <td><strong>같은 디자인 PNG</strong></td>
+            <td>1,022,393바이트(998KB)</td>
+          </tr>
+          <tr>
+            <td><strong>같은 디자인 JPG(품질 92%)</strong></td>
+            <td>107,430바이트(105KB)</td>
+          </tr>
+          <tr>
+            <td><strong>저장 탭 예상 용량</strong></td>
+            <td>PNG 약 765KB · JPG 약 93KB (추정치, 실제 파일과 차이)</td>
+          </tr>
+          <tr>
+            <td><strong>쇼츠 9:16 JPG</strong></td>
+            <td>1080×1920 · 177,391바이트(173KB)</td>
+          </tr>
+          <tr>
+            <td><strong>사진 배경 안내</strong></td>
+            <td>sample_bg.jpg · 2000×1500</td>
+          </tr>
+          <tr>
+            <td><strong>EXIF 항목</strong></td>
+            <td>WebP·PNG·JPG 모두 0개</td>
+          </tr>
+          <tr>
+            <td><strong>프로젝트 JSON</strong></td>
+            <td>사진 포함 1.6MB, 불러오면 배치·글자 그대로 복원</td>
+          </tr>
+          <tr>
+            <td><strong>네트워크·콘솔</strong></td>
+            <td>외부 요청 0건 · 비GET 요청 0건 · 콘솔 오류 0건</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ '썸네일 10초 완성'은 스크린샷 안에 들어 있는 사용자 입력 샘플 제목입니다. 도구가 10초 만에 끝난다는 뜻이 아닙니다.</p>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-save-panel.jpg" width="716" height="1018" alt="썸네일 제작기 저장 탭에서 WebP를 선택하고 1280×720 썸네일을 44KB로 저장 완료한 화면" loading="lazy" decoding="async">
+      <figcaption>저장 탭에서 WebP를 고르고 저장한 결과 — 1280×720, 44KB. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-shorts-canvas.jpg" width="716" height="1160" alt="썸네일 제작기에서 쇼츠 릴스 9:16 1080×1920 프리셋으로 바꾸자 제목 글자가 두 줄로 재배치된 화면" loading="lazy" decoding="async">
+      <figcaption>쇼츠·릴스 9:16(1080×1920) 프리셋 — 같은 글자가 세로 비율에 맞춰 두 줄로 재배치됩니다. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-rules">6. 읽히는 썸네일을 만드는 규칙과 저장 형식</h2>
+    <p>유튜브 16:9는 1280×720이 유튜브 썸네일 표준이고, 파일 크기는 2MB 이하를 권장합니다. 쇼츠·릴스 9:16은 1080×1920, 블로그 1:1은 1000×1000입니다. 카드뉴스는 1080×1350, OG 배너는 1200×630입니다.</p>
+    <p>크기를 맞췄으면, 작은 화면에서도 읽히는지 아래 규칙으로 한 번 더 점검해 보세요.</p>
+    <ul>
+      <li><strong>제목은 6~12자로 짧게</strong> — 모바일 피드에서는 썸네일이 손톱만 해집니다.</li>
+      <li><strong>외곽선을 꼭 넣으세요</strong> — 사진 위 흰 글자는 밝은 부분에서 사라집니다.</li>
+      <li><strong>글자는 3개까지</strong> — 메인 제목, 서브 제목, 배지 하나면 충분합니다.</li>
+      <li><strong>색은 두 가지 계열로</strong> — 어두운 배경과 노랑·빨강 강조를 나누면 시선이 제목으로 갑니다.</li>
+      <li><strong>얼굴·제품은 한쪽에</strong> — 한쪽에 사진을 두고 반대쪽에 글자를 배치하세요.</li>
+      <li><strong>안전 영역을 지켜</strong> 오른쪽 아래 재생시간에 글자가 가리지 않게 안쪽에 둡니다.</li>
+      <li><strong>글자는 20% 이하로</strong> — 유튜브 썸네일에는 글자가 20% 이하로 들어가는 편이 좋습니다.</li>
+      <li><strong>과장·혐오 표현으로 클릭을 유도하면</strong> 유튜브 정책 위반이 될 수 있습니다.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table class="data">
+        <caption>표 5. 저장 형식 비교 (2026년 12월 기준)</caption>
+        <thead>
+          <tr>
+            <th scope="col">형식</th>
+            <th scope="col">특징</th>
+            <th scope="col">쓰기 좋은 곳</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PNG</strong></td>
+            <td>무손실</td>
+            <td>글자 경계가 또렷해야 할 때. 둥근 모서리는 투명하게 저장됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>WebP</strong></td>
+            <td>가장 가벼움</td>
+            <td>유튜브 업로드·용량을 아낄 때</td>
+          </tr>
+          <tr>
+            <td><strong>JPG</strong></td>
+            <td>호환성 좋음</td>
+            <td>범용 업로드. 품질 85~92%. 둥근 모서리는 흰색으로 채워집니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※ 업로드용은 WebP나 JPG 품질 85~92%가 안전합니다. 유튜브는 업로드 후 썸네일을 다시 압축하므로 JPG는 품질을 높게 잡거나 WebP를 고르세요.</p>
+
+    <h2 id="sec-privacy">7. 개인정보 보호와 꼭 알아 둘 점</h2>
+    <p>페이지를 열 때 외부 요청이 0건이고, 사진과 글자는 브라우저 Canvas 안에서만 합성됩니다. 만든 이미지는 저장 버튼을 누를 때에만 기기로 내려받습니다.</p>
+    <p>결과 이미지는 캔버스에 새로 그려져 원본 사진의 EXIF·GPS가 빠집니다. 작업 내용은 브라우저 메모리에만 있어 새로고침하면 사라지고, 저장소(localStorage·IndexedDB)는 쓰지 않습니다. 이어서 편집하려면 저장 탭에서 프로젝트 JSON을 먼저 내려받아 두세요.</p>
+    <p>웹폰트(검은고딕·나눔고딕·주아)는 직접 고를 때만 Google Fonts에서 받습니다. 내려받지 못하면 3.5초 안에 시스템 글꼴로 대체합니다. 올린 사진과 선택한 글꼴의 사용 권한은 직접 확인해야 하고, 결과물을 게시한 뒤의 책임은 게시자에게 있습니다.</p>
+    <p>모서리를 둥글게 하면 PNG에서는 투명해지고 JPG에서는 흰색으로 채워집니다. 사진은 꽉 채우도록 배치되니, 잘린 부분은 확대와 위치로 조정하세요.</p>
+
+    <figure class="hero">
+      <img src="images/thumb-maker-photo-canvas.jpg" width="716" height="779" alt="썸네일 제작기에서 배경 사진을 넣고 자동 보정과 유튜브 안전 영역 가이드를 켠 편집 화면, 오른쪽 아래 재생시간 영역이 점선으로 표시됨" loading="lazy" decoding="async">
+      <figcaption>'사진 위 글자 읽기 쉽게' 자동 보정과 유튜브 안전 영역 가이드 — 가이드선은 저장 이미지에 들어가지 않습니다. (2026-12-19 직접 캡처)</figcaption>
+    </figure>
+
+    <h2 id="sec-check">8. 체크포인트와 한계</h2>
+    <p>썸네일을 저장하기 전에 아래 다섯 가지만 훑어보세요.</p>
+    <ul class="check">
+      <li>제목은 6~12자로 짧게, 외곽선 두께 8~14를 주면 어떤 배경에서도 글자가 살아납니다.</li>
+      <li>유튜브 업로드용은 JPG(품질 85~92%)나 WebP를 고르면 2MB를 훌쩍 밑돕니다.</li>
+      <li>안전 영역 가이드로 오른쪽 아래 재생시간과 겹치지 않게 배치하세요.</li>
+      <li>작업을 이어서 하려면 저장 탭의 프로젝트 JSON 내보내기를 먼저 누르세요.</li>
+      <li>사진·글꼴의 사용 권한과 게시 후 책임은 직접 확인하세요.</li>
+    </ul>
+    <p>이 도구는 브라우저에서 바로 쓰는 참고용 무료 도구입니다. 아래 한계를 알고 쓰면 헷갈리는 일이 줄어듭니다.</p>
+    <ul>
+      <li><strong>브라우저·기기 성능에 따라 결과가 달라질 수 있습니다.</strong> 도구 업데이트로 지원 형식과 결과가 바뀔 수도 있습니다.</li>
+      <li><strong>웹폰트는 인터넷에서 내려받습니다.</strong> 오프라인이거나 내려받지 못하면 3.5초 안에 시스템 글꼴로 대체됩니다.</li>
+      <li><strong>작업 내용은 자동 저장되지 않습니다.</strong> 새로고침하면 사라지므로 프로젝트 JSON으로 보관하세요.</li>
+      <li><strong>결과물의 최종 확인과 사용 책임은 이용자 본인에게 있습니다.</strong></li>
+    </ul>
+
+    <h2 id="sec-related">9. 같이 쓰면 좋은 도구</h2>
+    <ul class="tool-list">
+      <li><a href="../image-tools/">이미지 용량 압축·리사이즈·포맷 변환기</a><span>썸네일 배경 사진을 미리 줄이거나 다른 형식으로 바꿀 때.</span></li>
+      <li><a href="../ai-upscaler/">AI 화질 업스케일러</a><span>썸네일 사진이 흐릴 때 2배로 키워 쓰는 도구.</span></li>
+      <li><a href="../qr-studio/">QR 코드 스튜디오</a><span>매장·명함·메뉴 링크 QR을 꾸며 만드는 도구. <a class="inline" href="./qr-studio-guide.html">QR 코드 스튜디오 가이드</a>에 정리했습니다.</span></li>
+      <li><a href="../pdf-tools/">PDF 보안 도구</a><span>합치기·분할·압축·PDF→이미지 변환.</span></li>
+      <li><a href="./video-audio-subtitle-thumbnail-qa-checklist.html">영상 올리기 전 5분 점검 체크리스트</a><span>168px 썸네일 가독성까지 확인하는 업로드 전 검수 루틴.</span></li>
+      <li><a href="./youtube-description-first-two-lines-guide.html">유튜브 설명란 첫 두 줄 작성법</a><span>썸네일을 누르게 만든 다음, 검색과 클릭을 이어 주는 설명란 작성법.</span></li>
+    </ul>
+
+    <h2 id="sec-faq">10. 자주 묻는 질문 (FAQ)</h2>
+    <details class="faq">
+      <summary>Q. 썸네일이 서버로 업로드되나요?</summary>
+      <p>아니요. 외부 요청 0건이고, 사진과 글자는 브라우저 Canvas 안에서만 합성됩니다. 웹폰트를 직접 고를 때만 Google Fonts에서 글꼴 파일을 내려받고, 사진·입력한 글자·설정은 전송되지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 워터마크가 붙나요? 상업적으로 써도 되나요?</summary>
+      <p>워터마크는 없습니다. 다만 올린 사진과 선택한 글꼴의 라이선스는 직접 확인하세요. 결과물을 게시한 뒤의 책임은 게시자에게 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 유튜브 썸네일 규격은 어떻게 되나요?</summary>
+      <p>1280×720(16:9), 파일 크기 2MB 이하입니다. JPG 품질 85~92%나 WebP를 권합니다. 업로드 후 유튜브가 다시 압축하므로 JPG는 품질을 높게 잡거나 WebP를 고르세요.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 글자가 재생시간 표시에 가려지지 않게 하려면?</summary>
+      <p>상단 '안전 영역'을 켜고 오른쪽 아래 재생시간 영역을 피하세요. 사방 5% 여백과 '나중에 보기' 가림 영역도 함께 표시되며, 가이드선은 저장 이미지에 들어가지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 템플릿을 골랐는데 글자가 그대로인 이유는?</summary>
+      <p>직접 쓴 글자는 지우지 않고, 예시 문구가 남은 칸만 새 예시로 바뀝니다. 그래서 이미 쓴 제목은 템플릿을 바꿔도 그대로 남습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 웹폰트가 적용되지 않을 때는?</summary>
+      <p>기본은 기기 글꼴이고, 웹폰트(검은고딕·나눔고딕·주아)는 고를 때만 Google Fonts에서 받습니다. 내려받지 못하면 3.5초 안에 시스템 글꼴로 자동 대체됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>Q. 작업하던 내용을 나중에 이어서 편집할 수 있나요?</summary>
+      <p>저장 탭에서 프로젝트 JSON을 내보낸 뒤 불러오면 배치와 글자가 그대로 복원됩니다. 작업 내용은 브라우저 메모리에만 있어 새로고침하면 사라지므로, 저장 탭에서 프로젝트 JSON을 먼저 내려받아 두세요.</p>
+    </details>
+
+    <h2 id="sec-disclaimer">11. 면책·법적 고지와 공식 출처</h2>
+
+    <section class="box" aria-label="면책·법적 고지">
+      <span class="updated">기준일 2026-12-30</span>
+      <h2>면책·법적 고지</h2>
+      <p>이 글은 2026년 12월 30일 기준으로 작성했습니다. <strong>본 글 작성자는 관련 분야 전문가가 아니며</strong>, yunhaer.com의 모든 도구와 글은 <strong>일반 정보·참고용</strong>입니다.</p>
+      <p>썸네일 제작기는 사진과 글자를 브라우저 안에서 합성해 이미지 파일을 만들어 주는 <strong>비전문가 참고용 무료 도구</strong>입니다. 도구 업데이트로 지원 형식과 결과가 달라질 수 있고, 브라우저·기기 성능에 따라서도 달라질 수 있습니다.</p>
+      <p>결과물은 참고용이며, <strong>원본 파일은 반드시 별도로 보관</strong>하시기 바랍니다. 올린 사진·글꼴의 사용 권한과 게시 후 책임, <strong>최종 확인과 사용에 대한 책임은 이용자 본인</strong>에게 있습니다. 유튜브 썸네일 규격과 정책은 이후 바뀔 수 있으니 업로드 전 공식 안내를 확인하세요.</p>
+      <p>자세한 내용은 <a href="../disclaimer.html">면책·법적 고지</a> · <a href="../terms.html">이용약관</a> · <a href="../privacy.html">개인정보처리방침</a>을 확인해 주세요. 오류 제보와 문의는 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a>으로 받습니다.</p>
+    </section>
+
+    <section class="box" aria-label="출처">
+      <h2>이 글이 참고한 자료</h2>
+      <p>도구의 프리셋·옵션·용량·실측 수치는 2026년 12월 19일 현재 <a href="../thumb-maker/">썸네일 제작기 도구 페이지</a>에서 직접 실행해 확인한 값과 2026년 12월 30일 다시 대조한 내용을 기준으로 정리했습니다. 아래 공식 출처 링크는 모두 정상 접속을 확인했습니다.</p>
+      <div class="sources">
+        <a href="../" rel="noopener">YUNHAER 웹도구 허브</a>
+        <a href="../thumb-maker/" rel="noopener">썸네일 제작기 도구</a>
+        <a href="../thumb-maker/privacy.html" rel="noopener">썸네일 제작기 개인정보처리방침</a>
+        <a href="./">블로그</a>
+        <a href="../about.html">소개</a>
+        <a href="../disclaimer.html">면책·법적 고지</a>
+        <a href="../contact.html">문의</a>
+        <a href="https://developer.mozilla.org/ko/docs/Web/API/Canvas_API" rel="noopener" target="_blank">MDN Web Docs — Canvas API</a>
+        <a href="https://developer.mozilla.org/ko/docs/Web/API/File_API" rel="noopener" target="_blank">MDN Web Docs — File API</a>
+        <a href="https://support.google.com/youtube/answer/72431" rel="noopener" target="_blank">YouTube 고객센터 — 맞춤 이미지 &amp; 썸네일</a>
+        <a href="https://fonts.google.com/" rel="noopener" target="_blank">Google Fonts</a>
+        <a href="https://www.privacy.go.kr/" rel="noopener" target="_blank">개인정보 포털</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="back-row" aria-label="이전·다음 이동">
+    <a href="./">← 블로그 목록으로</a>
+    <a href="../thumb-maker/">썸네일 제작기 바로 가기 →</a>
+  </nav>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="lines">
+      <span>© 2026 YUNHAER 웹도구 · 대표 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="../">도구 모음</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.html">사이트맵</a></span>
+    </div>
+    <nav class="policy" aria-label="소개·약관·정책·문의">
+      <a href="../about.html">소개</a> ·
+      <a href="../terms.html">이용약관</a> ·
+      <a href="../privacy.html">개인정보처리방침</a> ·
+      <a href="../disclaimer.html">면책·법적 고지</a> ·
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
