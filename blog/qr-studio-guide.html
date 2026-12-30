@@ -48,6 +48,65 @@
   "url": "https://yunhaer.com/blog/qr-studio-guide.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://yunhaer.com/blog/qr-studio-guide.html#faq",
+  "url": "https://yunhaer.com/blog/qr-studio-guide.html",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "QR 코드에 유효기간이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 내용을 QR 안에 직접 담기 때문에 만든 서버가 사라져도 계속 읽힙니다. 다만 담은 목적지 주소가 바뀌면 열리지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입이나 워터마크가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 페이지를 열면 바로 만들 수 있고, 결과물에 워터마크가 들어가지 않습니다. 광고는 붙을 수 있지만 기능은 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "와이파이 QR은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR 안에 WIFI:T:WPA;S:이름;P:비밀번호;; 형식의 표준 문자열이 들어갑니다. 아이폰·안드로이드 기본 카메라로 찍으면 바로 연결 안내가 뜹니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가운데에 로고를 넣어도 스캔되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. 로고를 넣으면 오류 복원 등급을 H(약 30%)로 올려 줍니다. 로고는 전체의 20~25% 크기를 권하고, 가려지는 칸은 비워 둡니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PNG와 SVG 중 무엇으로 저장해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄·현수막·명함처럼 크게 쓸 때는 SVG가 안전합니다. 화면·SNS용은 PNG 1024px면 충분하고, 큰 출력은 2048px를 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 QR이 실제로 읽히는지 확인할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "도구 안에 자동 스캔 버튼이 따로 있지는 않습니다. 대신 이 글을 쓰면서 링크·와이파이·명함 QR을 1024px PNG로 저장해 다시 디코더로 읽어 확인했고, 주소와 WIFI 문자열, vCard가 원래 내용 그대로 복원됐습니다. 인쇄 전에는 휴대폰 카메라로 한 번 직접 찍어 확인하시기 바랍니다."
+      }
+    }
+  ]
+}
+</script>
 <style>
   *,*::before,*::after{ box-sizing:border-box; }
   :root{
