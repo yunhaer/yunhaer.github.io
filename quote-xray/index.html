@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>견적서 비교 해부기 — 업체별 견적 항목·주의 문구 비교 (비공식 참고용)</title>
+<meta name="description" content="업체 2~3곳의 견적서를 붙여넣거나 .txt·.csv 파일로 넣으면 브라우저 메모리 안에서만 누락 항목·단가·수량·주의 문구·부가세 기준을 나란히 비교하고 재확인 질문지를 만들어 주는 비공식 참고용 도구입니다. 서버 전송·저장 0, 창을 닫으면 즉시 삭제. 기준일 2027-01-01.">
+<meta name="keywords" content="견적서 비교,견적 비교,견적서 검토,인테리어 견적,포장이사 견적,차량 수리 견적,외주 견적,프리랜서 견적,누락 항목,단가 비교,주의 문구,부가세 별도,재확인 질문,비공식 참고용">
+<meta name="author" content="견적서 비교 해부기 (비공식 참고용)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070d1f" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-adsense-account" content="ca-pub-4800351308415191">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800351308415191" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://yunhaer.com/quote-xray/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M14 18h36M14 32h24M14 46h30' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='32' r='6' fill='%23fde047'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="견적서 비교 해부기 (비공식 참고용)">
+<meta property="og:title" content="견적서 비교 해부기 — 업체별 견적 항목·주의 문구 비교 (비공식 참고용)">
+<meta property="og:description" content="업체 2~3곳 견적서를 브라우저 메모리 안에서만 비교해 누락 항목·단가 차이·주의 문구·VAT 기준 차이를 정리하고 재확인 질문지를 만들어 드립니다. 서버 전송·저장 0. 비공식 참고용 · 기준일 2027-01-01.">
+<meta property="og:image" content="https://yunhaer.com/quote-xray/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="견적서 비교 해부기 — 비공식 참고용">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.com/quote-xray/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="견적서 비교 해부기 — 업체별 견적 항목·주의 문구 비교 (비공식 참고용)">
+<meta name="twitter:description" content="견적서 2~3곳을 브라우저에서 비교해 누락 항목·단가 차이·주의 문구·재확인 질문지를 정리하는 비공식 참고용 도구. 서버 전송·저장 0.">
+<meta name="twitter:image" content="https://yunhaer.com/quote-xray/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "견적서 비교 해부기 (비공식 참고용)",
+      "url": "https://yunhaer.com/quote-xray/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "업체 2~3곳의 견적서를 브라우저 메모리에서만 해석해 누락 항목·항목별 단가·수량·주의 문구·부가세 기준 차이를 비교하고 재확인 질문지를 만들어 주는 비전문가 제작 비공식 참고용 도구. 서버 전송·저장 0.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "업체 2~3곳 견적서 텍스트 붙여넣기·.txt/.csv 파일 읽기",
+        "인테리어·포장이사·차량 수리·외주/프리랜서 업종 샘플 4종",
+        "누락 항목 체크·항목별 단가·수량 비교",
+        "주의 문구 자동 감지·업체별 건수 집계",
+        "부가세(VAT) 기준 통일 토글",
+        "재확인 질문지 자동 생성·원클릭 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "견적서 내용이 서버로 전송되거나 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 붙여넣은 견적서와 파일은 100% 브라우저 메모리 안에서만 처리되며 서버 전송 0건, 브라우저 저장 0건입니다. 창을 닫으면 즉시 사라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 비교 결과를 그대로 계약 기준으로 봐도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 자동 줄 해석과 유사 항목 매칭은 오류가 있을 수 있는 비공식 참고용 결과이며 법적·계약상 효력이 없습니다. 최종 금액과 조건은 업체 또는 전문가에게 직접 확인해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세 기준이 섞여 있으면 어떻게 비교하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "결과 상단의 부가세 기준 토글에서 VAT 포함(10% 환산) 또는 VAT 별도(공급가 환산)을 고르면 같은 기준으로 환산해 총액과 항목 금액을 비교합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f3f5fb; --bg-soft:#e8edf7; --card:#ffffff; --text:#0b1220; --soft:#33405a; --muted:#64708a;
+    --border:#e2e7f0; --border-strong:#cdd6e5; --brand:#1d4ed8; --brand-2:#4f46e5; --brand-soft:#eaf1ff;
+    --teal:#0f766e; --teal-soft:#ccfbf1; --amber:#b45309; --amber-soft:#fef3c7; --rose:#be123c; --rose-soft:#ffe4e6;
+    --purple:#6d28d9; --purple-soft:#ede9fe; --mark-bg:#fde047; --mark-text:#111827;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 30px -18px rgba(15,23,42,.35);
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#070b14; --bg-soft:#0d1424; --card:#101828; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+    --border:#1f2a3f; --border-strong:#2c3b56; --brand:#8fb0ff; --brand-2:#c4b5fd; --brand-soft:#16213d;
+    --teal:#5eead4; --teal-soft:#0f2f2c; --amber:#fcd34d; --amber-soft:#3a2a10; --rose:#fda4af; --rose-soft:#3b1622;
+    --purple:#c4b5fd; --purple-soft:#2a1f4d; --mark-bg:#854d0e; --mark-text:#fef9c3;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 34px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme]){
+      --bg:#070b14; --bg-soft:#0d1424; --card:#101828; --text:#eef2fa; --soft:#c3cde0; --muted:#8b97af;
+      --border:#1f2a3f; --border-strong:#2c3b56; --brand:#8fb0ff; --brand-2:#c4b5fd; --brand-soft:#16213d;
+      --teal:#5eead4; --teal-soft:#0f2f2c; --amber:#fcd34d; --amber-soft:#3a2a10; --rose:#fda4af; --rose-soft:#3b1622;
+      --purple:#c4b5fd; --purple-soft:#2a1f4d; --mark-bg:#854d0e; --mark-text:#fef9c3;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 34px -18px rgba(0,0,0,.8);
+      color-scheme:dark;
+    }
+  }
+  [hidden]{ display:none !important; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  a{ color:inherit; text-decoration:none; }
+  button,select,input,textarea{ font:inherit; color:inherit; }
+  button{ cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--brand); outline-offset:2px; border-radius:6px; }
+  .skip{ position:absolute; left:-9999px; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 20px; }
+  .topbar{ background:var(--card); border-bottom:1px solid var(--border); }
+  .topbar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; }
+  .brand{ font-weight:800; font-size:.98rem; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:7px; }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--brand); display:inline-block; }
+  .brand small{ color:var(--muted); font-weight:600; font-size:.78rem; }
+  .top-links{ display:flex; gap:12px; align-items:center; font-size:.82rem; color:var(--muted); flex-wrap:wrap; }
+  .top-links a:hover{ color:var(--brand); }
+  .unofficial-pill{ display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; font-size:.75rem; font-weight:800; color:var(--amber); background:var(--amber-soft); border:1px solid rgba(180,83,9,.25); white-space:nowrap; }
+  .theme-btn{ border:1px solid var(--border-strong); background:var(--card); border-radius:999px; padding:5px 11px; font-size:.76rem; font-weight:700; color:var(--soft); white-space:nowrap; }
+  .theme-btn:hover{ border-color:var(--brand); color:var(--brand); }
+
+  .hero{ padding:26px 0 8px; }
+  .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .badge-lock,.badge-date{ display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; font-size:.82rem; font-weight:700; line-height:1.45; }
+  .badge-lock{ background:var(--teal-soft); color:var(--teal); border:1px solid rgba(15,118,110,.22); }
+  .badge-date{ background:var(--card); color:var(--soft); border:1px solid var(--border); font-weight:600; }
+  .unofficial-line{ margin:0 0 8px; font-size:.86rem; font-weight:700; color:var(--amber); }
+  h1{ margin:0 0 8px; font-size:clamp(1.6rem,4.6vw,2.35rem); line-height:1.22; letter-spacing:-.035em; }
+  h1 .h1-tag{ display:inline-block; vertical-align:middle; margin-left:8px; font-size:.78rem; letter-spacing:0; padding:4px 10px; border-radius:999px; background:var(--amber-soft); color:var(--amber); font-weight:800; }
+  h1 small{ display:block; margin-top:6px; font-size:clamp(.95rem,2.6vw,1.12rem); font-weight:700; color:var(--soft); letter-spacing:-.02em; }
+  .lead{ margin:10px 0 14px; color:var(--soft); font-size:.95rem; max-width:860px; }
+  .top-disclaimer{ background:var(--amber-soft); border:1px solid rgba(180,83,9,.25); border-radius:12px; padding:10px 14px; font-size:.82rem; color:var(--text); line-height:1.6; }
+  .top-disclaimer strong{ font-weight:800; }
+
+  section.block{ margin-top:26px; }
+  h2.sec-title{ font-size:1.12rem; letter-spacing:-.025em; margin:0 0 12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  h2.sec-title .step{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:8px; background:var(--brand); color:#fff; font-size:.8rem; font-weight:800; flex:0 0 auto; }
+  html[data-theme="dark"] h2.sec-title .step{ color:#0b1220; }
+  .muted{ color:var(--muted); font-size:.85rem; }
+
+  .sample-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px 12px; box-shadow:var(--shadow); }
+  .sample-row label{ display:inline-flex; align-items:center; gap:6px; font-size:.82rem; color:var(--muted); font-weight:600; }
+  .btn{ border:1px solid var(--border-strong); background:var(--card); border-radius:10px; padding:9px 14px; font-size:.86rem; font-weight:700; transition:.15s; line-height:1.3; }
+  .btn:hover{ border-color:var(--brand); color:var(--brand); }
+  .btn.primary{ background:var(--brand); border-color:var(--brand); color:#fff; }
+  .btn.primary:hover{ filter:brightness(1.07); color:#fff; }
+  html[data-theme="dark"] .btn.primary{ color:#0b1220; }
+  .btn.ghost{ background:transparent; }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+  select,textarea{ background:var(--card); border:1px solid var(--border-strong); border-radius:9px; padding:8px 10px; font-size:.85rem; max-width:100%; }
+  select{ padding:8px 10px; }
+
+  .vendor-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .vendor-card{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column; gap:9px; }
+  #vendor-c{ grid-column:1/-1; }
+  .v-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .v-id{ display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.95rem; letter-spacing:-.02em; }
+  .v-vat{ display:inline-flex; align-items:center; gap:6px; font-size:.78rem; color:var(--muted); font-weight:600; }
+  .v-vat select{ padding:5px 8px; font-size:.78rem; border-radius:8px; }
+  .v-text{ width:100%; min-height:172px; resize:vertical; line-height:1.55; font-size:.83rem; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace; }
+  .v-text::placeholder{ color:var(--muted); opacity:.85; }
+  .v-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:.76rem; }
+  .file-btn{ display:inline-flex; align-items:center; gap:5px; border:1px solid var(--border-strong); background:var(--bg); border-radius:9px; padding:6px 10px; font-weight:700; cursor:pointer; color:var(--soft); }
+  .file-btn:hover{ border-color:var(--brand); color:var(--brand); }
+  .file-btn input[type=file]{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .v-file{ color:var(--muted); word-break:break-all; }
+  .v-parse{ margin-left:auto; font-weight:700; color:var(--soft); text-align:right; }
+  .v-parse.parse-empty{ color:var(--muted); font-weight:600; }
+  .v-parse.parse-warn{ color:var(--amber); }
+  .drop-note{ margin:12px 2px 0; font-size:.78rem; color:var(--muted); line-height:1.7; }
+  .drop-note code{ background:var(--bg-soft); padding:1px 5px; border-radius:5px; font-size:.75rem; }
+
+  .panel{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:var(--shadow); }
+
+  .placeholder{ text-align:center; padding:30px 18px; color:var(--soft); font-size:.92rem; }
+  .placeholder .ph-ico{ font-size:1.9rem; margin-bottom:6px; }
+  .placeholder strong{ color:var(--text); }
+  .placeholder-detail{ margin-top:8px; font-size:.82rem; color:var(--amber); font-weight:700; }
+
+  .result-top{ display:flex; flex-direction:column; gap:10px; }
+  .vat-row{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+  .vat-label{ font-size:.82rem; font-weight:800; color:var(--soft); }
+  .seg{ display:inline-flex; flex-wrap:wrap; background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:3px; gap:3px; }
+  .segbtn{ border:0; background:transparent; border-radius:9px; padding:7px 12px; font-size:.8rem; font-weight:700; color:var(--soft); }
+  .segbtn[aria-pressed="true"]{ background:var(--brand); color:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  html[data-theme="dark"] .segbtn[aria-pressed="true"]{ color:#0b1220; }
+  .vat-note{ font-size:.78rem; color:var(--muted); flex:1 1 220px; min-width:0; }
+  .warn-banner{ background:var(--amber-soft); border:1px solid rgba(180,83,9,.28); border-radius:10px; padding:9px 12px; font-size:.82rem; color:var(--text); line-height:1.6; }
+
+  .sum-grid{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .sum-card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 13px; box-shadow:var(--shadow); min-width:0; }
+  .sum-label{ display:block; font-size:.74rem; color:var(--muted); font-weight:700; margin-bottom:2px; }
+  .sum-card strong{ font-size:1.12rem; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.3; display:block; }
+  .sum-card .sum-sub{ display:block; margin-top:3px; font-size:.72rem; color:var(--muted); line-height:1.45; }
+  .sum-card.low strong{ color:var(--teal); }
+  .sum-card.high strong{ color:var(--rose); }
+  .sum-card.diff strong{ color:var(--amber); }
+
+  .vendor-summary{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px; }
+  .vsum-card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 13px; box-shadow:var(--shadow); min-width:0; position:relative; }
+  .vsum-card.low{ border-color:rgba(15,118,110,.45); }
+  .vsum-card.high{ border-color:rgba(190,18,60,.4); }
+  .vsum-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+  .rank-tag{ font-size:.68rem; font-weight:800; padding:2px 7px; border-radius:999px; }
+  .rank-low{ background:var(--teal-soft); color:var(--teal); }
+  .rank-high{ background:var(--rose-soft); color:var(--rose); }
+  .vat-badge{ font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--bg-soft); color:var(--soft); }
+  .vsum-total{ font-size:1.16rem; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .vsum-meta{ font-size:.74rem; color:var(--muted); margin-top:2px; line-height:1.5; }
+
+  .vtag{ display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; font-size:.73rem; font-weight:800; white-space:nowrap; line-height:1.55; background:var(--vs); color:var(--v); }
+  .vtag-A{ --v:#1d4ed8; --vs:#dbeafe; }
+  .vtag-B{ --v:#0f766e; --vs:#ccfbf1; }
+  .vtag-C{ --v:#6d28d9; --vs:#ede9fe; }
+  html[data-theme="dark"] .vtag-A{ --v:#93c5fd; --vs:#172a4d; }
+  html[data-theme="dark"] .vtag-B{ --v:#5eead4; --vs:#0f2f2c; }
+  html[data-theme="dark"] .vtag-C{ --v:#c4b5fd; --vs:#2a1f4d; }
+
+  .sub{ margin-top:22px; }
+  .sub-title{ font-size:1rem; letter-spacing:-.02em; margin:0 0 9px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .cnt-badge{ display:inline-flex; padding:1px 8px; border-radius:999px; background:var(--amber-soft); color:var(--amber); font-size:.72rem; font-weight:800; }
+  .subsub-title{ margin:14px 0 7px; font-size:.86rem; font-weight:800; color:var(--soft); }
+  .none-line{ margin:0; font-size:.84rem; color:var(--muted); }
+
+  .miss-item{ border:1px solid var(--border); border-radius:12px; padding:11px 13px; margin-bottom:9px; background:var(--bg); }
+  .miss-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .miss-head strong{ font-size:.92rem; letter-spacing:-.01em; }
+  .miss-matrix{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .miss-cell{ display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:8px; background:var(--card); border:1px solid var(--border); font-size:.76rem; font-weight:700; }
+  .miss-cell.no{ border-color:rgba(180,83,9,.4); background:var(--amber-soft); color:var(--amber); }
+  .miss-hint{ margin:0; font-size:.78rem; color:var(--muted); line-height:1.55; }
+  .nonnum-item{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; border:1px dashed var(--border-strong); border-radius:10px; padding:8px 11px; margin-bottom:7px; font-size:.82rem; background:var(--card); }
+  .nonnum-item strong{ font-size:.86rem; }
+
+  .kw-wrap{ margin-top:14px; }
+  .kw-head{ font-size:.84rem; font-weight:800; color:var(--soft); margin-bottom:7px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .kw-grid{ display:flex; flex-direction:column; gap:5px; }
+  .kw-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); font-size:.78rem; }
+  .kw-row.gap{ border-color:rgba(180,83,9,.4); background:var(--amber-soft); }
+  .kw-name{ font-weight:800; min-width:84px; }
+  .kw-state{ display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-weight:700; font-size:.72rem; background:var(--bg-soft); color:var(--soft); }
+  .kw-state.no{ background:var(--amber); color:#fff; }
+  html[data-theme="dark"] .kw-state.no{ color:#1c1204; }
+
+  .toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:9px; }
+  .toolbar select{ font-size:.82rem; padding:7px 9px; }
+  .count-note{ font-size:.78rem; color:var(--muted); margin-left:auto; }
+
+  .table-wrap{ background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); overflow-x:auto; }
+  table.rtable{ width:100%; border-collapse:collapse; font-size:.82rem; min-width:1060px; }
+  .rtable th{ background:var(--bg-soft); color:var(--soft); font-size:.74rem; text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .rtable th.num,.rtable td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .rtable td{ padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  .rtable tbody tr.rrow:hover{ background:var(--bg); }
+  .rtable td.itemcell{ font-weight:800; font-size:.84rem; }
+  .altnames{ display:block; font-weight:600; font-size:.7rem; color:var(--muted); margin-top:2px; }
+  .vcell-inner{ display:flex; flex-direction:column; align-items:flex-end; gap:1px; line-height:1.4; }
+  .amt{ font-weight:800; font-variant-numeric:tabular-nums; }
+  .amt.low{ color:var(--teal); }
+  .amt.high{ color:var(--rose); }
+  .cell-miss{ display:inline-flex; padding:2px 8px; border-radius:999px; background:var(--amber-soft); color:var(--amber); font-size:.72rem; font-weight:800; }
+  .cell-noprice{ display:inline-flex; padding:2px 8px; border-radius:999px; background:var(--purple-soft); color:var(--purple); font-size:.72rem; font-weight:800; }
+  .unitline{ font-size:.7rem; color:var(--muted); font-weight:600; }
+  .pills{ display:flex; flex-wrap:wrap; gap:4px; }
+  .pill{ display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:.7rem; font-weight:800; white-space:nowrap; line-height:1.55; background:var(--t); color:var(--c); }
+  .st-miss{ --c:#b45309; --t:#fef3c7; }
+  .st-nonnum{ --c:#6d28d9; --t:#ede9fe; }
+  .st-big{ --c:#be123c; --t:#ffe4e6; }
+  .st-ok{ --c:#0f766e; --t:#ccfbf1; }
+  .st-single{ --c:#475569; --t:#e2e8f0; }
+  html[data-theme="dark"] .st-miss{ --c:#fcd34d; --t:#3a2a10; }
+  html[data-theme="dark"] .st-nonnum{ --c:#c4b5fd; --t:#2a1f4d; }
+  html[data-theme="dark"] .st-big{ --c:#fda4af; --t:#3b1622; }
+  html[data-theme="dark"] .st-ok{ --c:#5eead4; --t:#0f2f2c; }
+  html[data-theme="dark"] .st-single{ --c:#cbd5e1; --t:#1e293b; }
+  .empty-result{ padding:22px 14px; text-align:center; color:var(--muted); font-size:.85rem; }
+
+  .caution-chips{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }
+  .cchip{ display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:999px; font-size:.76rem; font-weight:800; background:var(--card); border:1px solid var(--border); color:var(--soft); }
+  .cchip b{ font-variant-numeric:tabular-nums; }
+  .cchip.total{ background:var(--amber-soft); color:var(--amber); border-color:rgba(180,83,9,.25); }
+  .caution-list{ display:flex; flex-direction:column; gap:8px; }
+  .caution-item{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; box-shadow:var(--shadow); }
+  .caution-head{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+  .c-ctx{ font-size:.8rem; font-weight:800; color:var(--soft); }
+  .cphrase{ display:inline-flex; padding:1px 7px; border-radius:999px; background:var(--amber-soft); color:var(--amber); font-size:.68rem; font-weight:800; }
+  .caution-line{ font-size:.82rem; color:var(--soft); line-height:1.6; }
+  mark{ background:var(--mark-bg); color:var(--mark-text); border-radius:4px; padding:0 2px; font-weight:800; }
+  .caution-none{ margin:0; font-size:.84rem; color:var(--muted); }
+
+  .q-intro{ margin:0 0 10px; font-size:.82rem; }
+  .question-out{ white-space:pre-wrap; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px; font-size:.85rem; line-height:1.75; max-height:560px; overflow:auto; user-select:text; }
+  .q-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:10px; }
+  .copy-msg{ font-size:.8rem; font-weight:700; color:var(--muted); }
+  .copy-msg.ok{ color:var(--teal); }
+  .copy-msg.fail{ color:var(--amber); }
+
+  .disclaimer-card{ margin-top:28px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 20px; box-shadow:var(--shadow); }
+  .disclaimer-card h2{ margin:0 0 8px; font-size:1rem; letter-spacing:-.02em; }
+  .disclaimer-card p{ margin:7px 0; font-size:.82rem; color:var(--soft); }
+  .disclaimer-card .base-date{ display:inline-flex; padding:3px 9px; border-radius:999px; background:var(--bg-soft); font-weight:800; font-size:.76rem; color:var(--soft); margin-bottom:4px; }
+  footer.site-foot{ margin:22px 0 34px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; font-size:.78rem; color:var(--muted); }
+  footer.site-foot nav{ display:flex; flex-wrap:wrap; gap:12px; }
+  footer.site-foot a:hover{ color:var(--brand); }
+
+  @media (max-width: 960px){
+    .sum-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .vendor-summary{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 760px){
+    .wrap{ padding:0 14px; }
+    .vendor-grid{ grid-template-columns:1fr; }
+    #vendor-c{ grid-column:auto; }
+    .sum-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .vendor-summary{ grid-template-columns:1fr; }
+    .toolbar .count-note{ width:100%; margin-left:0; }
+    .table-wrap{ background:transparent; border:0; box-shadow:none; overflow:visible; }
+    table.rtable{ min-width:0; width:100%; display:block; }
+    .rtable thead{ display:none; }
+    .rtable tbody{ display:block; }
+    .rtable tr.rrow{ display:block; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin:0 0 10px; box-shadow:var(--shadow); }
+    .rtable tbody tr.rrow:hover{ background:var(--card); }
+    .rtable tr.rrow td{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; border:0; padding:3px 0; text-align:right; white-space:normal; }
+    .rtable tr.rrow td::before{ content:attr(data-label); flex:0 0 auto; font-size:.73rem; font-weight:700; color:var(--muted); text-align:left; }
+    .rtable tr.rrow td.itemcell{ display:block; text-align:left; padding-bottom:5px; }
+    .rtable tr.rrow td.itemcell::before{ content:none; }
+    .rtable tr.rrow td.pillcell{ display:flex; align-items:flex-start; }
+    .rtable td.num{ text-align:right; }
+    .vcell-inner{ align-items:flex-end; }
+    .hero{ padding-top:18px; }
+    .altnames{ text-align:left; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+<script>
+  (function(){
+    try{
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    }catch(e){ document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" hidden>본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://yunhaer.com/"><span class="dot" aria-hidden="true"></span>YUNHAER <small>무료 웹도구</small></a>
+    <div class="top-links">
+      <span class="unofficial-pill">비공식 참고용</span>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="다크/라이트 모드 전환">🌙 다크 모드</button>
+      <a href="https://yunhaer.com/">도구 모음</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div class="badges">
+      <span class="badge-lock" id="local-badge">🔒 100% 브라우저 메모리 처리 · 서버 전송·저장 0 · 창 닫으면 즉시 삭제</span>
+      <span class="badge-date">기준일 2027-01-01</span>
+    </div>
+    <p class="unofficial-line">비공식 참고용 · 특정 업체·플랫폼과 제휴·인증 관계가 없는 독립 도구입니다.</p>
+    <h1>견적서 비교 해부기 <span class="h1-tag">비공식 참고용</span>
+      <small>업체별 견적 항목·단가·주의 문구를 나란히 비교</small>
+    </h1>
+    <p class="lead">업체 2~3곳의 견적서를 붙여넣거나 파일로 넣으면, 브라우저 메모리 안에서만 <strong>누락 항목·항목별 단가·수량·금액 차이·주의 문구·부가세 기준 차이</strong>를 정리하고, 카톡·문자에 바로 붙여넣을 <strong>재확인 질문지</strong>를 만들어 드립니다. 견적서 내용은 어디에도 전송·저장하지 않습니다.</p>
+    <div class="top-disclaimer" role="note">
+      ⚠️ <strong>한 줄 요약:</strong> 2027-01-01 기준 비전문가가 만든 <strong>비공식 참고용</strong> 견적 비교 도구입니다. 자동 줄 해석·유사 항목 매칭에 오류가 있을 수 있고, 법적·계약상 효력이 없습니다. 결과에 따른 분쟁·손해에 운영자는 책임지지 않으니 최종 금액과 조건은 업체·전문가에게 직접 확인해 주세요.
+    </div>
+  </section>
+
+  <section class="block" id="inputsec" aria-labelledby="input-title">
+    <h2 class="sec-title" id="input-title"><span class="step">1</span>견적서 넣기 (업체 2~3곳)</h2>
+    <div class="sample-row">
+      <label for="preset">업종 샘플
+        <select id="preset">
+          <option value="interior">인테리어</option>
+          <option value="moving">포장이사</option>
+          <option value="car">차량 수리</option>
+          <option value="freelance">외주/프리랜서</option>
+        </select>
+      </label>
+      <button type="button" class="btn primary" id="btn-sample">샘플 데이터로 체험하기</button>
+      <button type="button" class="btn ghost" id="btn-reset">초기화</button>
+      <button type="button" class="btn" id="btn-toggle-c" aria-expanded="false" aria-controls="vendor-c">+ 업체 C 추가</button>
+    </div>
+
+    <div class="vendor-grid" id="vendor-grid">
+      <div class="vendor-card" data-vendor="A">
+        <div class="v-head">
+          <span class="v-id"><span class="vtag vtag-A">A업체</span></span>
+          <label class="v-vat">부가세
+            <select id="vat-A" aria-label="A업체 부가세 기준">
+              <option value="auto">자동 감지</option>
+              <option value="included">포함</option>
+              <option value="excluded">별도</option>
+            </select>
+          </label>
+        </div>
+        <textarea class="v-text" id="text-A" spellcheck="false" aria-label="A업체 견적서 내용" placeholder="한 줄에 항목 하나씩 붙여넣어 주세요.&#10;예)&#10;철거 공사 1식 1,200,000원&#10;도배|실크벽지|32평|45000|1440000&#10;폐기물 처리 별도&#10;부가세 별도"></textarea>
+        <div class="v-foot">
+          <label class="file-btn">파일 선택 (.txt/.csv)<input type="file" id="file-A" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+          <span class="v-file" id="filelabel-A"></span>
+          <span class="v-parse parse-empty" id="parse-A">견적서 내용을 넣거나 위에서 샘플을 눌러 보세요.</span>
+        </div>
+      </div>
+
+      <div class="vendor-card" data-vendor="B">
+        <div class="v-head">
+          <span class="v-id"><span class="vtag vtag-B">B업체</span></span>
+          <label class="v-vat">부가세
+            <select id="vat-B" aria-label="B업체 부가세 기준">
+              <option value="auto">자동 감지</option>
+              <option value="included">포함</option>
+              <option value="excluded">별도</option>
+            </select>
+          </label>
+        </div>
+        <textarea class="v-text" id="text-B" spellcheck="false" aria-label="B업체 견적서 내용" placeholder="한 줄에 항목 하나씩 붙여넣어 주세요.&#10;예)&#10;철거 공사,1식,&quot;1,000,000원&quot;&#10;도배,합지벽지,32평,32000,1024000&#10;사다리차 별도&#10;부가세 포함"></textarea>
+        <div class="v-foot">
+          <label class="file-btn">파일 선택 (.txt/.csv)<input type="file" id="file-B" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+          <span class="v-file" id="filelabel-B"></span>
+          <span class="v-parse parse-empty" id="parse-B">견적서 내용을 넣거나 위에서 샘플을 눌러 보세요.</span>
+        </div>
+      </div>
+
+      <div class="vendor-card" id="vendor-c" data-vendor="C" hidden>
+        <div class="v-head">
+          <span class="v-id"><span class="vtag vtag-C">C업체</span></span>
+          <label class="v-vat">부가세
+            <select id="vat-C" aria-label="C업체 부가세 기준">
+              <option value="auto">자동 감지</option>
+              <option value="included">포함</option>
+              <option value="excluded">별도</option>
+            </select>
+          </label>
+        </div>
+        <textarea class="v-text" id="text-C" spellcheck="false" aria-label="C업체 견적서 내용" placeholder="세 번째 업체 견적서가 있으면 여기에 붙여넣어 주세요.&#10;예)&#10;철거 공사 1식 1,350,000원&#10;폐기물 처리 1식 240,000원&#10;부가세 별도"></textarea>
+        <div class="v-foot">
+          <label class="file-btn">파일 선택 (.txt/.csv)<input type="file" id="file-C" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+          <span class="v-file" id="filelabel-C"></span>
+          <span class="v-parse parse-empty" id="parse-C">세 번째 업체 견적서를 넣으면 함께 비교합니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="drop-note">
+      <strong>지원 형식:</strong> 한 줄에 항목 하나. ① 자유형 <code>철거 공사 1식 1,200,000원</code> · <code>도배 32평 45,000원 1,440,000원</code> ② 파이프 <code>도배|실크벽지|32평|45000|1440000</code> ③ CSV·탭 <code>도배,실크벽지,32평,45000,1440000</code>.
+      금액 없이 <code>별도</code>·<code>협의</code>·<code>실비</code>라고 적힌 줄도 빠뜨리지 않고 추출합니다. <code>부가세 별도</code> 또는 <code>부가세 포함</code> 한 줄을 넣으면 자동으로 감지합니다.
+      <strong>연락처·계좌·사업자번호 같은 개인정보는 입력하지 마세요</strong> — 입력 내용은 브라우저 메모리에서만 처리되고 새로고침하면 사라집니다.
+    </p>
+  </section>
+
+  <section class="block" id="resultsec" aria-labelledby="result-title">
+    <h2 class="sec-title" id="result-title"><span class="step">2</span>비교 해부 결과 <span class="muted" id="result-sub" style="font-weight:600;font-size:.8rem;"></span></h2>
+
+    <div class="panel placeholder" id="result-empty">
+      <div class="ph-ico" aria-hidden="true">🔍</div>
+      <div>견적서를 넣거나 위에서 업종 샘플을 누르면 이 자리에 <strong>누락 항목 · 항목별 단가 비교 · 주의 문구 · 재확인 질문지</strong>가 나타납니다.</div>
+      <div class="placeholder-detail" id="result-empty-detail" hidden></div>
+    </div>
+
+    <div id="result" hidden>
+      <div class="result-top panel">
+        <div class="vat-row">
+          <span class="vat-label">부가세 기준 통일</span>
+          <div class="seg" role="group" aria-label="부가세 기준 통일">
+            <button type="button" class="segbtn" data-vat="asis" aria-pressed="true">입력 그대로</button>
+            <button type="button" class="segbtn" data-vat="included" aria-pressed="false">VAT 포함(10% 환산)</button>
+            <button type="button" class="segbtn" data-vat="excluded" aria-pressed="false">VAT 별도(공급가 환산)</button>
+          </div>
+          <span class="vat-note" id="vat-note"></span>
+        </div>
+        <div class="warn-banner" id="vat-warn" hidden></div>
+      </div>
+
+      <div class="sum-grid" id="sum-grid"></div>
+      <div class="vendor-summary" id="vendor-summary"></div>
+
+      <section class="sub" id="missing-sec" aria-labelledby="missing-title">
+        <h3 class="sub-title" id="missing-title">누락 항목 체크 <span class="cnt-badge" id="missing-count">0건</span></h3>
+        <div class="panel" id="missing-body"></div>
+      </section>
+
+      <section class="sub" id="compare-sec" aria-labelledby="compare-title">
+        <h3 class="sub-title" id="compare-title">항목별 단가·수량 비교</h3>
+        <div class="toolbar">
+          <label for="sort" class="muted" style="font-weight:700;">정렬</label>
+          <select id="sort" aria-label="항목 정렬">
+            <option value="default">누락·차이 큰 순</option>
+            <option value="diff_desc">차이 금액 큰 순</option>
+            <option value="ratio_desc">차이율 큰 순</option>
+            <option value="low_asc">최저 금액 낮은 순</option>
+            <option value="name_asc">항목명순</option>
+          </select>
+          <span class="count-note" id="compare-note"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="rtable" id="ctable">
+            <thead id="cthead"></thead>
+            <tbody id="ctbody"></tbody>
+          </table>
+          <div class="empty-result" id="compare-empty" hidden>표시할 비교 항목이 없습니다.</div>
+        </div>
+      </section>
+
+      <section class="sub" id="caution-sec" aria-labelledby="caution-title">
+        <h3 class="sub-title" id="caution-title">주의 문구 감지</h3>
+        <div class="caution-chips" id="caution-chips"></div>
+        <div class="caution-list" id="caution-list"></div>
+      </section>
+
+      <section class="sub" id="question-sec" aria-labelledby="question-title">
+        <h3 class="sub-title" id="question-title">재확인 질문지</h3>
+        <div class="panel q-panel">
+          <p class="muted q-intro">누락 항목·모호한 표기·금액 차이가 큰 항목·부가세 기준 차이를 바탕으로 만든 중립적인 확인 질문입니다. 필요한 항목만 골라 각 업체에 보내 보세요.</p>
+          <div id="question-out" class="question-out" tabindex="0" aria-label="재확인 질문지"></div>
+          <div class="q-actions">
+            <button type="button" class="btn primary" id="btn-copy-q">질문지 복사</button>
+            <span class="copy-msg" id="copy-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="disclaimer-card" id="disclaimer" aria-labelledby="disclaimer-title">
+    <span class="base-date">기준일 2027-01-01</span>
+    <h2 id="disclaimer-title">면책 및 이용 안내 (비공식 참고용)</h2>
+    <p>이 도구는 <strong>2027-01-01</strong> 기준 비전문가가 만든 <strong>비공식 참고용</strong> 견적 비교 도구입니다. 사용자가 입력·업로드한 견적서 문장을 자동으로 줄 해석하고 유사한 항목 이름을 추정해 매칭하므로, <strong>자동 추출·매칭 오류(항목 누락·오인식·잘못된 묶음)가 있을 수 있습니다.</strong> 업종별 샘플과 핵심 체크 키워드는 일반적인 예시이며 실제 시장·지역·업체 조건과 다를 수 있습니다.</p>
+    <p>특정 업체·플랫폼과 <strong>제휴·인증·후원 관계가 없는 독립 도구</strong>이며, 어떤 업체의 견적이나 행위를 단정·평가하지 않습니다. 표시되는 금액 차이·누락·주의 문구는 모두 “확인 필요” 후보를 뜻하는 참고 정보입니다.</p>
+    <p>이 도구의 결과는 <strong>법적·계약상 효력이 없습니다.</strong> 결과를 근거로 한 분쟁·손해·거래 결정에 대해 운영자는 일체의 책임을 지지 않습니다. 계약 전 최종 금액·작업 범위·자재 등급·부가세 포함 여부는 업체와 직접 확인하고, 필요하면 해당 분야 전문가의 도움을 받는 것을 권장합니다(업체·전문가 직접 확인 권장).</p>
+    <p>붙여넣은 견적서와 파일은 100% 브라우저 메모리 안에서만 처리되며 서버로 전송하지 않고 브라우저에 저장하지도 않습니다. 창을 닫거나 새로고침하면 즉시 사라집니다. 자세한 내용은 <a href="privacy.html" style="color:var(--brand);font-weight:700;text-decoration:underline;">개인정보처리방침</a>을 참고해 주세요.</p>
+  </section>
+
+  <footer class="site-foot">
+    <span>견적서 비교 해부기 · 비공식 참고용 · 기준일 2027-01-01</span>
+    <nav aria-label="푸터 링크">
+      <a href="https://yunhaer.com/">YUNHAER 웹도구 모음</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmt(n){
+    if(n==null || isNaN(n)) return '—';
+    var v = Math.round(Number(n));
+    var neg = v < 0;
+    var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg?'-':'') + s;
+  }
+  function fmtWon(n){ return n==null ? '—' : fmt(n) + '원'; }
+  function trim(s){ return String(s==null?'':s).trim(); }
+  function uniq(arr){
+    var out = [];
+    for(var i=0;i<arr.length;i++){ if(out.indexOf(arr[i])<0) out.push(arr[i]); }
+    return out;
+  }
+
+  /* ---------- 업종 프리셋 (샘플 4종 + 핵심 체크 키워드) ---------- */
+  var PRESETS = {
+    interior: {
+      label: '인테리어',
+      keywords: [
+        ['철거', /철거/], ['폐기물', /폐기물/], ['도배', /도배|벽지/], ['장판', /장판/],
+        ['도장', /도장|페인트/], ['전기', /전기/], ['욕실 타일', /타일/], ['사다리차', /사다리차/],
+        ['보양·청소', /보양|청소/], ['부가세', /부가세|부가가치세|VAT/i]
+      ],
+      samples: {
+        A: [
+          '철거 공사 | 욕실·주방 포함 | 1식 | 1,200,000 | 1,200,000',
+          '폐기물 처리 | 현장 반출 | 1식 | 250,000 | 250,000',
+          '도배 | 실크벽지 (등급 미기재) | 32평 | 45,000 | 1,440,000',
+          '장판 | 강마루 | 18평 | 52,000 | 936,000',
+          '도장 공사 | 친환경 페인트 | 1식 | 850,000 | 850,000',
+          '전기 공사 | 콘센트 6구 교체 | 1식 | 620,000 | 620,000',
+          '욕실 타일 | 300x600 | 12평 | 38,000 | 456,000',
+          '사다리차 | 5톤 | 1회 | 320,000 | 320,000',
+          '보양·청소 | 입주 청소 포함 | 1식 | 350,000 | 350,000',
+          '부가세 별도'
+        ].join('\n'),
+        B: [
+          '철거 공사 1식 1,000,000원',
+          '폐기물 처리 협의',
+          '도배 | 합지벽지 | 32평 | 32,000 | 1,024,000',
+          '장판 | PVC | 18평 | 38,000 | 684,000',
+          '도장 공사 1식 700,000원',
+          '전기 공사 1식 780,000원',
+          '욕실 타일 | 300x600 | 12평 | 42,000 | 504,000',
+          '사다리차 별도',
+          '부가세 포함'
+        ].join('\n'),
+        C: [
+          '철거 공사 | 전체 | 1식 | 1,350,000 | 1,350,000',
+          '폐기물 처리 1식 240,000원',
+          '도배 실크벽지 32평 48,000원 1,536,000원',
+          '장판 강마루 18평 55,000원 990,000원',
+          '도장 공사 1식 900,000원',
+          '전기 배선 공사 1식 580,000원',
+          '욕실 타일 12평 40,000원 480,000원',
+          '사다리차 1회 300,000원 300,000원',
+          '보양·청소 1식 320,000원',
+          '부가세 별도'
+        ].join('\n')
+      }
+    },
+    moving: {
+      label: '포장이사',
+      keywords: [
+        ['운송료', /운송료|이사\s*비/], ['포장재', /포장재|박스/], ['가전', /가전/], ['에어컨', /에어컨/],
+        ['사다리차', /사다리차/], ['입주 청소', /입주\s*청소|청소/], ['정리수납', /정리\s*수납/], ['부가세', /부가세|부가가치세|VAT/i]
+      ],
+      samples: {
+        A: [
+          '이사 운송료 | 5톤 1대 | 1대 | 650,000 | 650,000',
+          '포장재 | 박스·테이프 | 1식 | 120,000 | 120,000',
+          '가전 배송·설치 | 냉장고·세탁기 | 2대 | 80,000 | 160,000',
+          '에어컨 탈거·설치 | 벽걸이 2대 | 2대 | 150,000 | 300,000',
+          '사다리차 | 5톤 | 1회 | 280,000 | 280,000',
+          '입주 청소 | 30평 | 1식 | 220,000 | 220,000',
+          '부가세 포함'
+        ].join('\n'),
+        B: [
+          '포장이사 운송료 5톤 1대 700,000원',
+          '포장재·박스 1식 150,000원',
+          '가전 배송·설치 2대 90,000원 180,000원',
+          '에어컨 설치 2대 150,000원 300,000원',
+          '사다리차 별도',
+          '정리수납 협의',
+          '부가세 별도'
+        ].join('\n'),
+        C: [
+          '이사 운송료 | 5톤 1대 | 1대 | 620,000 | 620,000',
+          '포장재 | 박스·테이프 포함 | 1식 | 100,000 | 100,000',
+          '가전 배송·설치 | 냉장고·세탁기 | 2대 | 75,000 | 150,000',
+          '에어컨 탈거·설치 | 벽걸이 2대 | 2대 | 130,000 | 260,000',
+          '사다리차 | 5톤 | 1회 | 300,000 | 300,000',
+          '입주 청소 | 30평 | 1식 | 200,000 | 200,000',
+          '부가세 별도'
+        ].join('\n')
+      }
+    },
+    car: {
+      label: '차량 수리',
+      keywords: [
+        ['엔진오일', /엔진\s*오일/], ['오일필터', /오일\s*필터/], ['에어컨 필터', /에어컨\s*필터/],
+        ['브레이크 패드', /브레이크\s*패드/], ['휠 얼라인먼트', /얼라인먼트/], ['배터리', /배터리/],
+        ['와이퍼', /와이퍼/], ['부가세', /부가세|부가가치세|VAT/i]
+      ],
+      samples: {
+        A: [
+          '엔진오일 교환 | 4L 합성유 | 1회 | 68,000 | 68,000',
+          '오일필터 | 순정 | 1개 | 15,000 | 15,000',
+          '에어컨 필터 | 활성탄 | 1개 | 25,000 | 25,000',
+          '브레이크 패드 교체 | 앞바퀴 | 1세트 | 120,000 | 120,000',
+          '휠 얼라인먼트 | 1회 | 1회 | 55,000 | 55,000',
+          '배터리 점검 | 1회 | 1회 | 10,000 | 10,000',
+          '부가세 포함'
+        ].join('\n'),
+        B: [
+          '엔진 오일 교환 1회 62,000원',
+          '오일 필터 1개 12,000원',
+          '에어컨 필터 1개 22,000원',
+          '브레이크 패드(앞) 1세트 185,000원',
+          '배터리 교환 1개 140,000원',
+          '와이퍼 교체 1세트 28,000원',
+          '부가세 별도'
+        ].join('\n'),
+        C: [
+          '엔진오일 교환 | 4L 합성유 | 1회 | 75,000 | 75,000',
+          '오일필터 | 순정 | 1개 | 18,000 | 18,000',
+          '에어컨 필터 | 활성탄 | 1개 | 24,000 | 24,000',
+          '브레이크 패드 교체 | 앞바퀴 | 1세트 | 150,000 | 150,000',
+          '휠 얼라인먼트 | 1회 | 1회 | 60,000 | 60,000',
+          '배터리 점검 | 1회 | 1회 | 15,000 | 15,000',
+          '부가세 별도'
+        ].join('\n')
+      }
+    },
+    freelance: {
+      label: '외주/프리랜서',
+      keywords: [
+        ['기획', /기획|요구사항/], ['디자인', /디자인/], ['퍼블리싱', /퍼블리싱/], ['API 연동', /API\s*연동/i],
+        ['QA', /QA/i], ['유지보수', /유지보수/], ['도메인·서버', /도메인|서버/], ['부가세', /부가세|부가가치세|VAT/i]
+      ],
+      samples: {
+        A: [
+          '기획 및 요구사항 정리 | 기획서 포함 | 1식 | 400,000 | 400,000',
+          'UI 디자인 | 메인 2종 | 2종 | 350,000 | 700,000',
+          '퍼블리싱 | 프론트엔드 | 1식 | 1,200,000 | 1,200,000',
+          'API 연동 | 백엔드 | 1식 | 1,500,000 | 1,500,000',
+          'QA 및 수정 | 2회 | 2회 | 200,000 | 400,000',
+          '배포·유지보수 | 1개월 | 1개월 | 300,000 | 300,000',
+          '부가세 별도'
+        ].join('\n'),
+        B: [
+          '요구사항 정리 1식 500,000원',
+          'UI 디자인 3종 300,000원 900,000원',
+          '프론트엔드 퍼블리싱 1식 1,000,000원',
+          'API 연동 1식 1,300,000원',
+          'QA 및 수정 1식 포함',
+          '유지보수 협의',
+          '추가 요청 사항 | 협의',
+          '부가세 포함'
+        ].join('\n'),
+        C: [
+          '기획 및 요구사항 정리 | 요구사항 정의서 | 1식 | 350,000 | 350,000',
+          'UI 화면 디자인 | 메인 2종 | 2종 | 320,000 | 640,000',
+          '퍼블리싱 | 프론트엔드 | 1식 | 1,100,000 | 1,100,000',
+          'API 연동 | 백엔드 | 1식 | 1,400,000 | 1,400,000',
+          'QA 및 수정 | 2회 | 2회 | 180,000 | 360,000',
+          '배포 및 유지보수 | 1개월 | 1개월 | 250,000 | 250,000',
+          '도메인·서버 비용 별도',
+          '부가세 별도'
+        ].join('\n')
+      }
+    }
+  };
+
+  /* ---------- 주의 문구 패턴 (구체적 표현을 먼저, 일반 '별도'는 마지막) ---------- */
+  var CAUTION_PATTERNS = [
+    { label:'부가세 별도', re:/(?:부가세|부가가치세|VAT)\s*(?:별도|미포함|제외)/gi },
+    { label:'폐기물 별도', re:/폐기물\s*(?:처리\s*)?별도/gi },
+    { label:'사다리차 별도', re:/사다리차\s*(?:비용\s*)?별도/gi },
+    { label:'현장 추가', re:/현장\s*추가/gi },
+    { label:'추후 정산', re:/추후\s*정산/gi },
+    { label:'자재 등급 미기재', re:/(?:자재\s*)?등급\s*미(?:기재|표기)/gi },
+    { label:'추가 비용', re:/추가\s*비용/gi },
+    { label:'변동 가능', re:/변동\s*(?:가능성|가능|될\s*수)/gi },
+    { label:'상황에 따라', re:/상황에\s*따라/gi },
+    { label:'미포함', re:/(?:미포함|불포함|포함되지\s*않음)/gi },
+    { label:'실측 후 확정', re:/(?:현장\s*)?실측\s*후/gi },
+    { label:'조건부', re:/조건\s*부|작업\s*조건에\s*따라/gi },
+    { label:'할증 가능', re:/(?:야간|공휴일|긴급)\s*할증|할증\s*가능/gi },
+    { label:'협의', re:/협의/g },
+    { label:'실비', re:/실비/g },
+    { label:'별도', re:/별도/g }
+  ];
+
+  var BIG_DIFF_RATIO = 20; // 차이율(%) 이상이면 '차이 큼' 및 질문 대상
+  var SIM_THRESHOLD = 0.55;
+
+  /* ---------- 파싱 유틸 ---------- */
+  function parseMoney(v){
+    if(v==null) return null;
+    var s = String(v).trim();
+    if(!s) return null;
+    if(/별도|협의|실비|미포함|미정|추후|현장/.test(s)) return null;
+    s = s.replace(/원|₩|￦|,|\s/g,'');
+    if(!/^[-+]?(\d+(\.\d+)?|\.\d+)$/.test(s)) return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+  function parseQty(v){
+    if(v==null) return null;
+    var s = String(v).trim();
+    if(!s) return null;
+    var m = s.match(/(\d+(?:\.\d+)?)\s*(식|평|개|회|대|명|일|세트|종|개월|시간|톤|박스|롤|장|m²|㎡|m|쪽|벌|채널|군데|층)/);
+    if(m) return { num:Number(m[1]), unit:m[2], text:m[0] };
+    var p = s.match(/^(\d+(?:\.\d+)?)$/);
+    if(p) return { num:Number(p[1]), unit:'', text:m ? m[0] : p[0] };
+    return null;
+  }
+
+  function detectCautions(line){
+    var taken = [];
+    for(var i=0;i<line.length;i++) taken.push(false);
+    var out = [];
+    CAUTION_PATTERNS.forEach(function(p){
+      p.re.lastIndex = 0;
+      var m;
+      while((m = p.re.exec(line))){
+        if(m[0].length === 0){ p.re.lastIndex++; continue; }
+        var s = m.index, e = s + m[0].length, ok = true;
+        for(var k=s;k<e;k++){ if(taken[k]){ ok = false; break; } }
+        if(ok){
+          for(var j=s;j<e;j++) taken[j] = true;
+          out.push({ label:p.label, phrase:m[0], start:s, end:e });
+        }
+      }
+    });
+    out.sort(function(a,b){ return a.start - b.start; });
+    return out;
+  }
+  function shortCautionLabel(label){
+    if(label === '폐기물 별도' || label === '사다리차 별도' || label === '부가세 별도') return '별도';
+    return label;
+  }
+  function cautionLabelsOf(matches){
+    return uniq(matches.map(function(m){ return shortCautionLabel(m.label); }));
+  }
+
+  function normName(s){
+    var x = String(s||'').toLowerCase();
+    x = x.replace(/\([^)]*\)|\[[^\]]*\]/g,' ');
+    x = x.replace(/[^0-9a-z가-힣]/g,'');
+    var prev;
+    do{
+      prev = x;
+      x = x.replace(/(공사|비용|작업|서비스|내역|항목)$/,'');
+    } while(x !== prev && x.length > 2);
+    return x;
+  }
+  function bigramDice(a, b){
+    if(!a || !b) return 0;
+    if(a === b) return 1;
+    if(a.length < 2 || b.length < 2) return 0;
+    var map = {}, i, g;
+    for(i=0;i<a.length-1;i++){ g = a.substr(i,2); map[g] = (map[g]||0)+1; }
+    var inter = 0;
+    for(i=0;i<b.length-1;i++){
+      g = b.substr(i,2);
+      if(map[g] > 0){ inter++; map[g]--; }
+    }
+    return (2*inter) / ((a.length-1)+(b.length-1));
+  }
+  function sim(a, b){
+    if(!a || !b) return 0;
+    if(a === b) return 1;
+    var short = a.length <= b.length ? a : b;
+    var long = a.length <= b.length ? b : a;
+    if(short.length >= 2 && long.indexOf(short) >= 0) return 0.9;
+    return bigramDice(a, b);
+  }
+
+  function splitCsvLine(line){
+    var out = [], cur = '', q = false;
+    for(var i=0;i<line.length;i++){
+      var c = line[i];
+      if(q){
+        if(c === '"'){
+          if(line[i+1] === '"'){ cur += '"'; i++; }
+          else q = false;
+        } else cur += c;
+      } else {
+        if(c === '"') q = true;
+        else if(c === ',' || c === '\t'){ out.push(cur.trim()); cur = ''; }
+        else cur += c;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function cleanupName(name){
+    var s = trim(name);
+    s = s.replace(/\s*(?:별도|협의|실비|미포함)\s*$/,'').trim();
+    return s || trim(name) || '항목';
+  }
+
+  function parseStructured(parts, raw, lineNo){
+    var name = cleanupName(parts[0]);
+    var rest = parts.slice(1).map(trim).filter(function(x,idx,arr){ return !(idx === arr.length-1 && x === ''); });
+    var spec = '', qty = null, unitPrice = null, amount = null, note = '';
+    if(rest.length >= 4){
+      spec = rest[0];
+      qty = parseQty(rest[1]);
+      unitPrice = parseMoney(rest[2]);
+      amount = parseMoney(rest[3]);
+      note = rest.slice(4).join(' ').trim();
+    } else if(rest.length === 3){
+      var q0 = parseQty(rest[0]);
+      if(q0){ qty = q0; unitPrice = parseMoney(rest[1]); amount = parseMoney(rest[2]); }
+      else { spec = rest[0]; qty = parseQty(rest[1]); amount = parseMoney(rest[2]); }
+    } else if(rest.length === 2){
+      var q1 = parseQty(rest[0]);
+      if(q1){ qty = q1; amount = parseMoney(rest[1]); }
+      else { spec = rest[0]; amount = parseMoney(rest[1]); }
+    } else if(rest.length === 1){
+      var q2 = parseQty(rest[0]);
+      if(q2) qty = q2;
+      else amount = parseMoney(rest[0]);
+      if(amount == null && !q2) note = rest[0];
+    }
+    if(amount == null && unitPrice != null && qty && qty.num > 0) amount = Math.round(unitPrice * qty.num);
+    if(unitPrice == null && amount != null && qty && qty.num > 0) unitPrice = Math.round(amount / qty.num);
+    if(amount == null && !note){
+      var cl = cautionLabelsOf(detectCautions(raw));
+      note = cl.length ? cl.join('·') : '금액 미기재';
+    }
+    if(amount != null && !spec && note && /별도|협의|실비|미포함/.test(note)){ /* note 유지 */ }
+    return { name:name, spec:spec, qty:qty, unitPrice:unitPrice, amount:amount, note:note, raw:raw, lineNo:lineNo };
+  }
+
+  function parseFreeLine(line, lineNo){
+    var qtyRe = /(\d+(?:\.\d+)?)\s*(식|평|개|회|대|명|일|세트|종|개월|시간|톤|박스|롤|장|m²|㎡|m|쪽|벌|채널|군데|층)/g;
+    var qtyMatches = [], m;
+    while((m = qtyRe.exec(line))){
+      qtyMatches.push({ start:m.index, end:m.index+m[0].length, num:Number(m[1]), unit:m[2], text:m[0] });
+    }
+    var qty = qtyMatches.length ? qtyMatches[qtyMatches.length - 1] : null;
+    function overlapsReserved(s, e){
+      for(var i=0;i<qtyMatches.length;i++){
+        if(s < qtyMatches[i].end && e > qtyMatches[i].start) return true;
+      }
+      return false;
+    }
+    var moneyRe = /(?:₩|￦)?\s*(\d{1,3}(?:,\d{3})+|\d{3,})(\s*원)?/g;
+    var moneys = [], m2;
+    while((m2 = moneyRe.exec(line))){
+      var rawTok = m2[0];
+      var lead = rawTok.length - rawTok.replace(/^\s+/,'').length;
+      var s = m2.index + lead, e = m2.index + rawTok.length;
+      if(overlapsReserved(s, e)) continue;
+      var hasWon = !!m2[2];
+      if(!hasWon){
+        var after = line.charAt(e);
+        if(after && /[A-Za-z가-힣xX×*]/.test(after)) continue;
+        if(/[.\-\/]/.test(after) && /\d/.test(line.charAt(e+1))) continue;
+      }
+      var before = line.charAt(s - 1);
+      if(before && /[0-9A-Za-zxX×]/.test(before)) continue;
+      var val = Number(String(m2[1]).replace(/,/g,''));
+      if(!hasWon && m2[1].indexOf(',') < 0 && val < 1000) continue;
+      moneys.push({ start:s, end:e, val:val });
+    }
+    moneys.sort(function(a,b){ return a.start - b.start; });
+
+    if(!moneys.length){
+      var nm = line;
+      nm = nm.replace(qtyRe, ' ');
+      nm = nm.replace(/(?:부가세|부가가치세|VAT)\s*(?:별도|미포함|제외|포함)/ig,' ')
+             .replace(/현장\s*추가/g,' ').replace(/추후\s*정산/g,' ')
+             .replace(/(?:자재\s*)?등급\s*미(?:기재|표기)/g,' ')
+             .replace(/추가\s*비용/g,' ').replace(/변동\s*(?:가능성|가능|될\s*수)/g,' ')
+             .replace(/상황에\s*따라/g,' ').replace(/(?:미포함|불포함|포함되지\s*않음)/g,' ')
+             .replace(/(?:현장\s*)?실측\s*후/g,' ').replace(/조건\s*부|작업\s*조건에\s*따라/g,' ')
+             .replace(/할증\s*가능|(?:야간|공휴일|긴급)\s*할증/g,' ')
+             .replace(/협의|실비|별도|포함/g,' ');
+      nm = nm.replace(/[|,\/:;\-–—]+/g,' ').replace(/\s+/g,' ').trim();
+      nm = nm.replace(/^[·\s]+|[·\s]+$/g,'');
+      if(!nm) nm = trim(line);
+      var cl = cautionLabelsOf(detectCautions(line));
+      var noteTxt = cl.length ? cl.join('·') : '금액 미기재';
+      return { name:nm, spec:'', qty:qty, unitPrice:null, amount:null, note:noteTxt, raw:line, lineNo:lineNo };
+    }
+
+    var firstPos = moneys[0].start;
+    if(qty && qty.start < firstPos) firstPos = qty.start;
+    var name = line.slice(0, firstPos).replace(/[\s|,·\/:;\-–—]+$/,'').trim();
+    if(!name) name = trim(line.replace(qtyRe,' ').replace(/[0-9,]+원?/g,' ').replace(/[|,·\/:;\-–—]+/g,' '));
+    name = cleanupName(name);
+
+    var amount, unitPrice;
+    if(moneys.length >= 2){
+      amount = moneys[moneys.length - 1].val;
+      unitPrice = moneys[moneys.length - 2].val;
+    } else {
+      var v = moneys[0].val;
+      if(qty && qty.num > 1 && /^(평|개|회|대|명|일|세트|종|개월|시간|톤|박스|롤|장|쪽|벌)$/.test(qty.unit)){
+        unitPrice = v;
+        amount = Math.round(v * qty.num);
+      } else {
+        amount = v;
+        unitPrice = (qty && qty.num > 0) ? Math.round(amount / qty.num) : amount;
+      }
+    }
+    return { name:name, spec:'', qty:qty, unitPrice:unitPrice, amount:amount, note:'', raw:line, lineNo:lineNo };
+  }
+
+  function isMetaLine(line){
+    var s = line.replace(/^[-*•\s]+/,'');
+    return /^(?:업체명|상호|대표자?|사업자|주소|전화|연락처|이메일|계좌|예금주|작성일|견적일|견적번호|견적서|공급자|고객|담당자|팩스|fax|tel|mobile|e-?mail)(?:[\s:：]|$)/i.test(s)
+        && !/\d{3,}[,\d]*\s*원/.test(s);
+  }
+  function isTotalLine(line){
+    return /^(?:합\s*계|총\s*계|총\s*액|총\s*금액|총\s*견적|견적\s*총액|총\s*합계|TOTAL)/i.test(line);
+  }
+  function isVatLine(line){
+    return /^(?:부가세|부가가치세|VAT)/i.test(line) && /(?:별도|포함|제외|미포함|없음)/i.test(line);
+  }
+  function isHeaderLine(line){
+    return /(?:항목|품명|내역|공종|구분)/.test(line) && /(?:금액|단가|수량|규격)/.test(line) && !/\d/.test(line);
+  }
+  function extractMoneys(line){
+    var re = /(?:₩|￦)?\s*(\d{1,3}(?:,\d{3})+|\d{3,})(?:\s*원)?/g;
+    var out = [], m;
+    while((m = re.exec(line))){
+      if(m[1].indexOf(',') < 0 && !m[0].match(/원/)){ /* still allow big amounts */ }
+      var val = Number(String(m[1]).replace(/,/g,''));
+      if(isFinite(val)) out.push(val);
+    }
+    return out;
+  }
+
+  function parseItemLine(line, lineNo){
+    if(line.indexOf('|') >= 0){
+      var pparts = line.split('|').map(trim);
+      if(pparts.length >= 2 && pparts[0]) return parseStructured(pparts, line, lineNo);
+    }
+    if(/[\t,]/.test(line)){
+      var isTab = line.indexOf('\t') >= 0;
+      var hasCommaNum = /\d,\d{3}(?:\D|$)/.test(line);
+      if(isTab || line.indexOf('"') >= 0 || !hasCommaNum){
+        var cparts = splitCsvLine(line);
+        if(cparts.length >= 3 || (cparts.length === 2 && cparts[0] && (parseMoney(cparts[1]) != null || detectCautions(cparts[1]).length > 0))){
+          if(cparts[0]) return parseStructured(cparts, line, lineNo);
+        }
+      }
+    }
+    return parseFreeLine(line, lineNo);
+  }
+
+  function parseQuote(text){
+    var src = String(text||'').replace(/\uFEFF/g,'').replace(/\r\n?/g,'\n');
+    var lines = src.split('\n');
+    var items = [], cautions = [], statedTotal = null;
+    var hasExcl = /(?:부가세|부가가치세|VAT)\s*(?:별도|미포함|제외)/i.test(src);
+    var hasIncl = /(?:부가세|부가가치세|VAT)\s*(?:포함|포함가|포함\s*금액)/i.test(src);
+    var vatDetected = (hasExcl && hasIncl) ? 'conflict' : hasExcl ? 'excluded' : hasIncl ? 'included' : 'unknown';
+
+    lines.forEach(function(rawLine, idx){
+      var line = rawLine.replace(/\uFEFF/g,'').trim();
+      if(!line) return;
+      if(/^[#\/]{1,2}/.test(line)) return;
+      var matches = detectCautions(line);
+      var itemName = null;
+
+      if(!isMetaLine(line)){
+        if(isTotalLine(line)){
+          var tms = extractMoneys(line);
+          if(tms.length) statedTotal = tms[tms.length - 1];
+          itemName = '합계 표기';
+        } else if(isVatLine(line)){
+          var vms = extractMoneys(line);
+          if(vms.length) statedTotal = vms[vms.length - 1];
+          itemName = '부가세 표기';
+        } else if(isHeaderLine(line)){
+          /* 헤더 줄은 항목에서 제외 */
+        } else {
+          var item = parseItemLine(line, idx + 1);
+          if(item){
+            items.push(item);
+            itemName = item.name;
+          }
+        }
+      }
+      if(matches.length){
+        cautions.push({ lineNo: idx + 1, line: line, itemName: itemName, matches: matches });
+      }
+    });
+
+    return {
+      items: items, cautions: cautions, statedTotal: statedTotal,
+      vatDetected: vatDetected
+    };
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    preset: 'interior',
+    showC: false,
+    vatMode: 'asis',
+    sort: 'default',
+    activeIds: ['A','B'],
+    parsed: [],
+    groups: [],
+    questions: null,
+    ready: false,
+    theme: (document.documentElement.getAttribute('data-theme') === 'dark') ? 'dark' : 'light'
+  };
+
+  function vatModeLabel(mode){
+    if(mode === 'included') return 'VAT 포함(10% 환산)';
+    if(mode === 'excluded') return 'VAT 별도(공급가 환산)';
+    return '입력 그대로';
+  }
+  function resolveVat(v){
+    if(v.vatChoice === 'included' || v.vatChoice === 'excluded') return v.vatChoice;
+    if(v.vatDetected === 'included' || v.vatDetected === 'excluded') return v.vatDetected;
+    return 'unknown';
+  }
+  function conversionFactor(basis, mode){
+    if(mode === 'asis' || basis === 'unknown') return 1;
+    if(mode === 'included') return basis === 'excluded' ? 1.1 : 1;
+    if(mode === 'excluded') return basis === 'included' ? (1 / 1.1) : 1;
+    return 1;
+  }
+  function vatBasisKo(basis){
+    return basis === 'included' ? '포함' : basis === 'excluded' ? '별도' : '표기 없음';
+  }
+  function vatSourceKo(v){
+    if(v.vatChoice === 'included' || v.vatChoice === 'excluded') return '직접 선택';
+    if(v.vatDetected === 'conflict') return '표기 혼재';
+    if(v.vatDetected === 'unknown') return '표기 없음';
+    return '자동 감지';
+  }
+
+  function buildGroups(parsed, mode){
+    var ids = parsed.map(function(v){ return v.id; });
+    var groups = [];
+    parsed.forEach(function(v){
+      var basis = resolveVat(v);
+      var factor = conversionFactor(basis, mode);
+      v.items.forEach(function(it){
+        var nm = normName(it.name);
+        var best = null, bestScore = 0;
+        groups.forEach(function(g){
+          if(g.byV[v.id]) return;
+          var sc = 0;
+          g.aliases.forEach(function(a){ var s = sim(nm, a); if(s > sc) sc = s; });
+          if(sc > bestScore){ bestScore = sc; best = g; }
+        });
+        if(!best || bestScore < SIM_THRESHOLD){
+          best = { key: groups.length, names:[it.name], aliases:[], byV:{} };
+          groups.push(best);
+        } else if(best.names.indexOf(it.name) < 0){
+          best.names.push(it.name);
+        }
+        if(best.aliases.indexOf(nm) < 0) best.aliases.push(nm);
+        best.byV[v.id] = {
+          item: it,
+          amount: it.amount == null ? null : Math.round(it.amount * factor),
+          unit: it.unitPrice == null ? null : Math.round(it.unitPrice * factor),
+          factor: factor,
+          basis: basis
+        };
+      });
+    });
+    groups.forEach(function(g){
+      var nums = [];
+      ids.forEach(function(id){
+        if(g.byV[id] && g.byV[id].amount != null) nums.push({ id:id, amt:g.byV[id].amount });
+      });
+      g.missing = ids.filter(function(id){ return !g.byV[id]; });
+      g.nonnum = ids.filter(function(id){ return g.byV[id] && g.byV[id].amount == null; });
+      g.numCount = nums.length;
+      if(nums.length){
+        var min = Math.min.apply(null, nums.map(function(x){ return x.amt; }));
+        var max = Math.max.apply(null, nums.map(function(x){ return x.amt; }));
+        g.min = min; g.max = max; g.diff = max - min;
+        g.ratio = min > 0 ? ((max - min) / min * 100) : 0;
+        g.minVendors = nums.filter(function(x){ return x.amt === min; }).map(function(x){ return x.id; });
+        g.maxVendors = nums.filter(function(x){ return x.amt === max; }).map(function(x){ return x.id; });
+      } else {
+        g.min = null; g.max = null; g.diff = null; g.ratio = null; g.minVendors = []; g.maxVendors = [];
+      }
+    });
+    return groups;
+  }
+
+  function vendorSum(v){
+    var sum = 0, count = 0;
+    v.items.forEach(function(it){
+      if(it.amount != null){ sum += it.amount; count++; }
+    });
+    return count ? sum : null;
+  }
+
+  /* ---------- 렌더: 입력 상태 ---------- */
+  function renderParseInfo(allParsed){
+    ['A','B','C'].forEach(function(id){
+      var el = $('parse-' + id);
+      var v = allParsed[id];
+      var text = trim(v.text);
+      if(!text){
+        el.className = 'v-parse parse-empty';
+        el.textContent = id === 'C' ? '세 번째 업체 견적서를 넣으면 함께 비교합니다.' : '견적서 내용을 넣거나 위에서 샘플을 눌러 보세요.';
+        return;
+      }
+      if(!v.items.length){
+        el.className = 'v-parse parse-warn';
+        el.textContent = '해석된 항목이 없습니다 — 한 줄에 항목 하나씩 확인해 주세요.';
+        return;
+      }
+      var sum = vendorSum(v);
+      var basis = resolveVat(v);
+      el.className = 'v-parse';
+      el.textContent = '항목 ' + v.items.length + '개 · 합계 ' + (sum == null ? '—' : fmtWon(sum)) +
+        ' · 주의 ' + countCautions(v) + '건 · 부가세 ' + vatBasisKo(basis) + ' (' + vatSourceKo(v) + ')';
+    });
+  }
+  function countCautions(v){
+    var n = 0;
+    v.cautions.forEach(function(c){ n += c.matches.length; });
+    return n;
+  }
+
+  function recompute(scrollTo){
+    state.preset = $('preset').value;
+    var preset = PRESETS[state.preset];
+    var ids = state.showC ? ['A','B','C'] : ['A','B'];
+    state.activeIds = ids;
+
+    var allParsed = {};
+    ['A','B','C'].forEach(function(id){
+      var text = $('text-' + id).value;
+      var q = parseQuote(text);
+      allParsed[id] = {
+        id: id, label: id + '업체', text: text,
+        items: q.items, cautions: q.cautions, statedTotal: q.statedTotal,
+        vatDetected: q.vatDetected, vatChoice: $('vat-' + id).value
+      };
+    });
+    renderParseInfo(allParsed);
+
+    var parsed = ids.map(function(id){ return allParsed[id]; });
+    state.parsed = parsed;
+
+    var notReady = [];
+    parsed.forEach(function(v){
+      if(!trim(v.text)) notReady.push(v.id + '업체 견적서를 넣어 주세요.');
+      else if(!v.items.length) notReady.push(v.label + '에서 해석된 항목이 없습니다.');
+    });
+
+    var emptyBox = $('result-empty'), detail = $('result-empty-detail'), result = $('result');
+    if(notReady.length){
+      state.ready = false;
+      state.groups = [];
+      state.questions = null;
+      result.hidden = true;
+      emptyBox.hidden = false;
+      var anyText = parsed.some(function(v){ return trim(v.text); });
+      if(anyText){
+        detail.hidden = false;
+        detail.textContent = '업체 2곳 이상의 견적서가 필요합니다. ' + notReady.join(' ');
+      } else {
+        detail.hidden = true;
+        detail.textContent = '';
+      }
+      return;
+    }
+
+    state.ready = true;
+    state.groups = buildGroups(parsed, state.vatMode);
+    state.questions = buildQuestions(parsed, state.groups, state.vatMode, preset);
+
+    emptyBox.hidden = true;
+    detail.hidden = true;
+    result.hidden = false;
+    renderAll();
+    if(scrollTo){
+      try{ $('resultsec').scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+    }
+  }
+
+  /* ---------- 렌더: 결과 전체 ---------- */
+  function renderAll(){
+    var ids = state.activeIds;
+    var parsed = state.parsed;
+    var groups = state.groups;
+    var mode = state.vatMode;
+    var preset = PRESETS[state.preset];
+
+    $('result-sub').textContent = '업체 ' + ids.length + '곳 · 항목 ' + groups.length + '개 비교 · 부가세 기준: ' + vatModeLabel(mode) + ' · 기준일 2027-01-01';
+
+    // VAT 세그먼트
+    var segBtns = document.querySelectorAll('.segbtn');
+    for(var i=0;i<segBtns.length;i++){
+      segBtns[i].setAttribute('aria-pressed', segBtns[i].getAttribute('data-vat') === mode ? 'true' : 'false');
+    }
+
+    var bases = parsed.map(function(v){ return { id:v.id, basis:resolveVat(v), detected:v.vatDetected, choice:v.vatChoice }; });
+    var hasIncl = bases.some(function(b){ return b.basis === 'included'; });
+    var hasExcl = bases.some(function(b){ return b.basis === 'excluded'; });
+    var unknowns = bases.filter(function(b){ return b.basis === 'unknown'; });
+
+    $('vat-note').textContent = mode === 'asis'
+      ? '입력된 금액을 그대로 비교합니다.'
+      : mode === 'included'
+        ? '부가세 별도 업체 금액은 ×1.1로 환산해 부가세 포함 기준으로 맞춥니다. (항목별 환산 후 반올림)'
+        : '부가세 포함 업체 금액은 ÷1.1로 환산해 공급가 기준으로 맞춥니다. (항목별 환산 후 반올림)';
+
+    var warnMsgs = [];
+    if(mode === 'asis' && hasIncl && hasExcl){
+      warnMsgs.push('업체별 부가세 기준이 섞여 있습니다(' + bases.map(function(b){ return b.id + '업체 ' + vatBasisKo(b.basis); }).join(' · ') + '). 위 부가세 기준에서 「VAT 포함(10% 환산)」 또는 「VAT 별도(공급가 환산)」을 고르면 같은 기준으로 환산해 비교합니다.');
+    }
+    if(unknowns.length){
+      warnMsgs.push(unknowns.map(function(b){ return b.id; }).join('·') + '업체는 부가세 포함/별도 표기가 보이지 않습니다. 필요하면 각 견적 입력 칸 위의 부가세 선택을 직접 바꿔 주세요. 표기 없는 업체 금액은 환산하지 않고 그대로 둡니다.');
+    }
+    var warnEl = $('vat-warn');
+    if(warnMsgs.length){ warnEl.hidden = false; warnEl.textContent = 'ℹ️ ' + warnMsgs.join(' '); }
+    else { warnEl.hidden = true; warnEl.textContent = ''; }
+
+    renderSummary(parsed, groups, mode);
+    renderMissing(parsed, groups, preset);
+    renderCompare(parsed, groups, mode);
+    renderCautions(parsed, groups);
+    renderQuestions();
+  }
+
+  function renderSummary(parsed, groups, mode){
+    var totals = parsed.map(function(v){
+      var basis = resolveVat(v);
+      var factor = conversionFactor(basis, mode);
+      var sum = 0, has = false;
+      v.items.forEach(function(it){
+        if(it.amount != null){ sum += Math.round(it.amount * factor); has = true; }
+      });
+      return { id:v.id, basis:basis, total: has ? sum : null };
+    });
+    var valid = totals.filter(function(t){ return t.total != null; });
+    var min = valid.length ? Math.min.apply(null, valid.map(function(t){ return t.total; })) : null;
+    var max = valid.length ? Math.max.apply(null, valid.map(function(t){ return t.total; })) : null;
+    var lowIds = valid.filter(function(t){ return t.total === min; }).map(function(t){ return t.id; });
+    var highIds = valid.filter(function(t){ return t.total === max; }).map(function(t){ return t.id; });
+    var diff = (min != null && max != null) ? max - min : null;
+    var ratio = (min != null && min > 0 && diff != null) ? diff / min * 100 : null;
+
+    var missGroups = groups.filter(function(g){ return g.missing.length > 0; });
+    var nonnumGroups = groups.filter(function(g){ return g.nonnum.length > 0; });
+    var cautionTotal = 0;
+    parsed.forEach(function(v){ cautionTotal += countCautions(v); });
+
+    var html = '';
+    html += '<div class="sum-card low"><span class="sum-label">최저 총액 (참고)</span><strong id="sum-min">' + (min == null ? '—' : fmtWon(min)) + '</strong><span class="sum-sub" id="sum-min-sub">' + (lowIds.length ? lowIds.join('·') + '업체' : '금액 항목 없음') + ' · ' + esc(vatModeLabel(mode)) + '</span></div>';
+    html += '<div class="sum-card high"><span class="sum-label">최고 총액 (참고)</span><strong id="sum-max">' + (max == null ? '—' : fmtWon(max)) + '</strong><span class="sum-sub" id="sum-max-sub">' + (highIds.length ? highIds.join('·') + '업체' : '금액 항목 없음') + ' · ' + esc(vatModeLabel(mode)) + '</span></div>';
+    html += '<div class="sum-card diff"><span class="sum-label">최대 차이 (최고 − 최저)</span><strong id="sum-diff">' + (diff == null ? '—' : fmtWon(diff)) + '</strong><span class="sum-sub" id="sum-diff-sub">' + (ratio == null ? '비교 불가' : '최저 대비 ' + ratio.toFixed(1) + '%') + '</span></div>';
+    html += '<div class="sum-card"><span class="sum-label">누락 항목</span><strong id="sum-miss">' + missGroups.length + '건</strong><span class="sum-sub" id="sum-miss-sub">금액 미기재 ' + nonnumGroups.length + '건</span></div>';
+    html += '<div class="sum-card"><span class="sum-label">주의 문구</span><strong id="sum-caution">' + cautionTotal + '건</strong><span class="sum-sub" id="sum-caution-sub">' + parsed.map(function(v){ return v.id + ' ' + countCautions(v); }).join(' · ') + '</span></div>';
+    $('sum-grid').innerHTML = html;
+
+    var vhtml = '';
+    parsed.forEach(function(v){
+      var t = totals.filter(function(x){ return x.id === v.id; })[0];
+      var cls = (valid.length > 1 && t.total != null && t.total === min && min !== max) ? ' low' : (valid.length > 1 && t.total != null && t.total === max && min !== max) ? ' high' : '';
+      var rank = cls === ' low' ? '<span class="rank-tag rank-low">최저</span>' : cls === ' high' ? '<span class="rank-tag rank-high">최고</span>' : '';
+      var missed = groups.filter(function(g){ return g.missing.indexOf(v.id) >= 0; }).length;
+      var nonnum = groups.filter(function(g){ return g.nonnum.indexOf(v.id) >= 0; }).length;
+      vhtml += '<div class="vsum-card' + cls + '" data-vendor="' + v.id + '">' +
+        '<div class="vsum-top"><span class="vtag vtag-' + v.id + '">' + v.id + '업체</span>' + rank +
+        '<span class="vat-badge">부가세 ' + esc(vatBasisKo(t.basis)) + '</span></div>' +
+        '<div class="vsum-total">' + (t.total == null ? '—' : fmtWon(t.total)) + '</div>' +
+        '<div class="vsum-meta">항목 ' + v.items.length + '개 · 주의 문구 ' + countCautions(v) + '건<br>누락 ' + missed + '건 · 금액 미기재 ' + nonnum + '건' + (nonnum ? ' (합계 제외)' : '') + '</div>' +
+        '</div>';
+    });
+    $('vendor-summary').innerHTML = vhtml;
+  }
+
+  function shortNote(txt){
+    var s = trim(txt);
+    if(!s) return '금액 미기재';
+    return s.length > 24 ? s.slice(0, 24) + '…' : s;
+  }
+
+  function renderMissing(parsed, groups, preset){
+    var ids = state.activeIds;
+    var missGroups = groups.filter(function(g){ return g.missing.length > 0; });
+    var nonnumGroups = groups.filter(function(g){ return g.nonnum.length > 0; });
+    $('missing-count').textContent = missGroups.length + '건';
+    var html = '';
+
+    if(missGroups.length){
+      missGroups.forEach(function(g){
+        html += '<div class="miss-item" data-group="' + g.key + '">' +
+          '<div class="miss-head"><strong>' + esc(g.names[0]) + '</strong>' +
+          '<span class="pill st-miss">누락: ' + g.missing.map(function(id){ return id + '업체'; }).join('·') + '</span></div>' +
+          '<div class="miss-matrix">';
+        ids.forEach(function(id){
+          if(g.byV[id]){
+            var c = g.byV[id];
+            html += '<span class="miss-cell"><span class="vtag vtag-' + id + '">' + id + '업체</span> ' + (c.amount == null ? esc(shortNote(c.item.note)) : fmtWon(c.amount)) + '</span>';
+          } else {
+            html += '<span class="miss-cell no"><span class="vtag vtag-' + id + '">' + id + '업체</span> 항목 없음</span>';
+          }
+        });
+        html += '</div>';
+        html += '<p class="miss-hint">' + g.missing.join('·') + '업체 견적서에 이 항목이 보이지 않습니다. 포함 여부와 별도 비용이 발생하는지 확인해 보세요.</p>';
+        html += '</div>';
+      });
+    } else {
+      html += '<p class="none-line">다른 업체에만 보이는 누락 항목은 감지되지 않았습니다.</p>';
+    }
+
+    if(nonnumGroups.length){
+      html += '<div class="subsub-title">금액이 확정되지 않은 항목 (별도·협의·실비 등)</div>';
+      nonnumGroups.forEach(function(g){
+        html += '<div class="nonnum-item"><strong>' + esc(g.names[0]) + '</strong>';
+        ids.forEach(function(id){
+          if(g.byV[id] && g.byV[id].amount == null){
+            html += '<span class="cell-noprice">' + id + '업체: ' + esc(shortNote(g.byV[id].item.note)) + '</span>';
+          }
+        });
+        html += '</div>';
+      });
+    }
+
+    // 프리셋 핵심 체크 키워드
+    var kwRows = '';
+    preset.keywords.forEach(function(kw){
+      var label = kw[0], re = kw[1];
+      var states = ids.map(function(id){
+        var v = parsed.filter(function(x){ return x.id === id; })[0];
+        return { id:id, hit: re.test(v.text) };
+      });
+      var hitCount = states.filter(function(s){ return s.hit; }).length;
+      if(hitCount === 0) return; // 어느 견적서에도 없는 키워드는 건너뜀
+      var gap = hitCount < ids.length;
+      kwRows += '<div class="kw-row' + (gap ? ' gap' : '') + '" data-kw="' + esc(label) + '"><span class="kw-name">' + esc(label) + '</span>' +
+        states.map(function(s){
+          return '<span class="kw-state' + (s.hit ? '' : ' no') + '">' + s.id + '업체 ' + (s.hit ? '✓' : '— 없음') + '</span>';
+        }).join('') + '</div>';
+    });
+    html += '<div class="kw-wrap"><div class="kw-head">🧭 업종 핵심 체크 키워드 <span class="muted" style="font-weight:600;">(' + esc(preset.label) + ' 프리셋 기준 · 어느 견적서에 보이는지)</span></div>';
+    if(kwRows) html += '<div class="kw-grid">' + kwRows + '</div>';
+    else html += '<p class="none-line">프리셋 핵심 키워드가 어느 견적서에서도 보이지 않습니다. 항목 이름을 직접 확인해 보세요.</p>';
+    html += '</div>';
+
+    $('missing-body').innerHTML = html;
+  }
+
+  function sortGroups(list, mode){
+    function pri(g){ return g.missing.length ? 0 : (g.nonnum.length ? 1 : 2); }
+    if(mode === 'diff_desc'){
+      list.sort(function(a,b){ return (b.diff||0) - (a.diff||0) || a.names[0].localeCompare(b.names[0],'ko'); });
+    } else if(mode === 'ratio_desc'){
+      list.sort(function(a,b){ return (b.ratio||0) - (a.ratio||0) || (b.diff||0) - (a.diff||0); });
+    } else if(mode === 'low_asc'){
+      list.sort(function(a,b){
+        var av = a.min == null ? Infinity : a.min, bv = b.min == null ? Infinity : b.min;
+        return av - bv || a.names[0].localeCompare(b.names[0],'ko');
+      });
+    } else if(mode === 'name_asc'){
+      list.sort(function(a,b){ return a.names[0].localeCompare(b.names[0],'ko'); });
+    } else {
+      list.sort(function(a,b){ return pri(a) - pri(b) || (b.diff||0) - (a.diff||0) || a.names[0].localeCompare(b.names[0],'ko'); });
+    }
+    return list;
+  }
+
+  function renderCompare(parsed, groups, mode){
+    var ids = state.activeIds;
+    var list = sortGroups(groups.slice(), state.sort);
+    var thead = '<tr><th>항목</th>';
+    ids.forEach(function(id){ thead += '<th class="num">' + id + '업체</th>'; });
+    thead += '<th class="num">최저</th><th class="num">최고</th><th class="num">차이</th><th class="num">차이율</th><th>상태</th></tr>';
+    $('cthead').innerHTML = thead;
+
+    var body = '';
+    list.forEach(function(g){
+      var alt = g.names.length > 1 ? '<span class="altnames">다른 표기: ' + esc(g.names.slice(1).join(' / ')) + '</span>' : '';
+      body += '<tr class="rrow" data-group="' + g.key + '" data-name="' + esc(g.names[0]) + '">';
+      body += '<td class="itemcell" data-label="항목">' + esc(g.names[0]) + alt + '</td>';
+      ids.forEach(function(id){
+        body += '<td class="num vcell" data-label="' + id + '업체">';
+        var c = g.byV[id];
+        if(!c){
+          body += '<span class="cell-miss">누락</span>';
+        } else if(c.amount == null){
+          body += '<div class="vcell-inner"><span class="cell-noprice">금액 미기재</span><span class="unitline">' + esc(shortNote(c.item.note)) + '</span></div>';
+        } else {
+          var cls = '';
+          if(g.numCount >= 2 && g.max > g.min){
+            if(c.amount === g.min) cls = ' low';
+            else if(c.amount === g.max) cls = ' high';
+          }
+          var unitline = '';
+          if(c.item.qty && c.item.qty.text){
+            unitline = '단가 ' + fmtWon(c.unit) + ' × ' + esc(c.item.qty.text);
+          } else if(c.item.qty){ unitline = '단가 ' + fmtWon(c.unit); }
+          else { unitline = '단가 ' + fmtWon(c.unit); }
+          body += '<div class="vcell-inner"><span class="amt' + cls + '">' + fmtWon(c.amount) + '</span><span class="unitline">' + unitline + '</span></div>';
+        }
+        body += '</td>';
+      });
+      if(g.numCount >= 1 && g.min != null){
+        var singleId = g.numCount === 1 ? ids.filter(function(id){ return g.byV[id] && g.byV[id].amount != null; }).join('·') + ' ' : '';
+        body += '<td class="num" data-label="최저">' + (g.numCount >= 2 ? g.minVendors.join('·') + ' ' : singleId) + fmtWon(g.min) + '</td>';
+        body += '<td class="num" data-label="최고">' + (g.numCount >= 2 ? g.maxVendors.join('·') + ' ' : singleId) + fmtWon(g.max) + '</td>';
+        body += '<td class="num" data-label="차이">' + (g.numCount >= 2 ? fmtWon(g.diff) : '—') + '</td>';
+        body += '<td class="num" data-label="차이율">' + (g.numCount >= 2 ? g.ratio.toFixed(1) + '%' : '—') + '</td>';
+      } else {
+        body += '<td class="num" data-label="최저">—</td><td class="num" data-label="최고">—</td><td class="num" data-label="차이">—</td><td class="num" data-label="차이율">—</td>';
+      }
+      var pills = '';
+      if(g.missing.length) pills += '<span class="pill st-miss">누락 ' + g.missing.join('·') + '</span>';
+      if(g.nonnum.length) pills += '<span class="pill st-nonnum">금액 미기재 ' + g.nonnum.join('·') + '</span>';
+      if(g.numCount >= 2){
+        if(g.ratio >= BIG_DIFF_RATIO) pills += '<span class="pill st-big">차이 큼</span>';
+        else pills += '<span class="pill st-ok">차이 ' + g.ratio.toFixed(1) + '%</span>';
+      } else if(g.numCount === 1){
+        pills += '<span class="pill st-single">단일 견적</span>';
+      }
+      body += '<td class="pillcell" data-label="상태"><div class="pills">' + pills + '</div></td>';
+      body += '</tr>';
+    });
+
+    $('ctbody').innerHTML = body;
+    $('compare-empty').hidden = list.length > 0;
+
+    var missCount = groups.filter(function(g){ return g.missing.length > 0; }).length;
+    var nonnumCount = groups.filter(function(g){ return g.nonnum.length > 0; }).length;
+    $('compare-note').textContent = '항목 ' + groups.length + '개 · 누락 ' + missCount + '개 · 금액 미기재 ' + nonnumCount + '개 · 부가세 기준: ' + vatModeLabel(mode);
+    $('sort').value = state.sort;
+  }
+
+  function highlightLine(line, matches){
+    var sorted = matches.slice().sort(function(a,b){ return a.start - b.start; });
+    var out = '', pos = 0;
+    sorted.forEach(function(m){
+      out += esc(line.slice(pos, m.start)) + '<mark>' + esc(line.slice(m.start, m.end)) + '</mark>';
+      pos = m.end;
+    });
+    out += esc(line.slice(pos));
+    return out;
+  }
+
+  function renderCautions(parsed, groups){
+    var chips = '<span class="cchip total">전체 <b>' + parsed.reduce(function(a,v){ return a + countCautions(v); }, 0) + '건</b></span>';
+    var listHtml = '';
+    var total = 0;
+    parsed.forEach(function(v){
+      var n = countCautions(v);
+      total += n;
+      chips += '<span class="cchip"><span class="vtag vtag-' + v.id + '">' + v.id + '업체</span> <b>' + n + '건</b></span>';
+      v.cautions.forEach(function(c){
+        var ctx = c.itemName ? c.itemName : '견적서 전체 문구';
+        var phraseChips = uniq(c.matches.map(function(m){ return m.label; })).map(function(l){
+          return '<span class="cphrase">' + esc(l) + '</span>';
+        }).join(' ');
+        listHtml += '<div class="caution-item" data-vendor="' + v.id + '">' +
+          '<div class="caution-head"><span class="vtag vtag-' + v.id + '">' + v.id + '업체</span>' +
+          '<span class="c-ctx">' + esc(ctx) + '</span>' + phraseChips + '</div>' +
+          '<div class="caution-line">' + highlightLine(c.line, c.matches) + '</div>' +
+          '</div>';
+      });
+    });
+    $('caution-chips').innerHTML = chips;
+    $('caution-list').innerHTML = listHtml || '<p class="caution-none">별도·협의·실비·변동 가능 같은 주의 문구는 감지되지 않았습니다.</p>';
+  }
+
+  /* ---------- 재확인 질문지 ---------- */
+  function cautionHint(label){
+    if(/등급|미기재/.test(label)) return '자재 등급·모델명과 등급별 단가를 확인 부탁드립니다.';
+    if(/협의|실비/.test(label)) return '예상 금액 범위와 산정 기준을 확인 부탁드립니다.';
+    if(/현장 추가|추가 비용|추후 정산/.test(label)) return '추가 비용이 발생하는 조건과 예상 금액을 확인 부탁드립니다.';
+    if(/변동|상황에 따라|조건부|실측 후|할증/.test(label)) return '금액이 바뀌는 조건과 범위를 확인 부탁드립니다.';
+    if(/미포함/.test(label)) return '이 항목이 견적에 포함되는지, 별도 비용이 얼마인지 확인 부탁드립니다.';
+    if(/별도/.test(label)) return '해당 항목의 예상 금액과 포함 조건을 확인 부탁드립니다.';
+    return '표기된 조건과 예상 금액을 확인 부탁드립니다.';
+  }
+
+  function buildQuestions(parsed, groups, mode, preset){
+    var ids = parsed.map(function(v){ return v.id; });
+    var qs = [];
+
+    // 1) 누락 항목
+    var missGroups = groups.filter(function(g){ return g.missing.length > 0; });
+    missGroups.slice(0, 8).forEach(function(g){
+      var present = ids.filter(function(id){ return !!g.byV[id]; }).map(function(id){ return id + '업체'; });
+      var missing = g.missing.map(function(id){ return id + '업체'; });
+      qs.push('‘' + g.names[0] + '’ 항목이 ' + present.join('·') + ' 견적서에는 보이지만 ' + missing.join('·') + ' 견적서에는 보이지 않습니다. 포함 여부와 별도 비용이 발생하는지 확인 부탁드립니다.');
+    });
+    if(missGroups.length > 8) qs.push('누락 항목이 더 있습니다(표의 누락 항목 체크 참고). 각 항목의 포함 여부를 확인 부탁드립니다.');
+
+    // 2) 금액 미기재(주의 문구 없이 금액만 비어 있는 항목)
+    groups.forEach(function(g){
+      ids.forEach(function(id){
+        var c = g.byV[id];
+        if(c && c.amount == null && c.item.note === '금액 미기재'){
+          qs.push('‘' + g.names[0] + '’ 항목이 ' + id + '업체 견적서에 금액 없이 적혀 있습니다. 예상 금액과 조건을 확인 부탁드립니다.');
+        }
+      });
+    });
+
+    // 3) 주의 문구 (업체별·표현별 묶음)
+    parsed.forEach(function(v){
+      var byLabel = {};
+      v.cautions.forEach(function(c){
+        c.matches.forEach(function(m){
+          if(m.label === '부가세 별도') return; // 부가세 항목에서 따로 질문
+          var lab = shortCautionLabel(m.label);
+          if(!byLabel[lab]) byLabel[lab] = { count: 0, names: [] };
+          byLabel[lab].count++;
+          if(c.itemName && c.itemName !== '합계 표기' && c.itemName !== '부가세 표기') byLabel[lab].names.push(c.itemName);
+        });
+      });
+      Object.keys(byLabel).forEach(function(label){
+        var info = byLabel[label];
+        var names = uniq(info.names);
+        var ex = names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ' 외' : '') : '견적서 전체 문구';
+        qs.push('‘' + label + '’ 표기가 ' + v.id + '업체 견적서에 ' + info.count + '건 있습니다(' + ex + '). ' + cautionHint(label));
+      });
+    });
+
+    // 4) 금액 차이가 큰 항목
+    var bigGroups = groups.filter(function(g){ return g.numCount >= 2 && g.ratio >= BIG_DIFF_RATIO; });
+    bigGroups.sort(function(a,b){ return (b.diff||0) - (a.diff||0); });
+    bigGroups.slice(0, 6).forEach(function(g){
+      var parts = [];
+      var qtyParts = [];
+      ids.forEach(function(id){
+        var c = g.byV[id];
+        if(c && c.amount != null){
+          parts.push(id + '업체 ' + fmtWon(c.amount));
+          if(c.item.qty && c.item.qty.text) qtyParts.push(id + '업체 ' + c.item.qty.text);
+        }
+      });
+      var q = '‘' + g.names[0] + '’ 금액이 입력 기준으로 ' + parts.join(' / ') + '으로 차이가 있습니다. 수량·자재 등급·시공(작업) 범위가 같은 기준인지 확인 부탁드립니다.';
+      var qtyTexts = uniq(qtyParts.map(function(s){ return s.split(' ').slice(1).join(' '); }));
+      if(qtyParts.length >= 2 && qtyTexts.length > 1){
+        q += ' 수량 표기가 서로 다릅니다(' + qtyParts.join(' / ') + ').';
+      }
+      qs.push(q);
+    });
+    if(bigGroups.length > 6) qs.push('금액 차이가 큰 항목이 더 있습니다(표의 차이율 정렬 참고). 단가 기준을 같은 조건으로 맞춰 다시 안내해 달라고 요청해 보세요.');
+
+    // 5) 부가세 기준
+    var inclIds = [], exclIds = [], unknownIds = [];
+    parsed.forEach(function(v){
+      var b = resolveVat(v);
+      if(b === 'included') inclIds.push(v.id);
+      else if(b === 'excluded') exclIds.push(v.id);
+      else unknownIds.push(v.id);
+    });
+    if(unknownIds.length){
+      qs.push('부가세 포함 여부가 표기되지 않은 업체가 있습니다(' + unknownIds.map(function(id){ return id + '업체'; }).join('·') + '). 견적 금액이 부가세 포함가인지 별도가인지 확인 부탁드립니다.');
+    }
+    if(inclIds.length && exclIds.length){
+      qs.push('부가세 기준이 ' + inclIds.map(function(id){ return id + '업체'; }).join('·') + ' 포함 / ' + exclIds.map(function(id){ return id + '업체'; }).join('·') + ' 별도로 서로 다릅니다. 부가세 포함 총액 기준으로 다시 안내해 주실 수 있는지 확인 부탁드립니다.');
+    }
+
+    // 6) 업종 핵심 키워드 누락
+    var missingNames = [];
+    missGroups.forEach(function(g){ g.aliases.forEach(function(a){ missingNames.push(a); }); g.names.forEach(function(n){ missingNames.push(normName(n)); }); });
+    preset.keywords.forEach(function(kw){
+      var label = kw[0], re = kw[1];
+      var hits = ids.filter(function(id){
+        var v = parsed.filter(function(x){ return x.id === id; })[0];
+        return re.test(v.text);
+      });
+      if(hits.length === 0 || hits.length === ids.length) return;
+      var ln = normName(label);
+      var related = missingNames.some(function(n){ return n && (n.indexOf(ln) >= 0 || ln.indexOf(n) >= 0) && Math.min(n.length, ln.length) >= 2; });
+      if(related) return; // 이미 누락 항목 질문에 포함
+      var miss = ids.filter(function(id){ return hits.indexOf(id) < 0; });
+      qs.push('‘' + label + '’ 관련 항목이 ' + miss.map(function(id){ return id + '업체'; }).join('·') + ' 견적서에서는 보이지 않습니다. 포함 여부를 확인 부탁드립니다.');
+    });
+
+    if(!qs.length){
+      qs.push('현재 입력에서는 큰 금액 차이나 누락·모호한 표기가 감지되지 않았습니다. 작업 범위와 부가세 기준을 한 번 더 확인해 주세요.');
+    }
+
+    var header = [
+      '[' + preset.label + ' 견적서 재확인 질문]',
+      '아래 질문은 견적서 간 기준 차이를 확인하기 위한 중립적인 확인 문구입니다. 필요한 항목만 골라 각 업체에 보내 보세요.',
+      ''
+    ];
+    var lines = header.slice();
+    qs.forEach(function(q, i){ lines.push((i + 1) + '. ' + q); });
+    lines.push('');
+    lines.push('※ 부가세 기준: ' + vatModeLabel(mode) + ' · 기준일 2027-01-01 · 비공식 참고용');
+    return { text: lines.join('\n'), items: qs };
+  }
+
+  function renderQuestions(){
+    var q = state.questions;
+    $('question-out').textContent = q ? q.text : '';
+    var msg = $('copy-msg');
+    msg.textContent = '';
+    msg.className = 'copy-msg';
+  }
+
+  function selectQuestionText(){
+    try{
+      var el = $('question-out');
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+
+  function copyQuestions(){
+    var text = state.questions ? state.questions.text : '';
+    var msg = $('copy-msg');
+    function ok(){
+      msg.textContent = '질문지를 복사했습니다. 카톡·문자에 붙여넣어 보내 보세요.';
+      msg.className = 'copy-msg ok';
+    }
+    function fail(){
+      msg.textContent = '자동 복사가 안 되면 질문지를 길게 눌러 전체 선택한 뒤 복사해 주세요.';
+      msg.className = 'copy-msg fail';
+      selectQuestionText();
+    }
+    function legacy(){
+      try{
+        selectQuestionText();
+        var okc = document.execCommand && document.execCommand('copy');
+        if(okc) ok(); else fail();
+      }catch(e){ fail(); }
+    }
+    if(!text){ fail(); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  /* ---------- 파일 읽기 (.txt/.csv, UTF-8 → EUC-KR 순) ---------- */
+  function decodeBuffer(buf){
+    try{ return new TextDecoder('utf-8', { fatal:true }).decode(buf); }catch(e){}
+    try{ return new TextDecoder('euc-kr').decode(buf); }catch(e){}
+    try{ return new TextDecoder().decode(buf); }catch(e){ return ''; }
+  }
+  function readFileForVendor(id, file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = decodeBuffer(reader.result);
+      $('text-' + id).value = text;
+      $('filelabel-' + id).textContent = file.name + ' (' + fmt(file.size) + ' B)';
+      recompute(false);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function applyTheme(theme){
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = $('theme-toggle');
+    if(theme === 'dark'){
+      btn.textContent = '☀️ 라이트 모드';
+      btn.setAttribute('aria-label', '라이트 모드로 전환');
+    } else {
+      btn.textContent = '🌙 다크 모드';
+      btn.setAttribute('aria-label', '다크 모드로 전환');
+    }
+  }
+
+  function init(){
+    ['A','B','C'].forEach(function(id){
+      $('text-' + id).addEventListener('input', function(){ recompute(false); });
+      $('vat-' + id).addEventListener('change', function(){ recompute(false); });
+      $('file-' + id).addEventListener('change', function(e){
+        var f = e.target.files && e.target.files[0];
+        readFileForVendor(id, f);
+      });
+    });
+
+    $('preset').addEventListener('change', function(){ state.preset = this.value; });
+
+    $('btn-sample').addEventListener('click', function(){
+      var key = $('preset').value;
+      var p = PRESETS[key];
+      state.preset = key;
+      state.showC = true;
+      $('vendor-c').hidden = false;
+      $('btn-toggle-c').setAttribute('aria-expanded', 'true');
+      $('btn-toggle-c').textContent = '− 업체 C 접기';
+      ['A','B','C'].forEach(function(id){
+        $('text-' + id).value = p.samples[id];
+        $('vat-' + id).value = 'auto';
+        $('filelabel-' + id).textContent = '';
+        $('file-' + id).value = '';
+      });
+      state.vatMode = 'asis';
+      state.sort = 'default';
+      recompute(true);
+    });
+
+    $('btn-reset').addEventListener('click', function(){
+      ['A','B'].forEach(function(id){
+        $('text-' + id).value = '';
+        $('vat-' + id).value = 'auto';
+        $('filelabel-' + id).textContent = '';
+        $('file-' + id).value = '';
+      });
+      $('text-C').value = '';
+      $('vat-C').value = 'auto';
+      $('filelabel-C').textContent = '';
+      state.showC = false;
+      $('vendor-c').hidden = true;
+      $('btn-toggle-c').setAttribute('aria-expanded', 'false');
+      $('btn-toggle-c').textContent = '+ 업체 C 추가';
+      state.vatMode = 'asis';
+      state.sort = 'default';
+      state.ready = false;
+      state.groups = [];
+      state.questions = null;
+      $('result').hidden = true;
+      $('result-empty').hidden = false;
+      $('result-empty-detail').hidden = true;
+      $('result-sub').textContent = '';
+      recompute(false);
+    });
+
+    $('btn-toggle-c').addEventListener('click', function(){
+      state.showC = !state.showC;
+      $('vendor-c').hidden = !state.showC;
+      this.setAttribute('aria-expanded', state.showC ? 'true' : 'false');
+      this.textContent = state.showC ? '− 업체 C 접기' : '+ 업체 C 추가';
+      recompute(false);
+    });
+
+    var segBtns = document.querySelectorAll('.segbtn');
+    for(var i=0;i<segBtns.length;i++){
+      segBtns[i].addEventListener('click', function(){
+        state.vatMode = this.getAttribute('data-vat');
+        recompute(false);
+      });
+    }
+
+    $('sort').addEventListener('change', function(){
+      state.sort = this.value;
+      if(state.ready) renderCompare(state.parsed, state.groups, state.vatMode);
+    });
+
+    $('btn-copy-q').addEventListener('click', copyQuestions);
+
+    $('theme-toggle').addEventListener('click', function(){
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    applyTheme(state.theme);
+    recompute(false);
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
