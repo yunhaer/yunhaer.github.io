@@ -40,7 +40,7 @@
 
 - [계약서 독소조항 X-ray](https://yunhaer.com/contract-clause-scanner/): 전세·근로·프리랜서·약관·렌탈 계약서를 PDF·사진까지 넣어 독소조항 정밀 점검. 수정 요청 초안·리포트.
 - [건보료·종소세 손익분기 계산기](https://yunhaer.com/health-tax-break-even/): 피부양자 탈락과 지역 건보료, 금융소득 종합과세 손익분기 계산.
-- [연봉 실수령·퇴직금·실업급여](https://yunhaer.com/salary-severance-kit/): 2026년 4대보험·간이세액표로 실수령액·퇴직금·실업급여를 계산.
+- [연봉 실수령·퇴직금·실업급여](https://yunhaer.com/salary-severance-kit/): 2027년 4대보험 요율(국민연금 10%·고용보험 2.0%·장기요양 13.90%)과 간이세액표로 실수령액·퇴직금·실업급여를 계산.
 - [연말정산 카드공제·황금비율](https://yunhaer.com/year-end-tax-calc/): 총급여 25% 문턱과 신용·체크 공제율로 소득공제·예상 환급액 계산.
 - [증여세·차용증 면제 한도](https://yunhaer.com/gift-tax-calc/): 10년 합산 증여재산 공제와 누진세율, 차용증 적정이자율까지 확인.
 - [프리랜서 종합소득세·3.3% 환급](https://yunhaer.com/freelancer-tax-calc/): 단순·기준경비율로 3.3% 환급·추가납부액과 부가세를 계산.
