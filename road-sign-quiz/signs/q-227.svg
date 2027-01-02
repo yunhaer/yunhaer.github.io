@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="604"
+   height="604"
+   viewBox="0 0 604 604.00002"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="KR_road_sign_227.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#111111"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:document-units="px"
+     showgrid="false"
+     units="px"
+     inkscape:showpageshadow="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.834386"
+     inkscape:cx="521.34144"
+     inkscape:cy="231.30781"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Lager 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-392)">
+    <path
+       id="path3711"
+       d="M 1,569.32174 177.32175,393 l 249.35662,9e-5 176.32171,176.32168 -2e-5,249.35653 L 426.67829,995 H 177.32175 L 1.00002,818.6783 Z"
+       style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.602"
+       inkscape:transform-center-x="-204.94112"
+       inkscape:transform-center-y="-367.93524" />
+    <path
+       id="path950"
+       d="m 601.99998,569.73592 -2e-5,248.52818 L 426.26405,994 H 177.73596 L 2,818.264 V 569.73591 L 177.7359,394 h 248.52816 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.6" />
+    <path
+       id="path952"
+       d="M 422.12197,983.99998 181.87812,984 12.000039,814.1219 12,573.87803 181.87811,403.99992 l 240.24388,3e-5 169.87809,169.87809 -3e-5,240.24388 z"
+       style="fill:#d21d24;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.58" />
+    
+    
+    
+    
+    
+    
+  </g>
+</svg>
